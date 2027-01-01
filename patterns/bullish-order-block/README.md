@@ -1,0 +1,47 @@
+# Bullish order block
+
+- **Direction:** bullish
+- **Type:** reversal
+- **Also called:** demand zone. ICT term, defined in [research/ict](../../research/ict/README.md).
+
+## How to recognise it
+
+Features that must be visible on the chart:
+
+1. A red candle that is the last one before a strong move up.
+2. The strong move: large green candles that break a recent swing high.
+3. A box drawn over that red candle, high to low, extended to the right.
+4. Price comes back down to the box.
+
+Stronger in ICT teaching [P] if price first swept an old low, and if this is the first return to the box.
+
+## What sets it apart
+
+| Similar pattern | Difference |
+|---|---|
+| Fair value gap | A gap between candles 1 and 3, not a candle |
+| Breaker block | An order block that failed after a sweep and now works the other way |
+| Double bottom | Two lows at a similar level, traded on the neckline break, not on the return to a zone |
+
+## Trade rules
+
+As drawn in example 1, not yet confirmed as fixed rules:
+
+- **Entry:** buy limit at the 50% level of the box
+- **Stop:** at the low of the sweep below the box
+- **Target:** 1:3
+- **Invalid if:** not stated
+
+**Test verdict [T]:** not reliable on its own ([results](../../research/ict/README.md)).
+
+## Examples
+
+Result: win / loss / break-even / open / unknown. Named by: me / Claude.
+
+| # | Date | Symbol | Timeframe | Direction | Result | R | Named by | Image | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-07-01 | XAUUSD | 1h | Long | open | | Claude | [chart](images/2026-07-01_XAUUSD_1h_01.png) | Replay chart. Limit 3962.34, stop 3941.93, target 4023.58, planned 1:3, marked as a draft ("taslak"). Date found by matching the chart to price data; replay paused at 10:45 UTC. Box is the 30 June 02:00 UTC candle, after a sweep of the 24 June low. Box was already touched once, 07:07-07:34 UTC. |
+
+## Observations
+
+- Example 1: the stop is $0.40 **above** the sweep low (3941.53), so a retest of that low would hit it.

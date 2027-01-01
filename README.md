@@ -6,7 +6,7 @@ Testing all patterns I see in the chart. This is my trading journal: one folder 
 
 | Pattern | Direction | How to recognise it | Examples | Wins | Losses | Break-even | Win rate | Avg R |
 |---|---|---|---|---|---|---|---|---|
-| _No patterns logged yet_ | | | | | | | | |
+| [Bullish order block](patterns/bullish-order-block/README.md) | Bullish | Last red candle before a strong move up; price returns to it | 1 | 0 | 0 | 0 | - | - |
 
 Win rate = wins ÷ (wins + losses). Open trades and examples with no known result count as examples only. Avg R uses only trades with a recorded R.
 
@@ -14,7 +14,7 @@ Win rate = wins ÷ (wins + losses). Open trades and examples with no known resul
 
 | Pattern A | Pattern B | How to tell them apart |
 |---|---|---|
-| _None yet_ | | |
+| [Bullish order block](patterns/bullish-order-block/README.md) | Fair value gap (not logged yet) | Order block is a candle; a fair value gap is the space between candles |
 
 ## Research
 
