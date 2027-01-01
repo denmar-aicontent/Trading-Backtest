@@ -22,7 +22,9 @@ Set by the user on 2027-01-01.
 | **5. Stop** | 3-5 pips below the 15-minute low made before the MSS | 3-5 pips above the 15-minute high made before the MSS |
 | **6. Target** | 1:3 | 1:3 |
 | **No trade if** | Price comes back to the 50% **before** the 1-hour MSS. A wick counts | Price comes back to the 50% **before** the 1-hour MSS. A wick counts |
-| **7. Cancel** | Order not filled by the end of the session | Order not filled by the end of the session |
+| **Killzone only** | Place the order between 02:00 and 05:00 (London) or 07:00 and 10:00 (New York) | Same |
+| **Discount / premium** | Entry below the 0.5 Fibonacci of the 1-hour move | Entry above the 0.5 Fibonacci of the 1-hour move |
+| **7. Cancel** | Order not filled by the end of the killzone | Order not filled by the end of the killzone |
 
 ### Details
 
@@ -35,7 +37,8 @@ Set by the user on 2027-01-01.
 - **1-minute break:** a wick counts. Claude's working definition of the previous high: 3 lower highs on each side (mirrored for lows).
 - **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
 - **Cost:** 0.8 pips round trip.
-- **Cancelling in an overlap:** an order placed while London and New York are both open lasts until New York ends, 17:00 (user's rule). Other overlaps follow the same idea, which is Claude's reading: use the session that opened most recently.
+- **Entry criteria:** bias alignment, high-probability zone, sweep and shift, killzone (user's rule, 2027-01-01). They are spelled out in the [checklist](checklist.md). The killzone hours are the usual ICT ones, not confirmed by the user yet.
+- **Cancelling in an overlap** (before the killzone rule, and still used by Session Retest): an order placed while London and New York are both open lasts until New York ends, 17:00 (user's rule). Other overlaps follow the same idea, which is Claude's reading: use the session that opened most recently.
 - **Sessions**, New York time in summer, read from the boxes on the user's charts:
 
 | Session | Start | End |
@@ -53,7 +56,7 @@ Tested [T]: about break-even with a sweep (-0.01R, 156 trades) against -0.21R wi
 
 ### Not decided yet
 
-- Whether trades are taken in every session
+- The exact killzone hours
 - One fixed stop buffer, instead of 3-5 pips
 - Whether to cancel the order if price reaches the 1:3 target before it fills
 
@@ -70,6 +73,8 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-**Not passed: it breaks even.** With all current rules: 0.00R after cost over 238 trades, all markets, 2009 to 2026.
+**Not passed.** With the four entry criteria, including killzones: +0.28R after cost over 48 trades, all markets, 2009 to 2026. That is within luck (z 1.1), and all of this data had been used before.
+
+Without the killzone and discount rules: 0.00R after cost over 238 trades, all markets, 2009 to 2026.
 
 On currency data that had never been used (2009 to 2017), it made +0.02R over 82 trades. The **sweep rule held up there**: setups without a sweep lost 0.22R, much like the 0.21R they lost where the rule was found. That supports skipping them, but it does not show a profit ([full results](../../tests/README.md)).

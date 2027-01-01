@@ -12,6 +12,26 @@ Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were s
 | Version 2: corrected MSS and scratch rule | -0.07R (150) | -0.14R (1,482) |
 | **Version 3: liquidity sweep required for Pivot 50** | **+0.03R (48)** | unchanged |
 
+## The user's four entry criteria (current rules for Pivot 50)
+
+Bias alignment, high-probability zone in discount or premium, liquidity sweep with a market shift, and killzone only. All markets, 2009-2026.
+
+| Pivot 50 | Trades | Reached 1:3 | Average after cost |
+|---|---|---|---|
+| Version 3 | 238 | 26.5% | 0.00R |
+| + discount / premium | 230 | 26.5% | 0.00R |
+| + killzone | 51 | 33.3% | +0.28R |
+| **All four criteria** | **48** | **33.3%** | **+0.28R** |
+
+- **Not passed.** The likely range for the true average is about -0.2R to +0.8R, so a losing strategy still fits these numbers.
+- **The killzone did all the work.** Bias and sweep were already in version 3, and discount removed only 8 trades.
+- **Positive in both periods:** +0.47R in 2009-2017 and +0.13R in 2018-2026. New York made +0.49R (31), London lost 0.11R (17). Too few to choose between them.
+- **About 3 trades a year** across five markets.
+- **All of this data had been used before**, so only new trades can confirm it. In earlier tests of other setups, killzones made no reliable difference ([results](../../research/ict/README.md)).
+- A stricter bias rule, no opposite 1-hour shift since the MSS, rejects journal trade 1 and did not help (-0.02R, 104 trades).
+
+[Output](criteria_results.txt) · [test](criteria_test.py)
+
 ## Version 3: Pivot 50 with a required sweep
 
 The user made the sweep a required rule on 2027-01-01, after seeing the sweep test below. So these are the same trades, **not a fresh test**.

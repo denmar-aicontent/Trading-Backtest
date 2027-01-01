@@ -1,0 +1,14 @@
+ALL FOUR CRITERIA: NOT PASSED  (first60/last40 columns here mean 2009-2017 and 2018-2026)
+                          group  trades   win  gross  random  edge  z_edge  cost    net  z_net  first60  last40  stop_pips
+        Pivot 50 version 3, all     238 0.265  0.059  -0.015 0.074   0.626 0.052  0.002  0.020    0.011  -0.004     15.400
+       Pivot 50 version 3, gold      42 0.310  0.238   0.025 0.213   0.740 0.027  0.206  0.723   -0.033   0.424     30.250
+ Pivot 50 version 3, currencies     196 0.255  0.020  -0.023 0.044   0.339 0.056 -0.041 -0.326    0.022  -0.087     14.350
++ strict bias (comparison), all     104 0.260  0.038  -0.017 0.056   0.318 0.055 -0.021 -0.119    0.219  -0.176     14.525
+      + discount / premium, all     230 0.265  0.061  -0.026 0.087   0.724 0.052  0.004  0.033    0.002   0.005     15.325
+                + killzone, all      51 0.333  0.333   0.030 0.303   1.159 0.049  0.282  1.088    0.517   0.089     16.250
+         ALL FOUR CRITERIA, all      48 0.333  0.333   0.054 0.280   1.038 0.049  0.281  1.053    0.473   0.132     16.200
+        ALL FOUR CRITERIA, gold       8 0.500  1.000  -0.109 1.109   1.556 0.033  0.971  1.369   -1.035   2.976     24.125
+  ALL FOUR CRITERIA, currencies      40 0.300  0.200   0.086 0.114   0.388 0.056  0.143  0.493    0.828  -0.363     14.350
+
+trades per year, all five markets: {2009: 1, 2010: 2, 2011: 1, 2012: 3, 2013: 1, 2014: 2, 2015: 2, 2016: 6, 2017: 3, 2018: 2, 2019: 4, 2020: 2, 2021: 6, 2022: 2, 2024: 4, 2025: 2, 2026: 5}
+London / New York: {'size': {False: 31, True: 17}, 'mean': {False: 0.49, True: -0.11}}
