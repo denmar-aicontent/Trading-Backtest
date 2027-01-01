@@ -29,7 +29,6 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 
 ### Not decided yet
 
-- Whether a liquidity sweep is required, as in Pivot 50
 - Whether 1:3 and the end-of-session cancel rule are right for this entry
 
 ## What sets it apart
@@ -56,6 +55,18 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 - **No better than random entries** by more than luck (+0.11R before cost on gold and EUR/USD, z 0.9).
 - **The discount rule mattered.** Without it: -0.19R over 609 trades on gold and EUR/USD, -0.15R over 1,837 on everything.
 - **Barely touched fills flatter the result.** Trades where price went at least 1 pip past the entry averaged -0.12R (139 trades).
-- **Lead, not proof:** with a liquidity sweep, +0.10R over 203 trades on everything (z 0.8). It was one of nine variations, and results ran from -0.44R (GBP/USD) to +0.61R (AUD/USD).
+- **Lead, then rejected (below):** with a liquidity sweep, +0.10R over 203 trades on everything (z 0.8). It was one of nine variations, and results ran from -0.44R (GBP/USD) to +0.61R (AUD/USD).
 
-[Output](../../tests/demand_pullback_results.txt) · [test](../../tests/demand_pullback.py)
+### With a required sweep, on unseen data: rejected
+
+EUR/USD, GBP/USD, USD/JPY and AUD/USD from 2009 to 2017 had never been used here. The rules and pass mark were saved before the data was downloaded, and it was run once.
+
+| Average after cost | With a sweep | No sweep needed |
+|---|---|---|
+| Where the lead was found | +0.10R (203) | -0.05R (776) |
+| **Unseen data** | **-0.14R (118)** | **-0.16R (496)** |
+| Both together | +0.01R (321) | -0.09R (1,272) |
+
+On the unseen data 23.7% reached 1:3, slightly worse than random entries. Both halves of the period lost 0.14R. So a sweep is **not** added to the rules. Longs made +0.11R (56 trades), but shorts lost 0.36R (62), and picking longs afterwards would repeat the mistake.
+
+[Unseen-data output](../../tests/demand_sweep_unseen_results.txt) · [unseen-data test](../../tests/demand_sweep_unseen.py) · [output](../../tests/demand_pullback_results.txt) · [test](../../tests/demand_pullback.py)

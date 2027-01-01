@@ -17,7 +17,7 @@ My trading journal: every strategy and chart pattern I use, with each example an
 
 **Session Retest Continuation:** after a 1-hour structure shift, price takes out a session high, dips back to it and carries on. Same 1-minute entry.
 
-One trade is far too few to judge a win rate. **No strategy has passed a backtest yet:** Pivot 50 is about break-even (-0.01R over 156 trades, all markets) now that a liquidity sweep is required, and Session Retest lost 0.14R per trade on gold and EUR/USD. Demand Zone Pullback made +0.01R on gold and EUR/USD (226 trades) and -0.05R on everything ([results](strategies/tests/README.md)).
+One trade is far too few to judge a win rate. **No strategy has passed a backtest yet:** Pivot 50 is about break-even (-0.01R over 156 trades, all markets) now that a liquidity sweep is required, and Session Retest lost 0.14R per trade on gold and EUR/USD. Demand Zone Pullback made +0.01R on gold and EUR/USD (226 trades), -0.05R on everything, and -0.16R on unseen currency data from 2009 to 2017 ([results](strategies/tests/README.md)).
 
 ## Chart patterns
 
