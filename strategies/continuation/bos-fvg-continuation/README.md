@@ -18,12 +18,13 @@ Taken from the user's first trade and their review of it (2027-01-01). The name 
 | **Zone or liquidity still below** (user's rule, 2027-01-01) | Do not enter at the gap yet. Wait until price **either** sweeps the low **or** touches the demand zone and bounces aggressively | Wait until price either sweeps the high or touches the supply zone and drops aggressively |
 | **After the sweep or bounce** (user's rule, 2027-01-01) | Buy limit at the 50% of the **new** 1-minute gap left by the move up. The old gap is no longer used | Sell limit at the 50% of the new 1-minute gap left by the move down |
 | **4. Entry, nothing left below** | Buy limit at the gap's 50% | Sell limit at the gap's 50% |
-| **5. Stop** | Just below the gap (2.5 pips on trade 1) | Just above the gap |
+| **5. Stop, after a sweep or bounce** (user's rule, 2027-01-01) | Below the sweep low, or the bounce low if price only touched the zone. 3-5 pips, as in the user's other strategies | Above the sweep high, or the high of the drop |
+| **5. Stop, nothing left below** | Just below the gap (2.5 pips on trade 1), not confirmed as a rule | Just above the gap |
 | **6. Target** | Just under the recent high on trade 1 | Just above the recent low |
 
 ### Not decided yet
 
-- The stop: a fixed distance below the gap, or below the next demand zone
+- The stop when nothing is left below the gap
 - The target: the recent high, 1:3, or something else
 - Whether it is killzone only, and when to cancel the order
 - Whether the new gap must also sit between the 0.618 and 0.786 Fibonacci, and of which move
