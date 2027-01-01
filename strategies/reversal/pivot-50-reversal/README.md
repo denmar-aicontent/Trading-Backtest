@@ -37,7 +37,7 @@ Set by the user on 2027-01-01.
 - **1-minute break:** a wick counts. Claude's working definition of the previous high: 3 lower highs on each side (mirrored for lows).
 - **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
 - **Cost:** 0.8 pips round trip.
-- **Entry criteria:** bias alignment, high-probability zone, sweep and shift, killzone (user's rule, 2027-01-01). They are spelled out in the [checklist](checklist.md). The killzone hours are the usual ICT ones, not confirmed by the user yet.
+- **Entry criteria:** bias alignment, high-probability zone, sweep and shift, killzone (user's rule, 2027-01-01). They are spelled out in the [checklist](checklist.md). The user confirmed the killzone hours.
 - **Cancelling in an overlap** (before the killzone rule, and still used by Session Retest): an order placed while London and New York are both open lasts until New York ends, 17:00 (user's rule). Other overlaps follow the same idea, which is Claude's reading: use the session that opened most recently.
 - **Sessions**, New York time in summer, read from the boxes on the user's charts:
 
@@ -56,7 +56,6 @@ Tested [T]: about break-even with a sweep (-0.01R, 156 trades) against -0.21R wi
 
 ### Not decided yet
 
-- The exact killzone hours
 - One fixed stop buffer, instead of 3-5 pips
 - Whether to cancel the order if price reaches the 1:3 target before it fills
 

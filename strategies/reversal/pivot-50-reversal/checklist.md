@@ -43,7 +43,7 @@ Nobody can know beforehand that a zone will hold. So wait for the reaction, and 
 | ☐ | **London** | 02:00-05:00 | 05:00 |
 | ☐ | **New York** | 07:00-10:00 | 10:00 |
 
-If the setup confirms outside these hours, there is no trade. The times are the usual ICT ones, **not confirmed by the user yet**.
+If the setup confirms outside these hours, there is no trade. The user confirmed these hours.
 
 ## The order (1-minute chart)
 
@@ -81,4 +81,4 @@ Gold: 1 pip = $0.10 of price, so 5 pips = $0.50.
 
 The steps are the user's rules. The user gave no number for these, so they are the ones Claude used in the backtest: a full day on each side for the sweep (at most 20 trading days old, broken within a day of the turn), 5 trading days, 8 hours, and a 5-pip buffer from the user's 3-5. A 1-hour or 15-minute swing has 2 lower highs (or higher lows) on each side, and a 1-minute swing has 3. Skip stops under 3 pips.
 
-**Still open:** the exact killzone hours, money at risk per trade, and whether to cancel if price reaches the 1:3 target before the fill (the backtest does not).
+**Still open:** money at risk per trade, and whether to cancel if price reaches the 1:3 target before the fill (the backtest does not).
