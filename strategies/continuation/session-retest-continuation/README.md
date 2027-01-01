@@ -21,6 +21,8 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 | **6. Cancel** | Not filled by the end of the session | Not filled by the end of the session |
 | **No trade if** | The 15-minute candle that dips closes below the session high | The 15-minute candle that rises closes above the session low |
 
+**1-hour MSS:** the same definition as Pivot 50 Reversal: a close beyond the swing just before the lowest low (or highest high). The Pivot 50 scratch rule is not applied here, because this strategy does not use the 50% level (Claude's reading).
+
 **Which levels count:** the high or low of any finished session from the same trading day (user's rule). The day starts at 18:00 New York time with Sydney.
 
 **Exit (user's rule, 2027-01-01):** half and half, used from trade 2 on. It needs at least 0.02 lot, because 0.01 lot cannot be split. Other exits are still compared in the [trade log](bullish/README.md).
@@ -41,6 +43,6 @@ The entry, stop and cancel rules are carried over from Pivot 50 Reversal, with t
 
 ## Evidence [T]
 
-**Not passed.** 1,839 trades on gold and EUR/USD, 2018 to 2026: 25.1% reached 1:3, and the average was -0.10R after cost, no better than random entries. Gold longs looked best at +0.09R over 506 trades, but lost 0.18R per trade over 434 trades on unseen gold from 2009 to 2017 ([full results](../../tests/README.md)).
+**Not passed.** With the corrected 1-hour MSS: 1,482 trades on gold and EUR/USD, 2018 to 2026, 24.3% reached 1:3, average -0.14R after cost. The looser first version averaged -0.10R ([full results](../../tests/README.md)).
 
 Earlier, a plain retest of a broken high in gold, in a trend, at 2:1 with 0.8 pips cost, averaged about -0.07R on 15-minute, +0.02R on 1-hour and +0.25R on 4-hour. None was proven ([results](../../../research/pattern-search/README.md)).

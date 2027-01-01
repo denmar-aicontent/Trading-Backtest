@@ -12,18 +12,23 @@ Set by the user on 2027-01-01.
 
 | Step | Bullish (MSS up) | Bearish (MSS down) |
 |---|---|---|
-| **1. 1-hour pivot** | After an MSS up, mark the last **bearish** candle before price turned up | After an MSS down, mark the last **bullish** candle before price turned down |
+| **1. 1-hour MSS** | A candle **closes** above the swing high that came just before the **lowest low** | A candle **closes** below the swing low that came just before the **highest high** |
+| **1b. 1-hour pivot** | Mark the last **bearish** candle before price turned up | Mark the last **bullish** candle before price turned down |
 | **2. Wait** | Price comes back down to that candle's 50% | Price comes back up to that candle's 50% |
 | **3. 15-minute MSS** | A candle **closes** above the nearest swing high | A candle **closes** below the nearest swing low |
 | **4. 1-minute entry** | Buy limit at the 50% of the last bearish candle before the **first** push that breaks the previous 1-minute high | Sell limit at the 50% of the last bullish candle before the **first** push that breaks the previous 1-minute low |
 | **5. Stop** | 3-5 pips below the 15-minute low made before the MSS | 3-5 pips above the 15-minute high made before the MSS |
 | **6. Target** | 1:3 | 1:3 |
+| **No trade if** | Price comes back to the 50% **before** the 1-hour MSS. A wick counts | Price comes back to the 50% **before** the 1-hour MSS. A wick counts |
 | **7. Cancel** | Order not filled by the end of the session | Order not filled by the end of the session |
 
 ### Details
 
 - **MSS** = market structure shift.
 - **1-hour pivot:** ignore small opposite candles inside the move. Use the pivot even if another candle made the lower low or higher high.
+- **Small lows or highs inside a range do not count** for the 1-hour MSS (user's correction, 2027-01-01).
+- **Example of a scratched setup (gold, 22 January 2025):** pivot at 05:00, 50% at 2760.65. The 08:00 candle reached 2761.65 before any MSS, so there is no trade.
+- **"Comes back"**, Claude's working definition: a 1-hour candle has first closed away from the 50%. The pivot candle itself usually closes beyond its own 50%.
 - **1-minute break:** a wick counts. Claude's working definition of the previous high: 3 lower highs on each side (mirrored for lows).
 - **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
 - **Cost:** 0.8 pips round trip.
@@ -41,6 +46,7 @@ Set by the user on 2027-01-01.
 
 - Whether trades are taken in every session
 - One fixed stop buffer, instead of 3-5 pips
+- Whether to cancel the order if price reaches the 1:3 target before it fills
 
 ## What sets it apart
 
@@ -55,4 +61,4 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-**Not passed.** 567 trades on gold and EUR/USD, 2018 to 2026: 24.9% reached 1:3, and the average was -0.07R after cost, no better than random entries. Gold longs looked best at +0.19R over 144 trades, but lost 0.09R per trade over 150 trades on unseen gold from 2009 to 2017 ([full results](../../tests/README.md)).
+**Not passed.** With the corrected rules: 150 trades on gold and EUR/USD, 2018 to 2026, 24.7% reached 1:3, average -0.07R after cost. Across all markets and years it was -0.14R over 449 trades. The looser first version also averaged -0.07R ([full results](../../tests/README.md)).

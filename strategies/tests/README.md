@@ -1,8 +1,38 @@
 # Backtest results
 
-Run 2027-01-01 on 1-minute prices, January 2018 to November 2026, with 0.8 pips cost. Rules and pass mark were saved before the run. All results are **[T]**, tested here.
+Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were saved before each run. All results are **[T]**, tested here.
 
-**Neither strategy passed. Coded as written, both lost money after costs and did no better than random entries.**
+**Neither strategy passed, in version 1 or in the corrected version 2.**
+
+## Version 2: the user's corrected rules
+
+Reviewing a losing gold short from 23 January 2025, the user pointed out two faults in version 1:
+
+1. **1-hour MSS.** Version 1 accepted any small low inside a range. Version 2 needs a close below the last swing low before the **highest high** (mirrored for longs).
+2. **Scratch rule (Pivot 50).** If price comes back to the pivot's 50% before the 1-hour MSS, there is no trade.
+
+That trade no longer exists in version 2, and both journal trades are still found exactly.
+
+| Gold + EUR/USD, 2018-2026 | Pivot 50 Reversal | Session Retest Continuation |
+|---|---|---|
+| Trades (version 1) | 150 (567) | 1,482 (1,839) |
+| Reached 1:3 before the stop | 24.7% | 24.3% |
+| **Average after cost** (version 1) | **-0.07R** (-0.07R) | **-0.14R** (-0.10R) |
+| Against random entries, before cost | 0.08R better, within luck | 0.05R worse |
+| First 60% / last 40% | +0.05 / -0.25R | -0.15 / -0.11R |
+| Longest losing run | 21 | 23 |
+| Gold 2009-2017 | -0.34R (68) | -0.05R (726) |
+| GBP/USD, USD/JPY, AUD/USD | -0.12R (231) | -0.15R (2,144) |
+
+- **Pivot 50, all markets and years together:** -0.14R over 449 trades.
+- **The scratch rule pointed the right way on gold and EUR/USD:** -0.07R with it, -0.12R without. That gap is within luck.
+- **Cancelling the order when price reaches 1:3 first** (side test, not a user rule yet): -0.09R and -0.15R, no help.
+- **Some variations of Pivot 50 were positive**, such as wider 15-minute swings (+0.16R, 105 trades). With 13 variations and so few trades, that is expected by luck.
+- **Pivot 50 now has few trades**, about 17 a year on gold and EUR/USD. A small edge could hide in that, but nothing here shows one.
+
+## Version 1
+
+Kept for the record ([full output](results_v1.txt)).
 
 | Gold + EUR/USD | Pivot 50 Reversal | Session Retest Continuation |
 |---|---|---|
@@ -17,7 +47,7 @@ Run 2027-01-01 on 1-minute prices, January 2018 to November 2026, with 0.8 pips 
 
 A 1:3 target needs 25% wins to break even before cost. Both strategies landed almost exactly there, which is what chance gives.
 
-## By market and direction
+### By market and direction
 
 Net average per trade in R (number of trades):
 
@@ -31,7 +61,7 @@ Net average per trade in R (number of trades):
 
 **Gold longs were the only lead, and it then failed on older gold (below).** They were positive in both parts of the period for both strategies, and beat random gold longs by 0.19R and 0.14R before cost. That was within luck (z 1.3 and 1.5), and the group was picked after seeing the results. Every trade in the journal so far is a gold long.
 
-## Gold longs on older data: rejected
+### Gold longs on older data: rejected
 
 Gold from March 2009 to December 2017 had never been used. Rules and pass mark were saved first.
 
@@ -46,7 +76,7 @@ Gold from March 2009 to December 2017 had never been used. Rules and pass mark w
 
 Both lost in the 2009-2012 and the 2013-2017 halves. Session Retest gold shorts made +0.05R (473) here, but lost 0.18R in 2018-2026, so that is not a lead either.
 
-## Other findings
+### Other findings
 
 - **Half and half did not help:** -0.10R, against -0.09R when closing everything at 1:3.
 - **Changing Claude's number choices did not help:** 10 variations of swing size, stop buffer, setup life and a required sweep all lost money ([results](results.txt)).
@@ -63,8 +93,8 @@ Both lost in the 2009-2012 and the 2013-2017 halves. Session Retest gold shorts 
 
 ## Trades to review
 
-[trades_to_review.xlsx](trades_to_review.xlsx) lists all 5,305 losing trades and the 1,732 winners for comparison, with New York times and prices, for replay on a chart. Made by [export_trades.py](export_trades.py).
+[trades_to_review.xlsx](trades_to_review.xlsx) lists all 3,631 losing trades and the 1,170 winners under the version 2 rules for comparison, with New York times and prices, for replay on a chart. Made by [export_trades.py](export_trades.py).
 
-On gold and EUR/USD, 33% of losing trades were 1R or more in profit first, and 11% were 2R or more. Coin-flip entries would give 33% and 11% as well, so the losers show no sign of a stop or target problem.
+On gold and EUR/USD, 34% of losing trades were 1R or more in profit first, and 11% were 2R or more. Coin-flip entries would give 33% and 11% as well, so the losers show no sign of a stop or target problem.
 
 [Full results](results.txt) · [backtest](backtest.py) · [sensitivity](sensitivity.py) · [gold longs](gold_longs.py) · [older gold](old_gold.py)
