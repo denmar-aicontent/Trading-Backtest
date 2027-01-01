@@ -1,6 +1,6 @@
 # Pattern search: reversal, continuation and pullback
 
-**Verdict: no combination is proven.** Two are worth watching in the journal. All results are from tests here **[T]**; tags are explained in [the research index](../README.md).
+**Verdict: no combination is proven.** The two best leads were then tested on five new markets, and **both failed**. All results are from tests here **[T]**; tags are explained in [the research index](../README.md).
 
 I combined 15 chart locations with 6 candlesticks and trend or time filters, on 15-minute, 1-hour and 4-hour charts of EUR/USD, gold and Bitcoin (2018-2026).
 
@@ -12,9 +12,27 @@ I combined 15 chart locations with 6 candlesticks and trend or time filters, on 
 
 The 10 finalists averaged **+0.25R** a trade in the search half and **-0.08R** on data they had not seen. That is what picking the best-looking backtest usually gives you.
 
-## Two to watch
+## The two best leads failed on new markets
 
-Neither passed. Both stayed profitable after costs in all three periods with the markets combined, but the margin over ordinary entries was too small to rule out luck. I picked them out after seeing the results, which flatters them.
+GBP/USD, USD/JPY, AUD/USD, silver and Ethereum were never used in the search. Rules and pass mark were saved before the run.
+
+| | Trend pullback + engulfing | Double bottom / double top |
+|---|---|---|
+| Net per trade, original three markets | +0.20R | +0.20R |
+| **Net per trade, five new markets** | **+0.04R** (707 trades) | **+0.03R** (640 trades) |
+| Win rate, new markets | 37% | 37% |
+| GBP/USD | +0.16 | +0.06 |
+| USD/JPY | -0.07 | -0.10 |
+| AUD/USD | +0.07 | -0.14 |
+| Silver | -0.12 | +0.15 |
+| Ethereum | +0.12 | +0.13 |
+| Result | Not passed | Not passed |
+
+Most of the profit disappeared, and what is left is within luck. In the newer half of the new-market data, both lost money or roughly broke even. Costs: 0.8 pips round trip on the currency pairs and EUR/USD and gold; 10 basis points assumed on crypto and silver. [Results](tests/unseen_results.txt).
+
+## How they looked in the search
+
+Neither passed the search either. Both stayed profitable after costs in all three periods with the markets combined, but the margin over ordinary entries was too small to rule out luck. I picked them out after seeing the results, which flatters them.
 
 | | Trend pullback + engulfing | Double bottom / double top |
 |---|---|---|
@@ -90,6 +108,7 @@ Average R each candlestick **added** to a location, before costs:
 - Costs are assumed: 0.8 basis points EUR/USD, 1.2 gold, 10 Bitcoin, round trip. Swap and funding are not included.
 - Each setup was compared with other entries in the same hour, year and direction, using the same stop rule. Trades close after 96 candles at the latest.
 - Every pattern had to be turned into fixed numbers. Your eye may pick better ones, which is what the journal can show.
-- These markets have now been searched, so a fair re-test of the two leads needs new trades or other markets.
+- All eight markets have now been used for these two leads. Any further fair test needs new trades.
+- This page's search tables use the first cost assumptions. With 0.8 pips on EUR/USD and gold the verdict is the same: no finalist passed the check ([results](tests/results_0.8pips.txt)).
 
-[Search script](tests/pattern_search.py), [closer look](tests/leads.py), [full results](tests/results.txt).
+[Search script](tests/pattern_search.py), [closer look](tests/leads.py), [new-market test](tests/unseen_markets.py), [full results](tests/results.txt).

@@ -69,6 +69,24 @@ Net profit per trade in R, after costs (number of trades):
 
 Assumptions: one pip is 0.0001 on EUR/USD and $0.10 on gold. Bitcoin has no pip, so 0.01% of price was used. The "first candle" is the first of the unbroken run of same-colour candles that ends by breaking structure. Trades close after 96 candles if neither stop nor target is hit. [Script](tests/mss_fvg_test.py), [results](tests/mss_fvg_results.txt).
 
+## With your cost: 0.8 pips round trip [T]
+
+Everything above was rerun for EUR/USD (0.00008) and gold ($0.08, taking one pip as $0.10). **Still nothing passed.** What changed:
+
+| Net per trade | EUR/USD before / now | Gold before / now |
+|---|---|---|
+| Inverse FVG, 2:1 | -0.06 / -0.05 | -0.01 / **+0.02** |
+| CISD, 2:1 | -0.09 / -0.08 | -0.02 / **+0.03** |
+| Fair value gap, 2:1 | -0.34 / -0.30 | -0.23 / -0.08 |
+| MSS + FVG 1:3, 1-hour, 3-5 pip stop | +0.04 to +0.07 / +0.05 to +0.08 | +0.02 to +0.07 / **+0.10 to +0.14** |
+
+- **EUR/USD barely moves**, because the first assumption was already about 0.9 pips.
+- **Gold improves, but only if the cost really is $0.08 an ounce.** Check your broker's gold spread before relying on this.
+- **Gold inverse FVG** is now slightly positive in both periods, but its edge is too small to rule out luck (z 2.3, needs 3.3).
+- **Gold MSS + FVG on 1-hour** rests on 157 trades, and most of the profit came from the last 40% of the period.
+
+[Results](tests/results_0.8pips.txt).
+
 ## How it was tested
 
 - **Data:** January 2018 to November 2026, 15-minute charts, with 1-minute prices deciding fills. EUR/USD and gold from HistData, Bitcoin from Binance. February-July 2023 is left out for EUR/USD and gold because hours are missing.
