@@ -32,7 +32,7 @@ Rules given by the user. The 1:3 target is from their earlier test request and e
 - **Entry, in three steps (user's fixed rule, 2027-01-01):**
   1. **1-hour:** wait for price to touch the 50% level of the pivot candle. Do not buy yet
   2. **15-minute:** wait for an MSS in the trade direction
-  3. **1-minute:** limit order at the 50% level of the chosen candle
+  3. **1-minute:** limit order at the 50% level of the last bearish candle before the push up (MSS down: last bullish candle before the push down). This differs from the 1-hour pivot rule
 - **Stop (user's fixed rule, 2027-01-01):** 3-5 pips below the **15-minute low** that formed before the 15-minute MSS, not the 1-hour sweep low. For an MSS down, 3-5 pips above the 15-minute high (mirrored). On gold 1 pip = $0.10 of price (user: 0.01 lot is $0.10 per pip), so 3-5 pips is $0.30-$0.50
 - **Target:** 1:3
 - **Invalid if:** not stated
@@ -52,5 +52,5 @@ Result: win / loss / break-even / open / unknown. Named by: me / Claude.
 - Example 1 has two candidates for "last bearish candle": 22:00 New York, at the turn (used), and 01:00, a small red candle inside the move up, just before the MSS candle. The user confirmed: use the one before price turned, and ignore pauses inside the move.
 - Example 1: the stop is $0.40 **above** the sweep low (3941.53), so a retest of that low would hit it. This was the first 1-hour plan; the 1-minute entry below replaced it.
 - Example 1, 1m entry: after the 04:11 touch, price did not go below 3969.04 and reached 3994.20 by 06:45 New York time, when the first chart was paused.
-- Example 1, 1m candle: 03:43 is a pause inside the move up from 03:33. The pivot rule (last bearish candle before price turned) would give 03:32, with a 50% level of 3963.60, which was not reached after the 15m MSS by 06:45. How the 1m candle is chosen is still open.
+- Example 1, 1m candle: 03:43 is a pause inside the move up from 03:33. The pivot rule (last bearish candle before price turned) would give 03:32, with a 50% level of 3963.60, which was not reached after the 15m MSS by 06:45. The user's rule for 1m is instead "the candle before the push". Three candles fit on this chart: 03:43 (50% 3969.15, used), 03:47 (3969.57) and 03:54 (3971.73). Which push counts is still open.
 - Example 1, 15m MSS: small. The close cleared 3973.66 but not the earlier highs at 3977.20 and 3978.74. Which high must be broken is still open.
