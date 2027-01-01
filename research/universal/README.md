@@ -116,6 +116,9 @@ Ten days after closing beyond a 20-day high or low [T]:
 
 *Use it:* a breakout alone is not an edge. The journal should test what you add to it.
 
+### ICT setups
+None of 11 tested setups passed in any market after costs [T] ([details](../ict/README.md)).
+
 ### Chart patterns
 Some carried information in US stocks from 1962 to 1996 [A] ([Lo, Mamaysky & Wang](https://www.nber.org/papers/w7613)). Information is not the same as profit after costs, and this was not forex, gold or crypto. Your own log is the evidence that counts.
 

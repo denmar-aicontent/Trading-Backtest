@@ -8,6 +8,7 @@ Knowledge base to look things up in before judging a chart or a trade. Compiled 
 | [forex](forex/README.md) | Currency pairs: structure, drivers, sessions, carry |
 | [gold](gold/README.md) | XAU/USD and gold futures: drivers, news, safe-haven behaviour |
 | [crypto](crypto/README.md) | Bitcoin and altcoins: leverage, liquidations, weekends, fraud |
+| [ict](ict/README.md) | ICT chart terms, and how each setup did when tested |
 | [videos.md](videos.md) | Talks by credentialed speakers, and whether they have been reviewed |
 
 ## How far to trust each statement
@@ -17,7 +18,8 @@ Knowledge base to look things up in before judging a chart or a trade. Compiled 
 | **[A]** | Peer-reviewed or academic paper, central bank, or regulator |
 | **[B]** | Exchange, industry body or specialist data firm. Good data, but it may have something to sell |
 | **[C]** | News or secondary report. Used only for recent events |
-| **[T]** | Tested here on price data: [script](universal/tests/market_tests.py), [results](universal/tests/results_2027-01-01.txt) |
+| **[T]** | Tested here on price data: [script](universal/tests/market_tests.py), [results](universal/tests/results_2027-01-01.txt); ICT: [script](ict/tests/ict_tests.py), [results](ict/tests/results.txt) |
+| **[P]** | Practitioner teaching: useful definitions, not proof. Kept in `ict` only |
 | **[M]** | Arithmetic or definition |
 | **[K]** | Common market knowledge, not checked against a source. Verify before relying on it |
 
