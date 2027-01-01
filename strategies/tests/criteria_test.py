@@ -19,14 +19,15 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, backtest as B
 
-KZ = ((120, 300), (420, 600)); G = dict(bias=0, zone=0, kz=0); _entry = B.entry; C = {}
+KZ = ((120, 300), (420, 600)); G = dict(bias=0, zone=0, kz=0); _entry = B.entry
 VAR = {"Pivot 50 version 3": (), "+ strict bias (comparison)": ("bias",), "+ discount / premium": ("zone",), "+ killzone": ("kz",), "ALL FOUR CRITERIA": ("zone", "kz")}
 
 
 def events(M, sign):
-    if (id(M), sign) not in C:
-        He = M.tf["1h"][1]; C[(id(M), sign)] = [(He[j], L) for j, L in B.shifts(B.S(M.tf["1h"][0], sign), B.K1H)]
-    return C[(id(M), sign)]
+    C = M.__dict__.setdefault("events", {})
+    if sign not in C:
+        He = M.tf["1h"][1]; C[sign] = [(He[j], L) for j, L in B.shifts(B.S(M.tf["1h"][0], sign), B.K1H)]
+    return C[sign]
 
 
 def entry(M, m, w1, start, ready, stop_low, level, out, tag):
