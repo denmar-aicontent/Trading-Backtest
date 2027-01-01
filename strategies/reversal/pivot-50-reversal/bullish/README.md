@@ -23,6 +23,12 @@ Times and prices were checked against price data.
 | Fill | 1 July, 04:11 | Low of 3969.04 |
 | Target | 1 July, 07:00 | Price passed 3998.54 and closed the hour at 4030.00. The stop was never touched |
 
+**Take-profit comparison**, R from the drawn entry and stop:
+
+| Trade | 1:3 | Next session high at 3R or more | Swing high |
+|---|---|---|---|
+| 1 | 3998.54, +3.0R, 07:00 | Sydney high 4017.88, +5.0R, 07:11 | 26 June high 4095.80, +13.0R, 09:45 |
+
 **Notes**
 
 - The exact rule levels are entry 3969.15, stop 3959.40 to 3959.60, target 3997.80 to 3998.40. They also won. The drawn stop was 1 pip below the 15-minute low, not 3-5.

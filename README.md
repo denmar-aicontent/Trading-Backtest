@@ -8,7 +8,7 @@ My trading journal: every strategy and chart pattern I use, with each example an
 |---|---|---|---|---|---|---|---|---|
 | Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bullish](strategies/reversal/pivot-50-reversal/bullish/README.md) | 1 | 1 | 0 | 0 | 100% | +3.0 |
 | Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bearish](strategies/reversal/pivot-50-reversal/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
-| Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bullish](strategies/continuation/session-retest-continuation/bullish/README.md) | 1 (open) | 0 | 0 | 0 | - | - |
+| Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bullish](strategies/continuation/session-retest-continuation/bullish/README.md) | 1 | 1 | 0 | 0 | 100% | +3.0 |
 | Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bearish](strategies/continuation/session-retest-continuation/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
 | [Pullback](strategies/pullback/README.md) | _None yet_ | | | | | | | |
 

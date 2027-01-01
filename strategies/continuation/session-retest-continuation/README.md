@@ -26,6 +26,7 @@ Steps 3 to 6 are carried over from Pivot 50 Reversal, with the same definitions.
 
 ### Not decided yet
 
+- **Take profit:** 1:3 is still the rule. Two alternatives are being compared in the [trade log](bullish/README.md): the next session high at 3R or more, and the swing high
 - After a failed close, can the same level be used again later?
 
 ## What sets it apart
