@@ -67,7 +67,7 @@ def trades(M, P, rng, draws=20):
         rows.append(dict(sym=M.sym, time=M.ny[t], day=M.day[t], year=M.year[t], sign=r["sign"], hour=M.hour[t], entry=r["sign"] * r["px"], stop=r["sign"] * r["stop"], pips=risk / M.pip, through=(r["lim"] - m.l[t]) / M.pip, exit=M.ny[free], all3=R, gross=R, cost=c, net=R - c, net3=R - c))
         a, z = np.searchsorted(M.ks, [M.key[t], M.key[t] + 1]); w = risk / M.atr[t]
         for g in M.order[rng.integers(a, z, draws)]:
-            if M.atr[g] > 0: rk = w * M.atr[g]; p = m.o[g]; rnd.append((M.sym, n, M.day[g], r["sign"], B.walk(m, g, p, p - rk, 0, False)[0]))
+            if M.atr[g] > 0 and w > 0: rk = w * M.atr[g]; p = m.o[g]; rnd.append((M.sym, n, M.day[g], r["sign"], B.walk(m, g, p, p - rk, 0, False)[0]))
     return pd.DataFrame(rows), pd.DataFrame(rnd, columns=["sym", "n", "day", "sign", "R"])
 
 

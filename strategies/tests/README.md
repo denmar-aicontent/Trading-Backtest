@@ -1,5 +1,7 @@
 # Backtest results
 
+This page covers Pivot 50 Reversal and Session Retest Continuation. Demand Zone Pullback has its results on [its own page](../pullback/demand-zone-pullback/README.md).
+
 Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were saved before each run. All results are **[T]**, tested here.
 
 **Neither strategy has passed. Version 3 is the current one.**
