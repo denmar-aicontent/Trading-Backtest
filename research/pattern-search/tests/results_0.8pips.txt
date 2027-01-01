@@ -1,101 +1,102 @@
 Rerun with the user's cost: 0.8 pips round trip on EUR/USD and gold. PIPS=0.8
-839 combinations x 4 scopes; 1994 had 60+ trades in the search half.
-Search half: 11 finalists. Expected by luck alone (z >= 2.5, ignoring cost): about 12
-Passed check: 0   passed confirm: 0   PROVEN (z23 >= 2.61): 0
+839 combinations x 4 scopes; 1996 had 60+ trades in the search half.
+Search half: 12 finalists. Expected by luck alone (z >= 2.5, ignoring cost): about 12
+Passed check: 0   passed confirm: 0   PROVEN (z23 >= 2.64): 0
 
 FINALISTS. 1 = search, 2 = check, 3 = confirm, 23 = the unseen half. R per trade, 2:1 target
  scope chart               location           candle      filter   n1  win1  edge1    z1  net1  n2     z2   net2  n3     z3   net3  n23  win23  edge23    z23  net23  check  confirm  PROVEN  net23_1:1  net23_3:1
-   ALL    1h           P: to EMA 20        engulfing 7am-12pm NY  232 0.427  0.269 2.608 0.235 111  1.027  0.131 152  2.069  0.202  263  0.418   0.200  2.231  0.172  False    False   False      0.059      0.161
+   ALL    1h           P: to EMA 20        engulfing 7am-12pm NY  232 0.427  0.269 2.604 0.235 111  1.027  0.131 152  2.069  0.202  263  0.418   0.200  2.231  0.172  False    False   False      0.059      0.161
 BTCUSD 15min           P: to EMA 20          tweezer 7am-12pm NY  324 0.457  0.376 4.274 0.042 158  1.010 -0.376 129  0.819 -0.440  287  0.369   0.115  1.301 -0.405  False    False   False     -0.453     -0.537
 BTCUSD    1h           P: to EMA 50        engulfing        none  165 0.436  0.311 2.508 0.208  99  0.157 -0.125 114  1.700  0.083  213  0.385   0.120  1.241 -0.013  False    False   False     -0.111      0.115
-   ALL    1h    R: sweep of old low        engulfing 7am-12pm NY  232 0.431  0.244 2.967 0.202 109  0.228 -0.006 101  1.063  0.083  210  0.381   0.082  0.859  0.037  False    False   False      0.012      0.107
-   ALL    1h P: into fair value gap    strong candle        none  114 0.482  0.406 2.824 0.387  59  0.486  0.079  67  0.597  0.120  126  0.397   0.097  0.778  0.100  False    False   False      0.075      0.106
+   ALL    1h    R: sweep of old low        engulfing 7am-12pm NY  232 0.431  0.245 2.979 0.202 109  0.228 -0.006 101  1.063  0.083  210  0.381   0.082  0.859  0.037  False    False   False      0.012      0.107
+   ALL    1h P: into fair value gap    strong candle        none  114 0.482  0.405 2.819 0.387  59  0.486  0.079  67  0.597  0.120  126  0.397   0.097  0.778  0.100  False    False   False      0.075      0.106
 BTCUSD    1h  P: 50-79% retracement        engulfing 7am-12pm NY   65 0.538  0.625 3.299 0.533  30  0.231 -0.079  42  0.750  0.103   72  0.403   0.138  0.744  0.027  False    False   False      0.098     -0.085
 BTCUSD 15min  P: 50-79% retracement     morning star 7am-12pm NY   75 0.507  0.509 2.891 0.295  32 -0.641 -0.495  47  1.166 -0.167   79  0.367   0.104  0.619 -0.300  False    False   False     -0.439     -0.237
-   ALL 15min       R: old low holds inside-bar break        none 1439 0.380  0.112 2.948 0.003 610  0.096 -0.183 692  0.474 -0.145 1302  0.346   0.014  0.422 -0.163  False    False   False     -0.160     -0.179
-EURUSD 15min  P: 50-79% retracement          pin bar daily trend  308 0.406  0.207 2.516 0.058 128  0.131 -0.135 163 -0.550 -0.197  291  0.330  -0.027 -0.326 -0.169  False    False   False     -0.163     -0.129
+   ALL 15min       R: old low holds inside-bar break        none 1439 0.380  0.112 2.951 0.003 610  0.096 -0.183 692  0.474 -0.145 1302  0.346   0.014  0.422 -0.163  False    False   False     -0.160     -0.179
+XAUUSD    4h       R: old low holds       any candle        none  208 0.409  0.244 2.523 0.175  77 -0.680 -0.099 101  0.744  0.053  178  0.331   0.016  0.163 -0.013  False    False   False     -0.087     -0.166
+EURUSD 15min  P: 50-79% retracement          pin bar daily trend  308 0.406  0.207 2.518 0.058 128  0.131 -0.135 163 -0.550 -0.197  291  0.330  -0.027 -0.326 -0.169  False    False   False     -0.163     -0.129
 EURUSD    1h    R: sweep of old low        engulfing 7am-12pm NY   88 0.477  0.407 2.935 0.373  35 -0.812 -0.188  39  0.181  0.023   74  0.351  -0.071 -0.452 -0.077  False    False   False     -0.153      0.013
-EURUSD    1h    R: sweep of old low        engulfing        none  188 0.436  0.256 2.543 0.221  78 -0.961 -0.173  78 -0.396 -0.097  156  0.327  -0.103 -0.975 -0.135  False    False   False     -0.172     -0.022
+EURUSD    1h    R: sweep of old low        engulfing        none  188 0.436  0.256 2.546 0.221  78 -0.961 -0.173  78 -0.396 -0.097  156  0.327  -0.103 -0.975 -0.135  False    False   False     -0.172     -0.022
 
-UNSEEN-HALF CHECK OF THE SEARCH ITSELF: average net R of finalists, search half vs unseen half: 0.232 -0.084
+UNSEEN-HALF CHECK OF THE SEARCH ITSELF: average net R of finalists, search half vs unseen half: 0.228 -0.078
 
 ALL DATA, pooled, location alone
 chart                 location     n   win   edge      z    net
-15min    C: 20-candle breakout 17752 0.336 -0.034 -2.850 -0.127
-15min       C: bull flag break  3680 0.322 -0.058 -2.387 -0.160
-15min         C: squeeze break 13663 0.329 -0.031 -2.334 -0.159
-15min    P: 50-79% retracement 21044 0.338  0.005  0.484 -0.322
-15min   P: into fair value gap  8687 0.352  0.037  2.349 -0.195
-15min P: retest of broken high  7961 0.340  0.012  0.780 -0.270
-15min             P: to EMA 20 24352 0.334 -0.004 -0.380 -0.301
-15min             P: to EMA 50 17028 0.338  0.005  0.456 -0.302
-15min          R: RSI below 30 16228 0.333 -0.008 -0.727 -0.294
-15min        R: RSI divergence 10608 0.337  0.003  0.194 -0.243
-15min R: below lower Bollinger 51212 0.336  0.002  0.348 -0.327
+15min    C: 20-candle breakout 17752 0.336 -0.034 -2.851 -0.127
+15min       C: bull flag break  3680 0.322 -0.058 -2.394 -0.160
+15min         C: squeeze break 13663 0.329 -0.031 -2.337 -0.159
+15min    P: 50-79% retracement 21044 0.338  0.005  0.477 -0.322
+15min   P: into fair value gap  8687 0.352  0.037  2.355 -0.195
+15min P: retest of broken high  7961 0.340  0.012  0.779 -0.270
+15min             P: to EMA 20 24352 0.334 -0.004 -0.373 -0.301
+15min             P: to EMA 50 17028 0.338  0.005  0.458 -0.302
+15min          R: RSI below 30 16228 0.333 -0.008 -0.732 -0.294
+15min        R: RSI divergence 10608 0.337  0.003  0.200 -0.243
+15min R: below lower Bollinger 51212 0.336  0.002  0.336 -0.327
 15min   R: double bottom break  6732 0.344 -0.003 -0.149 -0.130
-15min     R: inverse H&S break  3186 0.319 -0.089 -3.799 -0.205
-15min         R: old low holds 22786 0.342  0.009  1.041 -0.257
-15min      R: sweep of old low 21153 0.344  0.016  1.796 -0.210
-   1h    C: 20-candle breakout  4439 0.354  0.003  0.109 -0.025
-   1h       C: bull flag break  1147 0.348  0.001  0.017 -0.027
-   1h         C: squeeze break  3647 0.336 -0.020 -0.771 -0.069
-   1h    P: 50-79% retracement  5270 0.347  0.023  1.144 -0.106
-   1h   P: into fair value gap  2258 0.354  0.045  1.428 -0.047
-   1h P: retest of broken high  2064 0.335 -0.010 -0.308 -0.135
-   1h             P: to EMA 20  6004 0.346  0.023  1.213 -0.101
-   1h             P: to EMA 50  4173 0.341  0.005  0.223 -0.119
-   1h          R: RSI below 30  4858 0.310 -0.063 -3.202 -0.216
-   1h        R: RSI divergence  3082 0.333 -0.004 -0.139 -0.133
-   1h R: below lower Bollinger 13262 0.325 -0.028 -2.493 -0.178
+15min     R: inverse H&S break  3186 0.319 -0.089 -3.795 -0.205
+15min         R: old low holds 22786 0.342  0.009  1.032 -0.257
+15min      R: sweep of old low 21153 0.344  0.016  1.791 -0.210
+   1h    C: 20-candle breakout  4439 0.354  0.003  0.114 -0.025
+   1h       C: bull flag break  1147 0.348  0.001  0.014 -0.027
+   1h         C: squeeze break  3647 0.336 -0.020 -0.778 -0.069
+   1h    P: 50-79% retracement  5270 0.347  0.023  1.148 -0.106
+   1h   P: into fair value gap  2258 0.354  0.045  1.431 -0.047
+   1h P: retest of broken high  2064 0.335 -0.009 -0.305 -0.135
+   1h             P: to EMA 20  6004 0.346  0.023  1.212 -0.101
+   1h             P: to EMA 50  4173 0.341  0.005  0.225 -0.119
+   1h          R: RSI below 30  4858 0.310 -0.063 -3.200 -0.216
+   1h        R: RSI divergence  3082 0.333 -0.004 -0.141 -0.133
+   1h R: below lower Bollinger 13262 0.325 -0.028 -2.504 -0.178
    1h   R: double bottom break  1604 0.362  0.056  1.675 -0.001
-   1h     R: inverse H&S break   862 0.346 -0.018 -0.376 -0.064
-   1h         R: old low holds  5328 0.329 -0.019 -1.034 -0.144
-   1h      R: sweep of old low  5179 0.338  0.001  0.074 -0.100
-   4h    C: 20-candle breakout  1165 0.387  0.029  0.680  0.103
-   4h       C: bull flag break   284 0.373 -0.011 -0.137  0.076
-   4h         C: squeeze break   853 0.359 -0.024 -0.496  0.028
-   4h    P: 50-79% retracement  1349 0.329 -0.078 -2.059 -0.081
-   4h   P: into fair value gap   667 0.343 -0.048 -0.863 -0.035
-   4h P: retest of broken high   558 0.339 -0.052 -0.905 -0.051
-   4h             P: to EMA 20  1488 0.352 -0.023 -0.624 -0.004
-   4h             P: to EMA 50  1001 0.344 -0.039 -0.836 -0.035
-   4h          R: RSI below 30  1355 0.303 -0.036 -0.929 -0.168
-   4h        R: RSI divergence   836 0.330  0.033  0.665 -0.081
-   4h R: below lower Bollinger  3360 0.315 -0.027 -1.132 -0.129
-   4h   R: double bottom break   390 0.415  0.210  2.953  0.201
-   4h     R: inverse H&S break   235 0.289 -0.170 -1.922 -0.185
-   4h         R: old low holds  1343 0.334  0.023  0.615 -0.070
-   4h      R: sweep of old low  1254 0.333  0.022  0.581 -0.069
+   1h     R: inverse H&S break   862 0.346 -0.018 -0.384 -0.064
+   1h         R: old low holds  5328 0.329 -0.019 -1.030 -0.144
+   1h      R: sweep of old low  5179 0.338  0.001  0.068 -0.100
+   4h    C: 20-candle breakout  1162 0.388  0.031  0.726  0.106
+   4h       C: bull flag break   284 0.373 -0.012 -0.141  0.076
+   4h         C: squeeze break   853 0.359 -0.024 -0.506  0.028
+   4h    P: 50-79% retracement  1348 0.329 -0.077 -2.040 -0.080
+   4h   P: into fair value gap   670 0.343 -0.047 -0.855 -0.036
+   4h P: retest of broken high   557 0.339 -0.051 -0.881 -0.049
+   4h             P: to EMA 20  1491 0.353 -0.021 -0.578 -0.002
+   4h             P: to EMA 50  1001 0.344 -0.040 -0.841 -0.035
+   4h          R: RSI below 30  1355 0.303 -0.037 -0.936 -0.168
+   4h        R: RSI divergence   838 0.332  0.038  0.767 -0.076
+   4h R: below lower Bollinger  3358 0.315 -0.029 -1.238 -0.131
+   4h   R: double bottom break   390 0.415  0.210  2.948  0.201
+   4h     R: inverse H&S break   235 0.289 -0.170 -1.923 -0.185
+   4h         R: old low holds  1341 0.335  0.026  0.714 -0.067
+   4h      R: sweep of old low  1254 0.333  0.023  0.628 -0.067
 
 ALL DATA, pooled: average edge that each candlestick ADDS to the same location (no filter)
 chart             15min     1h     4h
 candle                               
-engulfing         0.005  0.005 -0.034
-inside-bar break -0.040 -0.021 -0.030
+engulfing         0.005  0.005 -0.031
+inside-bar break -0.040 -0.021 -0.013
 morning star      0.015  0.041  0.053
-pin bar          -0.035 -0.031  0.004
-strong candle     0.001  0.050  0.046
-tweezer          -0.000  0.020 -0.017
+pin bar          -0.035 -0.031  0.011
+strong candle     0.001  0.050  0.047
+tweezer          -0.000  0.020 -0.016
 
 Per market, all data, net R by location alone
 scope                    BTCUSD             EURUSD             XAUUSD            
 chart                     15min    1h    4h  15min    1h    4h  15min    1h    4h
 location                                                                         
-C: 20-candle breakout     -0.20 -0.01  0.11  -0.13 -0.09 -0.00  -0.02  0.02  0.20
+C: 20-candle breakout     -0.20 -0.01  0.11  -0.13 -0.09  0.01  -0.02  0.02  0.20
 C: bull flag break        -0.24 -0.03 -0.02  -0.17 -0.10  0.22  -0.04  0.06  0.09
 C: squeeze break          -0.24 -0.08 -0.08  -0.18 -0.10  0.08  -0.00 -0.01  0.19
-P: 50-79% retracement     -0.50 -0.20 -0.13  -0.23 -0.05 -0.12  -0.08 -0.01  0.03
-P: into fair value gap    -0.37 -0.13 -0.02  -0.13 -0.05 -0.11  -0.02  0.09  0.02
-P: retest of broken high  -0.44 -0.19 -0.18  -0.21 -0.20 -0.16  -0.07  0.02  0.25
+P: 50-79% retracement     -0.50 -0.20 -0.13  -0.23 -0.05 -0.11  -0.08 -0.01  0.02
+P: into fair value gap    -0.37 -0.13 -0.02  -0.13 -0.05 -0.12  -0.02  0.09  0.03
+P: retest of broken high  -0.44 -0.19 -0.18  -0.21 -0.20 -0.15  -0.07  0.02  0.25
 P: to EMA 20              -0.47 -0.15 -0.04  -0.26 -0.09 -0.03  -0.07 -0.03  0.08
 P: to EMA 50              -0.48 -0.16 -0.02  -0.22 -0.08 -0.06  -0.07 -0.09 -0.03
 R: RSI below 30           -0.53 -0.38 -0.25  -0.16 -0.12 -0.14  -0.10 -0.07 -0.08
-R: RSI divergence         -0.44 -0.22 -0.10  -0.17 -0.11 -0.03  -0.04 -0.02 -0.10
-R: below lower Bollinger  -0.55 -0.28 -0.24  -0.22 -0.12 -0.10  -0.08 -0.07  0.01
+R: RSI divergence         -0.44 -0.22 -0.10  -0.17 -0.11 -0.02  -0.04 -0.02 -0.10
+R: below lower Bollinger  -0.55 -0.28 -0.24  -0.22 -0.12 -0.11  -0.08 -0.07  0.00
 R: double bottom break    -0.22 -0.08  0.18  -0.11  0.08  0.34  -0.01  0.05  0.09
 R: inverse H&S break      -0.31 -0.11 -0.39  -0.24 -0.09 -0.14   0.03  0.03  0.04
-R: old low holds          -0.43 -0.24 -0.17  -0.18 -0.09 -0.08  -0.08 -0.04  0.08
-R: sweep of old low       -0.35 -0.14 -0.14  -0.16 -0.11 -0.02  -0.04 -0.03 -0.01
+R: old low holds          -0.43 -0.24 -0.17  -0.18 -0.09 -0.08  -0.08 -0.04  0.09
+R: sweep of old low       -0.35 -0.14 -0.14  -0.16 -0.11 -0.02  -0.04 -0.03 -0.00
 
 double bottom (break expected after bar 108): [109]
 second low much lower (expect none): []
@@ -110,35 +111,35 @@ bull flag after uptrend, bars total 352 : [335]
    targets all data net 1:1,2:1,3:1 [0.078, 0.202, 0.199]
 
  ('1h', 'P: to EMA 20', 'any candle', '7am-12pm NY')
-  ALL     search: n=1216 win=0.34 edge=-0.01 z=-0.1 net=-0.08 | check: n=557 win=0.38 edge=+0.12 z=2.0 net=-0.02 | confirm: n=578 win=0.36 edge=+0.03 z=0.4 net=-0.07 | all: n=2351 win=0.35 edge=+0.03 z=1.1 net=-0.07
-  EURUSD  search: n=329 win=0.35 edge=+0.01 z=0.1 net=-0.04 | check: n=124 win=0.39 edge=+0.10 z=0.7 net=+0.09 | confirm: n=159 win=0.38 edge=+0.09 z=0.8 net=+0.03 | all: n=612 win=0.36 edge=+0.05 z=0.8 net=+0.00
+  ALL     search: n=1217 win=0.34 edge=-0.00 z=-0.1 net=-0.08 | check: n=557 win=0.38 edge=+0.12 z=2.0 net=-0.02 | confirm: n=578 win=0.36 edge=+0.03 z=0.4 net=-0.07 | all: n=2352 win=0.35 edge=+0.03 z=1.1 net=-0.07
+  EURUSD  search: n=330 win=0.35 edge=+0.01 z=0.2 net=-0.04 | check: n=124 win=0.39 edge=+0.10 z=0.7 net=+0.09 | confirm: n=159 win=0.38 edge=+0.09 z=0.8 net=+0.03 | all: n=613 win=0.36 edge=+0.05 z=0.9 net=+0.01
   XAUUSD  search: n=377 win=0.31 edge=-0.06 z=-0.8 net=-0.08 | check: n=160 win=0.40 edge=+0.15 z=1.3 net=+0.17 | confirm: n=169 win=0.34 edge=-0.06 z=-0.6 net=-0.00 | all: n=706 win=0.34 edge=-0.01 z=-0.2 net=-0.01
   BTCUSD  search: n=510 win=0.35 edge=+0.03 z=0.4 net=-0.11 | check: n=273 win=0.37 edge=+0.12 z=1.3 net=-0.18 | confirm: n=250 win=0.36 edge=+0.05 z=0.5 net=-0.19 | all: n=1033 win=0.36 edge=+0.06 z=1.2 net=-0.15
-   targets all data net 1:1,2:1,3:1 [-0.094, -0.067, -0.075]
+   targets all data net 1:1,2:1,3:1 [-0.095, -0.066, -0.074]
 
  ('1h', 'P: to EMA 20', 'engulfing', 'none')
-  ALL     search: n=632 win=0.38 edge=+0.13 z=2.3 net=+0.08 | check: n=274 win=0.38 edge=+0.10 z=1.0 net=+0.03 | confirm: n=363 win=0.42 edge=+0.22 z=2.8 net=+0.16 | all: n=1269 win=0.39 edge=+0.15 z=3.6 net=+0.09
+  ALL     search: n=632 win=0.38 edge=+0.13 z=2.3 net=+0.08 | check: n=274 win=0.38 edge=+0.10 z=1.0 net=+0.03 | confirm: n=363 win=0.42 edge=+0.22 z=2.8 net=+0.16 | all: n=1269 win=0.39 edge=+0.15 z=3.5 net=+0.09
   EURUSD  search: n=187 win=0.36 edge=+0.05 z=0.5 net=+0.02 | check: n=70 win=0.36 edge=+0.06 z=0.3 net=+0.03 | confirm: n=94 win=0.34 edge=-0.00 z=-0.0 net=-0.06 | all: n=351 win=0.35 edge=+0.04 z=0.5 net=-0.00
   XAUUSD  search: n=174 win=0.39 edge=+0.16 z=1.6 net=+0.16 | check: n=67 win=0.30 edge=-0.12 z=-0.7 net=-0.10 | confirm: n=87 win=0.49 edge=+0.40 z=2.5 net=+0.48 | all: n=328 win=0.40 edge=+0.17 z=2.1 net=+0.19
   BTCUSD  search: n=271 win=0.39 edge=+0.16 z=1.7 net=+0.06 | check: n=137 win=0.42 edge=+0.22 z=1.8 net=+0.10 | confirm: n=182 win=0.43 edge=+0.25 z=2.2 net=+0.13 | all: n=590 win=0.41 edge=+0.20 z=3.3 net=+0.09
    targets all data net 1:1,2:1,3:1 [0.011, 0.092, 0.146]
 
  ('1h', 'P: into fair value gap', 'strong candle', 'none')
-  ALL     search: n=114 win=0.48 edge=+0.41 z=2.8 net=+0.39 | check: n=59 win=0.41 edge=+0.08 z=0.5 net=+0.08 | confirm: n=67 win=0.39 edge=+0.11 z=0.6 net=+0.12 | all: n=240 win=0.44 edge=+0.24 z=2.5 net=+0.24
+  ALL     search: n=114 win=0.48 edge=+0.40 z=2.8 net=+0.39 | check: n=59 win=0.41 edge=+0.08 z=0.5 net=+0.08 | confirm: n=67 win=0.39 edge=+0.11 z=0.6 net=+0.12 | all: n=240 win=0.44 edge=+0.24 z=2.5 net=+0.24
   EURUSD  search: n=53 win=0.51 edge=+0.47 z=2.3 net=+0.45 | check: n=26 win=0.31 edge=-0.15 z=-0.7 net=-0.12 | confirm: n=22 win=0.41 edge=+0.24 z=0.8 net=+0.24 | all: n=101 win=0.44 edge=+0.26 z=1.8 net=+0.26
   XAUUSD  search: n=29 win=0.48 edge=+0.42 z=1.5 net=+0.42 | check: n=8 win=nan edge=+nan z=-9.0 net=-9.00 | confirm: n=21 win=0.38 edge=+0.03 z=0.1 net=+0.11 | all: n=58 win=0.45 edge=+0.28 z=1.4 net=+0.32
   BTCUSD  search: n=32 win=0.44 edge=+0.28 z=1.1 net=+0.25 | check: n=25 win=0.48 edge=+0.21 z=0.8 net=+0.16 | confirm: n=24 win=0.38 edge=+0.07 z=0.2 net=+0.02 | all: n=81 win=0.43 edge=+0.19 z=1.2 net=+0.15
    targets all data net 1:1,2:1,3:1 [0.127, 0.237, 0.27]
 
  ('1h', 'R: sweep of old low', 'engulfing', '7am-12pm NY')
-  ALL     search: n=232 win=0.43 edge=+0.24 z=3.0 net=+0.20 | check: n=109 win=0.37 edge=+0.03 z=0.2 net=-0.01 | confirm: n=101 win=0.40 edge=+0.14 z=1.1 net=+0.08 | all: n=442 win=0.41 edge=+0.17 z=2.6 net=+0.12
+  ALL     search: n=232 win=0.43 edge=+0.24 z=3.0 net=+0.20 | check: n=109 win=0.37 edge=+0.03 z=0.2 net=-0.01 | confirm: n=101 win=0.40 edge=+0.14 z=1.1 net=+0.08 | all: n=442 win=0.41 edge=+0.17 z=2.7 net=+0.12
   EURUSD  search: n=88 win=0.48 edge=+0.41 z=2.9 net=+0.37 | check: n=35 win=0.31 edge=-0.19 z=-0.8 net=-0.19 | confirm: n=39 win=0.38 edge=+0.04 z=0.2 net=+0.02 | all: n=162 win=0.42 edge=+0.19 z=1.8 net=+0.17
   XAUUSD  search: n=80 win=0.41 edge=+0.20 z=1.3 net=+0.18 | check: n=28 win=0.36 edge=+0.00 z=0.0 net=+0.02 | confirm: n=18 win=0.39 edge=+0.22 z=0.7 net=+0.16 | all: n=126 win=0.40 edge=+0.16 z=1.3 net=+0.14
   BTCUSD  search: n=64 win=0.39 edge=+0.08 z=0.5 net=-0.00 | check: n=46 win=0.41 edge=+0.22 z=1.1 net=+0.11 | confirm: n=44 win=0.41 edge=+0.19 z=0.9 net=+0.10 | all: n=154 win=0.40 edge=+0.15 z=1.4 net=+0.06
    targets all data net 1:1,2:1,3:1 [0.066, 0.123, 0.163]
 
  ('4h', 'R: double bottom break', 'any candle', 'none')
-  ALL     search: n=204 win=0.42 edge=+0.24 z=2.4 net=+0.23 | check: n=79 win=0.44 edge=+0.27 z=1.7 net=+0.29 | confirm: n=107 win=0.38 edge=+0.12 z=0.9 net=+0.08 | all: n=390 win=0.42 edge=+0.21 z=3.0 net=+0.20
+  ALL     search: n=204 win=0.42 edge=+0.24 z=2.4 net=+0.23 | check: n=79 win=0.44 edge=+0.27 z=1.7 net=+0.29 | confirm: n=107 win=0.38 edge=+0.12 z=0.9 net=+0.08 | all: n=390 win=0.42 edge=+0.21 z=2.9 net=+0.20
   EURUSD  search: n=54 win=0.43 edge=+0.25 z=1.3 net=+0.27 | check: n=23 win=0.52 edge=+0.45 z=1.6 net=+0.47 | confirm: n=29 win=0.48 edge=+0.41 z=1.5 net=+0.36 | all: n=106 win=0.46 edge=+0.34 z=2.4 net=+0.34
   XAUUSD  search: n=55 win=0.40 edge=+0.15 z=0.8 net=+0.14 | check: n=19 win=0.32 edge=-0.16 z=-0.6 net=-0.01 | confirm: n=25 win=0.36 edge=+0.01 z=0.0 net=+0.05 | all: n=99 win=0.37 edge=+0.05 z=0.4 net=+0.09
   BTCUSD  search: n=95 win=0.43 edge=+0.28 z=1.8 net=+0.26 | check: n=37 win=0.46 edge=+0.38 z=1.6 net=+0.32 | confirm: n=53 win=0.34 edge=+0.01 z=0.0 net=-0.06 | all: n=185 win=0.41 edge=+0.22 z=2.1 net=+0.18
@@ -152,8 +153,8 @@ bull flag after uptrend, bars total 352 : [335]
    targets all data net 1:1,2:1,3:1 [-0.048, -0.001, -0.001]
 
  ('4h', 'C: 20-candle breakout', 'any candle', 'none')
-  ALL     search: n=607 win=0.37 edge=+0.02 z=0.3 net=+0.06 | check: n=268 win=0.37 edge=-0.07 z=-0.8 net=+0.02 | confirm: n=290 win=0.44 edge=+0.15 z=1.8 net=+0.27 | all: n=1165 win=0.39 edge=+0.03 z=0.7 net=+0.10
-  EURUSD  search: n=188 win=0.32 edge=-0.09 z=-0.9 net=-0.06 | check: n=78 win=0.36 edge=-0.04 z=-0.3 net=+0.03 | confirm: n=81 win=0.41 edge=+0.10 z=0.6 net=+0.12 | all: n=347 win=0.35 edge=-0.04 z=-0.5 net=-0.00
-  XAUUSD  search: n=167 win=0.38 edge=+0.00 z=0.0 net=+0.07 | check: n=85 win=0.35 edge=-0.24 z=-1.5 net=+0.01 | confirm: n=98 win=0.53 edge=+0.34 z=2.4 net=+0.59 | all: n=350 win=0.41 edge=+0.04 z=0.5 net=+0.20
+  ALL     search: n=604 win=0.37 edge=+0.02 z=0.3 net=+0.07 | check: n=268 win=0.37 edge=-0.07 z=-0.8 net=+0.02 | confirm: n=290 win=0.44 edge=+0.15 z=1.8 net=+0.27 | all: n=1162 win=0.39 edge=+0.03 z=0.7 net=+0.11
+  EURUSD  search: n=186 win=0.32 edge=-0.08 z=-0.8 net=-0.05 | check: n=78 win=0.36 edge=-0.04 z=-0.3 net=+0.03 | confirm: n=81 win=0.41 edge=+0.10 z=0.6 net=+0.12 | all: n=345 win=0.35 edge=-0.03 z=-0.4 net=+0.01
+  XAUUSD  search: n=166 win=0.38 edge=+0.01 z=0.1 net=+0.08 | check: n=85 win=0.35 edge=-0.24 z=-1.5 net=+0.01 | confirm: n=98 win=0.53 edge=+0.34 z=2.4 net=+0.59 | all: n=349 win=0.42 edge=+0.04 z=0.5 net=+0.20
   BTCUSD  search: n=252 win=0.40 edge=+0.10 z=1.2 net=+0.15 | check: n=105 win=0.38 edge=+0.05 z=0.3 net=+0.03 | confirm: n=111 win=0.40 edge=+0.02 z=0.1 net=+0.10 | all: n=468 win=0.40 edge=+0.07 z=1.1 net=+0.11
-   targets all data net 1:1,2:1,3:1 [0.035, 0.103, 0.128]
+   targets all data net 1:1,2:1,3:1 [0.036, 0.106, 0.131]

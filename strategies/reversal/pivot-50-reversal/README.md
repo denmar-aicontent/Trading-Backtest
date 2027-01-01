@@ -55,4 +55,4 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-**Not passed.** 568 trades on gold and EUR/USD, 2018 to 2026: 24.8% reached 1:3, and the average was -0.07R after cost, no better than random entries. Gold longs were the best group at +0.19R over 144 trades, which is still within luck ([full results](../../tests/README.md)).
+**Not passed.** 567 trades on gold and EUR/USD, 2018 to 2026: 24.9% reached 1:3, and the average was -0.07R after cost, no better than random entries. Gold longs looked best at +0.19R over 144 trades, but lost 0.09R per trade over 150 trades on unseen gold from 2009 to 2017 ([full results](../../tests/README.md)).

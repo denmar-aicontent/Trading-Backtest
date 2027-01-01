@@ -6,11 +6,11 @@ I combined 15 chart locations with 6 candlesticks and trend or time filters, on 
 
 | Stage | Data | Left standing |
 |---|---|---|
-| Search | First half | 10 of 1,994 (luck alone: about 12) |
+| Search | First half | 11 of 1,996 (luck alone: about 12) |
 | Check | Next quarter | **0** |
 | Confirm | Last quarter | **0** |
 
-The 10 finalists averaged **+0.25R** a trade in the search half and **-0.08R** on data they had not seen. That is what picking the best-looking backtest usually gives you.
+The 11 finalists averaged **+0.24R** a trade in the search half and **-0.08R** on data they had not seen. That is what picking the best-looking backtest usually gives you.
 
 ## The two best leads failed on new markets
 
@@ -19,11 +19,11 @@ GBP/USD, USD/JPY, AUD/USD, silver and Ethereum were never used in the search. Ru
 | | Trend pullback + engulfing | Double bottom / double top |
 |---|---|---|
 | Net per trade, original three markets | +0.20R | +0.20R |
-| **Net per trade, five new markets** | **+0.04R** (707 trades) | **+0.03R** (640 trades) |
+| **Net per trade, five new markets** | **+0.03R** (708 trades) | **+0.03R** (640 trades) |
 | Win rate, new markets | 37% | 37% |
 | GBP/USD | +0.16 | +0.06 |
 | USD/JPY | -0.07 | -0.10 |
-| AUD/USD | +0.07 | -0.14 |
+| AUD/USD | +0.06 | -0.14 |
 | Silver | -0.12 | +0.15 |
 | Ethereum | +0.12 | +0.13 |
 | Result | Not passed | Not passed |
@@ -69,8 +69,8 @@ Average net R per trade, all markets and years, location alone:
 |---|---|---|---|---|
 | Reversal | Double bottom / top break | -0.15 | -0.01 | **+0.20** |
 | Reversal | Inverse / normal head and shoulders | -0.22 | -0.07 | -0.19 |
-| Reversal | Sweep of old low / high | -0.24 | -0.11 | -0.08 |
-| Reversal | RSI divergence | -0.28 | -0.15 | -0.09 |
+| Reversal | Sweep of old low / high | -0.24 | -0.11 | -0.07 |
+| Reversal | RSI divergence | -0.28 | -0.15 | -0.08 |
 | Reversal | Support or resistance holds | -0.29 | -0.16 | -0.08 |
 | Reversal | RSI below 30 / above 70 | -0.34 | -0.24 | -0.18 |
 | Reversal | Outside Bollinger Band | -0.37 | -0.20 | -0.14 |
@@ -93,8 +93,8 @@ Average R each candlestick **added** to a location, before costs:
 | Strong full-body candle | 0.00 | +0.05 | +0.05 |
 | Engulfing | +0.01 | +0.01 | -0.03 |
 | Tweezer | 0.00 | +0.02 | -0.02 |
-| Pin bar | -0.04 | -0.03 | 0.00 |
-| Inside-bar break | -0.04 | -0.02 | -0.03 |
+| Pin bar | -0.04 | -0.03 | +0.01 |
+| Inside-bar break | -0.04 | -0.02 | -0.01 |
 
 ## What to take from this
 

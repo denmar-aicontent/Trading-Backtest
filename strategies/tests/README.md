@@ -6,14 +6,14 @@ Run 2027-01-01 on 1-minute prices, January 2018 to November 2026, with 0.8 pips 
 
 | Gold + EUR/USD | Pivot 50 Reversal | Session Retest Continuation |
 |---|---|---|
-| Trades | 568 | 1,845 |
-| Reached 1:3 before the stop | 24.8% | 25.0% |
-| Average per trade before cost | -0.01R | -0.03R |
-| Random entries before cost | -0.01R | -0.03R |
+| Trades | 567 | 1,839 |
+| Reached 1:3 before the stop | 24.9% | 25.1% |
+| Average per trade before cost | -0.01R | -0.02R |
+| Random entries before cost | +0.02R | -0.01R |
 | **Average per trade after cost** | **-0.07R** | **-0.10R** |
 | First 60% / last 40% of the period | -0.06 / -0.09R | -0.13 / -0.06R |
 | Longest losing run | 19 | 24 |
-| Worst drawdown | 63R | 221R |
+| Worst drawdown | 62R | 222R |
 
 A 1:3 target needs 25% wins to break even before cost. Both strategies landed almost exactly there, which is what chance gives.
 
@@ -23,13 +23,28 @@ Net average per trade in R (number of trades):
 
 | | Pivot 50 Reversal | Session Retest Continuation |
 |---|---|---|
-| **Gold longs** | **+0.19 (144)** | **+0.09 (507)** |
-| Gold shorts | -0.25 (132) | -0.18 (403) |
-| EUR/USD longs | -0.14 (162) | -0.17 (475) |
-| EUR/USD shorts | -0.08 (130) | -0.18 (460) |
-| GBP/USD, USD/JPY, AUD/USD | -0.14 (854) | -0.15 (2,569) |
+| **Gold longs** | **+0.19 (144)** | **+0.09 (506)** |
+| Gold shorts | -0.25 (132) | -0.18 (401) |
+| EUR/USD longs | -0.14 (162) | -0.16 (472) |
+| EUR/USD shorts | -0.08 (129) | -0.18 (460) |
+| GBP/USD, USD/JPY, AUD/USD | -0.14 (855) | -0.15 (2,570) |
 
-**Gold longs are the only lead.** They were positive in both parts of the period for both strategies, and beat random gold longs by 0.19R and 0.13R before cost. That is still within luck (z 1.2 and 1.5), and the group was picked after seeing the results. Every trade in the journal so far is a gold long.
+**Gold longs were the only lead, and it then failed on older gold (below).** They were positive in both parts of the period for both strategies, and beat random gold longs by 0.19R and 0.14R before cost. That was within luck (z 1.3 and 1.5), and the group was picked after seeing the results. Every trade in the journal so far is a gold long.
+
+## Gold longs on older data: rejected
+
+Gold from March 2009 to December 2017 had never been used. Rules and pass mark were saved first.
+
+| Gold longs | Pivot 50 Reversal | Session Retest Continuation |
+|---|---|---|
+| 2018-2026, where the lead was found | +0.19R (144) | +0.09R (506) |
+| **2009-2017, unseen** | **-0.09R (150)** | **-0.18R (434)** |
+| Reached 1:3 in 2009-2017 | 24.0% | 22.8% |
+| Against random gold longs, before cost | 0.03R worse | 0.06R worse |
+| Both periods together | +0.05R (294) | -0.04R (940) |
+| Result | **Rejected** | **Rejected** |
+
+Both lost in the 2009-2012 and the 2013-2017 halves. Session Retest gold shorts made +0.05R (473) here, but lost 0.18R in 2018-2026, so that is not a lead either.
 
 ## Other findings
 
@@ -41,8 +56,9 @@ Net average per trade in R (number of trades):
 
 - The code finds both journal trades on its own, with the same entry and stop.
 - It uses no future prices: signals do not change when later data is removed.
+- HistData's clock follows New York up to 2018 and London from 2019. 18 days in 2018 were first one hour off; everything was rerun after the fix and no verdict changed.
 - February-July 2023 is missing for all markets. Swap is not included. Order fills assume a touch is enough, which is slightly generous.
 - Where the user gave no number, Claude chose one. They are listed at the top of [backtest.py](backtest.py).
 - **The code takes every setup.** A person skips some, and that judgement is not tested here. The journal is where it can show.
 
-[Full results](results.txt) · [backtest](backtest.py) · [sensitivity](sensitivity.py) · [gold longs](gold_longs.py)
+[Full results](results.txt) · [backtest](backtest.py) · [sensitivity](sensitivity.py) · [gold longs](gold_longs.py) · [older gold](old_gold.py)

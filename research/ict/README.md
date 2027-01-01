@@ -11,18 +11,18 @@ Average profit per trade in R at a 2:1 target. **Edge** = better than random ent
 | Setup | EUR/USD edge / net | Gold edge / net | Bitcoin edge / net | Verdict |
 |---|---|---|---|---|
 | Inverse FVG | +0.04 / -0.06 | +0.05 / -0.01 | +0.08 / -0.12 | **Small edge, smaller than costs** |
-| CISD | +0.05 / -0.09 | +0.06 / -0.02 | +0.10 / -0.16 | Not reliable; hint of an edge, unproven |
+| CISD | +0.06 / -0.09 | +0.06 / -0.02 | +0.10 / -0.16 | Not reliable; hint of an edge, unproven |
 | Fair value gap | +0.07 / -0.34 | +0.03 / -0.23 | +0.05 / -0.73 | Not reliable; tight stops make costs huge |
 | Breaker block | +0.09 / -0.12 | -0.03 / -0.16 | +0.04 / -0.41 | Not reliable; fails in gold |
 | Order block | +0.05 / -0.15 | +0.01 / -0.14 | -0.02 / -0.47 | Not reliable |
 | Turtle Soup | +0.03 / -0.17 | -0.01 / -0.14 | 0.00 / -0.33 | Not reliable |
 | Structure shift | +0.02 / -0.03 | -0.01 / -0.04 | 0.00 / -0.07 | Not reliable |
-| Judas swing | +0.03 / -0.03 | -0.01 / -0.03 | -0.07 / -0.18 | Not reliable |
+| Judas swing | +0.01 / -0.03 | 0.00 / -0.03 | -0.07 / -0.18 | Not reliable |
 | Optimal entry | -0.01 / -0.14 | +0.01 / -0.08 | -0.02 / -0.26 | Not reliable |
-| Silver Bullet, 15-min | +0.14 / +0.10 | +0.21 / +0.12 | +0.20 / +0.03 | Not enough data (91-140 trades each) |
-| Silver Bullet, 5-min | -0.06 / -0.22 | -0.07 / -0.15 | -0.10 / -0.41 | The good 15-min result did not repeat |
-| 2022 model, 15-min | +0.08 / +0.01 | +0.03 / -0.02 | +0.12 / -0.01 | Not enough data (172-213 trades each) |
-| 2022 model, 5-min | +0.01 / -0.12 | -0.03 / -0.13 | +0.06 / -0.26 | Not reliable (421-502 trades each) |
+| Silver Bullet, 15-min | +0.18 / +0.10 | +0.06 / +0.10 | +0.20 / +0.03 | Not enough data (90-141 trades each) |
+| Silver Bullet, 5-min | -0.13 / -0.22 | -0.08 / -0.17 | -0.10 / -0.41 | The good 15-min result did not repeat |
+| 2022 model, 15-min | +0.04 / -0.01 | +0.02 / -0.02 | +0.12 / -0.01 | Not enough data (172-212 trades each) |
+| 2022 model, 5-min | -0.02 / -0.12 | -0.09 / -0.13 | +0.06 / -0.26 | Not reliable (421-503 trades each) |
 
 1:1 and 3:1 targets were tested too, and nothing passed there either. [Full results](tests/results.txt).
 
