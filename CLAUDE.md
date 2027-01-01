@@ -23,6 +23,7 @@ The user sends chart images; file each one by pattern.
 - Before analysing a chart or answering a trading question, read `research/universal/README.md` and the folder for that market (`research/forex`, `research/gold` or `research/crypto`).
 - Evidence tags are defined in `research/README.md`. Keep them on anything added, with a link. Do not add broker marketing, signal sellers, influencer claims or unsourced win rates.
 - `research/ict` holds ICT definitions and test verdicts. Use its terms when the user does, or when a chart clearly shows one, and give the verdict with it. Tag practitioner teaching [P] and keep it in that folder; only tested results may leave it.
+- `research/pattern-search` holds tested reversal, continuation and pullback setups. Its two "to watch" setups are unproven: when a chart shows one, say so and log the result.
 - A claim goes in `universal` only if it holds in forex, gold and crypto. Say so when the evidence is mixed.
 - "Snapshot" sections are dated: re-check before using them.
 

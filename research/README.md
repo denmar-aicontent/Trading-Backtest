@@ -9,6 +9,7 @@ Knowledge base to look things up in before judging a chart or a trade. Compiled 
 | [gold](gold/README.md) | XAU/USD and gold futures: drivers, news, safe-haven behaviour |
 | [crypto](crypto/README.md) | Bitcoin and altcoins: leverage, liquidations, weekends, fraud |
 | [ict](ict/README.md) | ICT chart terms, and how each setup did when tested |
+| [pattern-search](pattern-search/README.md) | Reversal, continuation and pullback setups combined with candlesticks, tested |
 | [videos.md](videos.md) | Talks by credentialed speakers, and whether they have been reviewed |
 
 ## How far to trust each statement
