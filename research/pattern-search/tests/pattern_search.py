@@ -141,7 +141,7 @@ def collect(D, sym):
         b, f = rs(tf), rs(ff); stage = np.searchsorted(np.array([c.value for c in cuts]), b.df.index.as_unit("ns").asi8, "right")
         week = (b.df.index.as_unit("ns").asi8 // (7 * 86400 * 10 ** 9)); bias = T.daily_bias(b); busy = (b.hour >= 7) & (b.hour < 12)
         for d in (1, -1):
-            m = b if d == 1 else b.flip(); P, risk = outcomes(b, f, tf, ff, d); cost = T.COST_BP[sym] / 1e4 * b.c / risk
+            m = b if d == 1 else b.flip(); P, risk = outcomes(b, f, tf, ff, d); cost = T.cost_px(sym, b.c) / risk
             base = pd.DataFrame(P).groupby([b.year, b.hour, stage]).transform("mean").to_numpy()
             C, L = candles(m), locations(m); flt = {"none": np.ones(b.n, bool), "daily trend": bias == d}
             if tf != "4h": flt["7am-12pm NY"] = busy

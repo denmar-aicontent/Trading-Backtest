@@ -65,7 +65,7 @@ def main(D, sym):
         for lab, kind in (("MSS+FVG, 3 pips", 3), ("MSS+FVG, 4 pips", 4), ("MSS+FVG, 5 pips", 5), ("MSS+FVG, first candle", "candle"), ("Any FVG, 4 pips", "any")):
             i, d, L, st = signals(b, kind, PIP[sym]); P, rk = sim(b, f, tf, ff, i, d, L, st)
             c = T.control(b, i, d, L, st, rng); Q, _ = sim(b, f, tf, ff, *c); ok, oq = ~np.isnan(P), ~np.isnan(Q)
-            cost = T.COST_BP[sym] / 1e4 * b.c[i] / rk; net = P - cost
+            cost = T.cost_px(sym, b.c[i]) / rk; net = P - cost
             g, s1 = T.cmean(P[ok], b.dayid[i[ok]]); q, s2 = T.cmean(Q[oq], b.dayid[c[0][oq]]); lc = late[c[0]]
             flt = ok & np.isin(b.hour[i], T.KZ) & (bias[i] == d)
             r = dict(chart=tf, setup=lab, trades=int(ok.sum()), hit3R=(P[ok] == 3).mean(), rand_hit=(Q[oq] == 3).mean(), gross=g, rand=q, edge=g - q,

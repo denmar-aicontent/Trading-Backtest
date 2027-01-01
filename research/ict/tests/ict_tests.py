@@ -11,6 +11,7 @@ ALL NUMBERS BELOW WERE FIXED BEFORE THE FIRST RUN ON REAL PRICES (see git histor
 --fine and --five were added after it: a 15-minute candle cannot show whether stop or
 target came first, and counting every tie as a loss pulled even random entries below zero.
 """
+import os
 import sys
 import numpy as np, pandas as pd
 
@@ -26,7 +27,15 @@ BUF = 0.1           # stop sits 0.1 ATR beyond the level
 MIN_STOP = 0.25     # skip trades with a stop tighter than 0.25 ATR
 TARGETS = (1, 2, 3) # reward:risk
 DRAWS = 10          # random entries per signal
-COST_BP = {"EURUSD": 0.8, "XAUUSD": 1.2, "BTCUSD": 10}  # round trip, assumed
+COST_BP = {"EURUSD": 0.8, "XAUUSD": 1.2, "BTCUSD": 10, "XAGUSD": 10, "ETHUSD": 10}  # round trip, assumed
+PIP_SIZE = {"EURUSD": 1e-4, "GBPUSD": 1e-4, "AUDUSD": 1e-4, "USDJPY": 0.01, "XAUUSD": 0.10}
+PIPS = float(os.environ.get("PIPS", 0))  # PIPS=0.8 charges that many pips round trip where a pip size is listed
+
+
+def cost_px(sym, price):
+    """Round-trip cost in price units."""
+    return PIPS * PIP_SIZE[sym] if PIPS and sym in PIP_SIZE else COST_BP[sym] / 1e4 * price
+
 SPLIT = 0.6         # first 60% of time = look, last 40% = final check
 Z_PASS = 3.3        # one-sided 5% after allowing for 11 setups x 3 targets x 3 markets
 
@@ -296,7 +305,7 @@ def run(b, sym, fine=None, only=None):
         i, d, lim, stop = signals(b, name)
         P, rk = simulate(b, i, d, lim, stop, TARGETS, fine)
         ci = control(b, i, d, lim, stop, rng); Q, _ = simulate(b, *ci, TARGETS, fine)
-        ok, okq = ~np.isnan(P[:, 0]), ~np.isnan(Q[:, 0]); cost = COST_BP[sym] / 1e4 * b.c[i] / rk
+        ok, okq = ~np.isnan(P[:, 0]), ~np.isnan(Q[:, 0]); cost = cost_px(sym, b.c[i]) / rk
         for m, R in enumerate(TARGETS):
             row = dict(setup=name, target=f"{R}:1", trades=int(ok.sum()))
             g, se = cmean(P[ok, m], b.dayid[i[ok]]); q, sq = cmean(Q[okq, m], b.dayid[ci[0][okq]])
