@@ -28,7 +28,7 @@ Stronger in ICT teaching [P] if price first swept an old low, and if this is the
 Entry logic explained by the user on example 1. Stop and target are as drawn there.
 
 - **Setup:** a market structure shift (MSS) up. Mark the pivot candle, high to low
-- **Pivot candle (user's fixed rule, 2027-01-01):** MSS up = the last **bearish** candle. MSS down = the last **bullish** candle. Use it even if another candle made the lower low or higher high
+- **Pivot candle (user's fixed rule, 2027-01-01):** MSS up = the last **bearish** candle before price turned up. MSS down = the last **bullish** candle before price turned down. Ignore small opposite candles inside the move. Use it even if another candle made the lower low or higher high
 - **Entry:** buy when price retraces to the 50% level of that candle
 - **Stop:** at the low of the sweep below the box
 - **Target:** 1:3
@@ -46,5 +46,5 @@ Result: win / loss / break-even / open / unknown. Named by: me / Claude.
 
 ## Observations
 
-- Example 1 has two candidates for "last bearish candle": 22:00 New York, at the turn (used), and 01:00, a small red candle inside the move up, just before the MSS candle. Working reading: the last one before price turned, not pauses inside the move. To be confirmed by the user.
+- Example 1 has two candidates for "last bearish candle": 22:00 New York, at the turn (used), and 01:00, a small red candle inside the move up, just before the MSS candle. The user confirmed: use the one before price turned, and ignore pauses inside the move.
 - Example 1: the stop is $0.40 **above** the sweep low (3941.53), so a retest of that low would hit it.
