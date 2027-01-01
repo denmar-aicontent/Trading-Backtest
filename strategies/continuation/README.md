@@ -1,8 +1,7 @@
 # Continuation strategies
 
-The trend pauses, then breaks out the same way.
+The trend pauses or retests a broken level, then carries on the same way.
 
 | Strategy | Bullish trades | Bearish trades | Status |
 |---|---|---|---|
-
-_None yet. New ones are copied from [the template](../_template/README.md), which has bullish and bearish folders._
+| [Session Retest Continuation](session-retest-continuation/README.md) | [1](session-retest-continuation/bullish/README.md) | [0](session-retest-continuation/bearish/README.md) | Rules being set, not backtested |

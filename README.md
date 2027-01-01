@@ -6,12 +6,17 @@ My trading journal: every strategy and chart pattern I use, with each example an
 
 | Type | Strategy | Direction | Trades | Wins | Losses | Break-even | Win rate | Avg R |
 |---|---|---|---|---|---|---|---|---|
-| Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bullish](strategies/reversal/pivot-50-reversal/bullish/README.md) | 1 (open) | 0 | 0 | 0 | - | - |
+| Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bullish](strategies/reversal/pivot-50-reversal/bullish/README.md) | 1 | 1 | 0 | 0 | 100% | +3.0 |
 | Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bearish](strategies/reversal/pivot-50-reversal/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
-| [Continuation](strategies/continuation/README.md) | _None yet_ | | | | | | | |
+| Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bullish](strategies/continuation/session-retest-continuation/bullish/README.md) | 1 (open) | 0 | 0 | 0 | - | - |
+| Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bearish](strategies/continuation/session-retest-continuation/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
 | [Pullback](strategies/pullback/README.md) | _None yet_ | | | | | | | |
 
 **Pivot 50 Reversal:** after a 1-hour structure shift, price returns to the 50% of the candle where it turned. The 15-minute chart confirms, and the 1-minute gives the entry.
+
+**Session Retest Continuation:** after a 1-hour structure shift, price takes out a session high, dips back to it and carries on. Same 1-minute entry.
+
+One trade is far too few to judge a win rate.
 
 ## Chart patterns
 
@@ -25,6 +30,7 @@ Win rate = wins ÷ (wins + losses). Open trades and examples with no known resul
 
 | This | Looks like | How to tell them apart |
 |---|---|---|
+| [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | The reversal enters near the turn. The continuation enters later, at a session high that has already broken |
 | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Plain order block | An order block is bought directly. This waits for a 15-minute shift and a 1-minute entry |
 | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Fair value gap | The pivot is a candle. A fair value gap is the space between candles |
 
