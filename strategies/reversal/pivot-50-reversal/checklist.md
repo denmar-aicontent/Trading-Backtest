@@ -52,11 +52,29 @@ If the setup confirms outside these hours, there is no trade. The user confirmed
 | ☐ | **Entry** | Buy limit at the 50% of the last bearish candle before the **first** push that broke the previous 1-minute high | Sell limit at the 50% of the last bullish candle before the **first** push that broke the previous 1-minute low |
 | ☐ | **Stop** | 5 pips below the 15-minute low made before the 15-minute MSS | 5 pips above the 15-minute high made before the 15-minute MSS |
 | ☐ | **Target** | Entry + 3 × (entry − stop) | Entry − 3 × (stop − entry) |
-| ☐ | **Lot size** | Money at risk ÷ (stop in pips × $10). Example: $50 at risk, 97 pips = 0.05 lot. For gold and pairs ending in USD; USD/JPY differs | Same |
+| ☐ | **Lot size** | From the table below, always rounded **down**. Stop over 50 pips = no trade | Same |
 | ☐ | **One at a time** | No other Pivot 50 trade open in this market | Same |
 | ☐ | **Screenshots** | 1h, 15m and 1m charts saved **before** the result | Same |
 
 Gold: 1 pip = $0.10 of price, so 5 pips = $0.50.
+
+### Lot size: $1,000 demo, 0.5% risk = $5 a trade
+
+Set by the user on 2027-01-01. For gold, EUR/USD, GBP/USD and AUD/USD, where 0.01 lot = $0.10 a pip:
+
+| Stop in pips | Lot size | Most you lose, before cost |
+|---|---|---|
+| Up to 10 | 0.05 | $5.00 |
+| 10.1-12.5 | 0.04 | $5.00 |
+| 12.6-16.6 | 0.03 | $4.98 |
+| 16.7-25 | 0.02 | $5.00 |
+| 25.1-50 | 0.01 | $5.00 |
+| **Over 50** | **No trade** | 0.01 lot would risk more than $5 |
+
+- **Formula:** $5 ÷ (stop in pips × $10), rounded down to 0.01. For USD/JPY: $5 × price ÷ (stop in pips × 1,000).
+- **Never tighten the stop** to make a trade fit. Skip it and log it as "stop too wide".
+- **Gold is often too wide for this account.** 5 of the 9 gold setups since 2024 had stops over 50 pips (before the killzone rule), and so did trade 1, at 97.5 pips. Currency stops were all under 50.
+- Recalculate the $5 when the balance changes by 10%.
 
 ## After the order
 
@@ -75,10 +93,11 @@ Gold: 1 pip = $0.10 of price, so 5 pips = $0.50.
 | 3. 1h MSS | 30 June, 02:00 candle closed at 4029.26, above 4022.14 |
 | 3. 15m MSS | 1 July, 03:45 candle closed at 3975.76, above 3973.66 |
 | 4. Killzone | Placed 04:00, filled 04:11: London |
+| Lot size | 97.5-pip stop: **no trade** on a $1,000 account at 0.5% |
 | Order | Entry 3969.15, stop 3959.90 − 0.50 = 3959.40, target 3998.40, **hit** |
 
 ## Where the numbers come from
 
 The steps are the user's rules. The user gave no number for these, so they are the ones Claude used in the backtest: a full day on each side for the sweep (at most 20 trading days old, broken within a day of the turn), 5 trading days, 8 hours, and a 5-pip buffer from the user's 3-5. A 1-hour or 15-minute swing has 2 lower highs (or higher lows) on each side, and a 1-minute swing has 3. Skip stops under 3 pips.
 
-**Still open:** money at risk per trade, and whether to cancel if price reaches the 1:3 target before the fill (the backtest does not).
+**Still open:** whether to cancel if price reaches the 1:3 target before the fill (the backtest does not).
