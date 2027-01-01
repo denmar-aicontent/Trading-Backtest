@@ -9,8 +9,9 @@ Writes <SYMBOL>.pkl (15-minute) and <SYMBOL>_1m.pkl.
 Prices are not stored in this repository: download them from those sites.
 
 HistData says its clock is fixed EST. Checked against Dukascopy and Yahoo it is
-London time minus five hours, so it shifts with UK clock changes. Using the stated
-clock would put every summer kill zone one hour off.
+New York time up to 2018 and London time minus five hours from 2019. The two differ only in
+the weeks when the US and UK have changed clocks on different dates: Sunday opens and the 08:30
+New York news jump line up this way. Using the stated clock would put every summer kill zone one hour off.
 February-July 2023 has missing daytime hours in both files and is left out.
 """
 import glob, io, sys, zipfile
@@ -25,8 +26,9 @@ def rows(f, **k):
 
 for s in [x for x in ("EURUSD", "XAUUSD", "GBPUSD", "USDJPY", "AUDUSD", "XAGUSD") if glob.glob(f"{D}/hist/{x}_*.zip")]:
     m = pd.concat([rows(f, sep=";") for f in glob.glob(f"{D}/hist/{s}_*.zip")])
-    t = pd.DatetimeIndex(pd.to_datetime(m[0], format="%Y%m%d %H%M%S") + pd.Timedelta(hours=5))
-    m.index = t.tz_localize("Europe/London", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
+    t = pd.DatetimeIndex(pd.to_datetime(m[0], format="%Y%m%d %H%M%S")); q = dict(ambiguous="NaT", nonexistent="NaT")
+    ny, uk = t.tz_localize("America/New_York", **q).tz_convert("UTC"), (t + pd.Timedelta(hours=5)).tz_localize("Europe/London", **q).tz_convert("UTC")
+    m.index = ny.where(t < "2019-01-01", uk)
     m = m[m.index.notna()].iloc[:, 1:5].set_axis(OHLC, axis=1)
     m = m[~m.index.duplicated()].sort_index()
     k = (m.index < "2023-02-01") | (m.index >= "2023-08-01"); m[k].to_pickle(f"{D}/{s}_1m.pkl")
