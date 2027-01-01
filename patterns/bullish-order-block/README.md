@@ -25,14 +25,15 @@ Stronger in ICT teaching [P] if price first swept an old low, and if this is the
 
 ## Trade rules
 
-As drawn in example 1, not yet confirmed as fixed rules:
+Entry logic explained by the user on example 1. Stop and target are as drawn there.
 
-- **Entry:** buy limit at the 50% level of the box
+- **Setup:** a market structure shift (MSS) up. Mark the pivot 1-hour candle that started it, high to low
+- **Entry:** buy when price retraces to the 50% level of that candle
 - **Stop:** at the low of the sweep below the box
 - **Target:** 1:3
 - **Invalid if:** not stated
 
-**Test verdict [T]:** not reliable on its own ([results](../../research/ict/README.md)).
+**Test verdict [T]:** order blocks alone are not reliable ([results](../../research/ict/README.md)). This version, MSS plus the pivot candle's 50% on 1-hour, has **not been tested yet**.
 
 ## Examples
 
@@ -40,7 +41,7 @@ Result: win / loss / break-even / open / unknown. Named by: me / Claude.
 
 | # | Date | Symbol | Timeframe | Direction | Result | R | Named by | Image | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-07-01 | XAUUSD | 1h | Long | open | | Claude | [chart](images/2026-07-01_XAUUSD_1h_01.png) | Replay chart. Limit 3962.34, stop 3941.93, target 4023.58, planned 1:3, marked as a draft ("taslak"). Date found by matching the chart to price data; replay paused at 10:45 UTC. Box is the 30 June 02:00 UTC candle, after a sweep of the 24 June low. Box was already touched once, 07:07-07:34 UTC. |
+| 1 | 2026-07-01 | XAUUSD | 1h | Long | open | | Claude | [chart](images/2026-07-01_XAUUSD_1h_01.png) | Replay chart. Limit 3962.34, stop 3941.93, target 4023.58, planned 1:3, marked as a draft ("taslak"). Date found by matching the chart to price data; replay paused at 10:45 UTC. Box is the 30 June 02:00 UTC candle, after a sweep of the 24 June low. MSS: the 30 June 06:00 UTC candle closed at 4029.26, above the 4022.14 swing high. First return reached the 50% level at 07:07 UTC on 1 July, low 3959.90, then bounced to 3994.20 by the pause (about +1.6R from the entry). Not stated whether the order was filled. |
 
 ## Observations
 
