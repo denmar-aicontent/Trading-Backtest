@@ -2,6 +2,8 @@
 
 DIR/hist/  HistData.com 1-minute ASCII zips, named EURUSD_*.zip and XAUUSD_*.zip
 DIR/btc/   data.binance.vision BTCUSDT 15m monthly spot zips
+DIR/btc1/  the same, 1m
+Writes <SYMBOL>.pkl (15-minute) and <SYMBOL>_1m.pkl.
 Prices are not stored in this repository: download them from those sites.
 
 HistData says its clock is fixed EST. Checked against Dukascopy and Yahoo it is
@@ -25,11 +27,13 @@ for s in ("EURUSD", "XAUUSD"):
     m.index = t.tz_localize("Europe/London", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
     m = m[m.index.notna()].iloc[:, 1:5].set_axis(OHLC, axis=1)
     m = m[~m.index.duplicated()].sort_index()
+    k = (m.index < "2023-02-01") | (m.index >= "2023-08-01"); m[k].to_pickle(f"{D}/{s}_1m.pkl")
     q = m.resample("15min").agg(dict(open="first", high="max", low="min", close="last")).dropna()
     q = q[(q.index < "2023-02-01") | (q.index >= "2023-08-01")]
     q.to_pickle(f"{D}/{s}.pkl"); print(s, len(q), q.index[0], q.index[-1])
 
-x = pd.concat([rows(f).iloc[:, :5] for f in glob.glob(f"{D}/btc/*.zip")]).apply(pd.to_numeric, errors="coerce").dropna()
-x.index = pd.to_datetime(x[0].where(x[0] < 1e14, x[0] / 1000), unit="ms", utc=True)  # newer files use microseconds
-x = x.iloc[:, 1:].set_axis(OHLC, axis=1); x = x[~x.index.duplicated()].sort_index()
-x.to_pickle(f"{D}/BTCUSD.pkl"); print("BTCUSD", len(x), x.index[0], x.index[-1])
+for sub, out in (("btc", "BTCUSD"), ("btc1", "BTCUSD_1m")):
+    x = pd.concat([rows(f).iloc[:, :5] for f in glob.glob(f"{D}/{sub}/*.zip")]).apply(pd.to_numeric, errors="coerce").dropna()
+    x.index = pd.to_datetime(x[0].where(x[0] < 1e14, x[0] / 1000), unit="ms", utc=True)  # newer files use microseconds
+    x = x.iloc[:, 1:].set_axis(OHLC, axis=1); x = x[~x.index.duplicated()].sort_index()
+    x.to_pickle(f"{D}/{out}.pkl"); print(out, len(x), x.index[0], x.index[-1])

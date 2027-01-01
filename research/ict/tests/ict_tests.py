@@ -1,10 +1,15 @@
 """Do ICT setups beat random entries?  15-minute bars, EUR/USD, gold, Bitcoin.
 
 Usage:  python3 ict_tests.py --selftest
-        python3 ict_tests.py DATA_DIR SYMBOL     (EURUSD, XAUUSD or BTCUSD)
-DATA_DIR holds <SYMBOL>.pkl: UTC-indexed 15-minute open/high/low/close.
+        python3 ict_tests.py DATA_DIR SYMBOL           15-minute fills (first run)
+        python3 ict_tests.py DATA_DIR SYMBOL --fine    same signals, 1-minute fills
+        python3 ict_tests.py DATA_DIR SYMBOL --five    5-minute charts, 1-minute fills,
+                                                       Silver Bullet and 2022 model only
+SYMBOL is EURUSD, XAUUSD or BTCUSD. DATA_DIR comes from prepare_data.py.
 
-ALL NUMBERS BELOW WERE FIXED BEFORE THE FIRST RUN ON REAL PRICES.
+ALL NUMBERS BELOW WERE FIXED BEFORE THE FIRST RUN ON REAL PRICES (see git history).
+--fine and --five were added after it: a 15-minute candle cannot show whether stop or
+target came first, and counting every tie as a loss pulled even random entries below zero.
 """
 import sys
 import numpy as np, pandas as pd
@@ -214,31 +219,42 @@ def daily_bias(b):
     return np.r_[0, d[:-1]][b.dayid]
 
 
-def simulate(b, i, d, lim, stop, rr):
-    """Outcome in R before costs, and the risk in price. nan = no trade."""
+def simulate(b, i, d, lim, stop, rr, fine=None):
+    """Outcome in R before costs, and the risk in price. nan = no trade.
+    fine: optional 1-minute Bars used to decide fills, stops and targets."""
+    N = len(i); f, m = (b, 1) if fine is None else (fine, round((b.df.index[1:] - b.df.index[:-1]).min().total_seconds() / 60))
+    first = np.arange(b.n) + 1 if fine is None else fine.df.index.searchsorted(b.df.index + pd.Timedelta(minutes=m))
+    P, risk = np.full((N, len(rr)), np.nan), np.full(N, np.nan); step = N if fine is None else 4000
+    for a in range(0, N, max(step, 1)):
+        k = slice(a, a + step)
+        P[k], risk[k] = _simulate(b, f, first, WAIT * m, HOLD * m, i[k], d[k], lim[k], stop[k], rr)
+    return P, risk
+
+
+def _simulate(b, f, first, wait, hold, i, d, lim, stop, rr):
     i, d = np.asarray(i, int), np.asarray(d, int); N = len(i)
-    P = np.full((N, len(rr)), np.nan); risk = np.full(N, np.nan); price = np.full(N, np.nan)
-    ok = i + WAIT + HOLD + 2 < b.n; mk = np.isnan(lim); e = i + 1; price[ok & mk] = b.o[e[ok & mk]]
+    P = np.full((N, len(rr)), np.nan); price = np.full(N, np.nan); e = first[i].copy()
+    ok = e + wait + hold + 1 < f.n; mk = np.isnan(lim); price[ok & mk] = f.o[e[ok & mk]]
     k = np.flatnonzero(ok & ~mk)
     if len(k):
-        w = i[k][:, None] + 1 + np.arange(WAIT); dk = d[k][:, None]
-        touch = np.where(dk == 1, b.l[w] <= lim[k][:, None], b.h[w] >= lim[k][:, None])
-        f = touch.any(1); e[k] = i[k] + 1 + touch.argmax(1); price[k[f]] = lim[k[f]]
+        w = e[k][:, None] + np.arange(wait); dk = d[k][:, None]
+        touch = np.where(dk == 1, f.l[w] <= lim[k][:, None], f.h[w] >= lim[k][:, None])
+        y = touch.any(1); e[k] += touch.argmax(1); price[k[y]] = lim[k[y]]
     risk = d * (price - stop)
     with np.errstate(invalid="ignore"):
         k = np.flatnonzero(ok & ~np.isnan(price) & (risk >= MIN_STOP * b.atr[i]))
     if not len(k): return P, np.full(N, np.nan)
-    w = e[k][:, None] + np.arange(HOLD); dk = d[k][:, None]
-    lo = np.where(dk == 1, b.l[w], -b.h[w]); hi = np.where(dk == 1, b.h[w], -b.l[w])
-    op = dk * b.o[w]; en, st, rk = d[k] * price[k], d[k] * stop[k], risk[k]
-    sh = lo <= st[:, None]; s = np.where(sh.any(1), sh.argmax(1), HOLD)
-    r = np.arange(len(k)); sx = np.minimum(s, HOLD - 1)
-    gap = np.where(s > 0, np.minimum(op[r, sx], st), st)           # gap through the stop: worse fill
+    w = e[k][:, None] + np.arange(hold); dk = d[k][:, None]
+    lo = np.where(dk == 1, f.l[w], -f.h[w]); hi = np.where(dk == 1, f.h[w], -f.l[w])
+    en, st, rk = d[k] * price[k], d[k] * stop[k], risk[k]
+    sh = lo <= st[:, None]; s = np.where(sh.any(1), sh.argmax(1), hold)
+    r = np.arange(len(k)); op = d[k] * f.o[w[r, np.minimum(s, hold - 1)]]
+    gap = np.where(s > 0, np.minimum(op, st), st)                  # gap through the stop: worse fill
     for m, R in enumerate(rr):
         th = hi >= (en + R * rk)[:, None]; th[:, 0] &= mk[k]       # target cannot count on a limit's fill bar
-        t = np.where(th.any(1), th.argmax(1), HOLD)
-        last = (d[k] * b.c[w[:, -1]] - en) / rk
-        P[k, m] = np.where((s < HOLD) & (s <= t), (gap - en) / rk, np.where(t < HOLD, R, last))
+        t = np.where(th.any(1), th.argmax(1), hold)
+        last = (d[k] * f.c[w[:, -1]] - en) / rk
+        P[k, m] = np.where((s < hold) & (s <= t), (gap - en) / rk, np.where(t < hold, R, last))
     rk2 = np.full(N, np.nan); rk2[k] = rk
     return P, rk2
 
@@ -268,7 +284,7 @@ def control(b, i, d, lim, stop, rng):
     return j, d, b.c[j] + (lim - b.c[i]) * sc, b.c[j] + (stop - b.c[i]) * sc
 
 
-def run(b, sym):
+def run(b, sym, fine=None, only=None):
     rng = np.random.default_rng(7); cut = b.df.index[0] + SPLIT * (b.df.index[-1] - b.df.index[0])
     late = np.asarray(b.df.index >= cut); bias = daily_bias(b)
     sh, sl = last_known(swings(b.h, SWING, True), SWING, b.n), last_known(swings(b.l, SWING, False), SWING, b.n)
@@ -276,10 +292,10 @@ def run(b, sym):
     print(f"{sym}: {b.n} bars, {b.df.index[0].date()} to {b.df.index[-1].date()}, final check from {cut.date()}")
     print("R per trade. gross/net = before/after cost. rand = random entries, gross. edge = gross - rand.")
     res, filt, allrand = [], [], []
-    for name in SETUPS:
+    for name in only or SETUPS:
         i, d, lim, stop = signals(b, name)
-        P, rk = simulate(b, i, d, lim, stop, TARGETS)
-        ci = control(b, i, d, lim, stop, rng); Q, _ = simulate(b, *ci, TARGETS)
+        P, rk = simulate(b, i, d, lim, stop, TARGETS, fine)
+        ci = control(b, i, d, lim, stop, rng); Q, _ = simulate(b, *ci, TARGETS, fine)
         ok, okq = ~np.isnan(P[:, 0]), ~np.isnan(Q[:, 0]); cost = COST_BP[sym] / 1e4 * b.c[i] / rk
         for m, R in enumerate(TARGETS):
             row = dict(setup=name, target=f"{R}:1", trades=int(ok.sum()))
@@ -298,6 +314,7 @@ def run(b, sym):
     pd.set_option("display.width", 250, "display.max_columns", 40)
     print(pd.DataFrame(res).round(3).to_string(index=False))
     a = np.vstack(allrand); print("All random entries, gross R at 1:1, 2:1, 3:1:", a.mean(0).round(3))
+    if only: return
     f = pd.concat([x for x, n in zip(filt, SETUPS) if n not in ("Silver Bullet", "2022 model")])
     print("\nFilters, nine unfiltered setups pooled, 2:1 target (z = with vs without)")
     f["all3"] = f.kz & f.bias & f["pd"]
@@ -333,6 +350,12 @@ def selftest():
     assert one(mk(flat + [(100, 103, 98, 99)] + tail), nan, 99.0) == -1
     assert one(mk(flat + [(100, 100.5, 99.5, 100), (97, 97.5, 96, 97)] + tail), nan, 99.0) == -3
     assert np.isnan(one(mk(flat + tail), np.array([95.0]), 94.0))
+    # 1-minute fills: target first, then stop, inside one 15-minute candle = win
+    b = mk(flat + [(100, 103, 98, 99)] + tail); ix = pd.date_range(b.df.index[0], periods=b.n * 15, freq="1min")
+    m1 = np.tile([100, 100.2, 99.8, 100.0], (b.n * 15, 1)); m1[453] = (100, 103, 100, 102); m1[458] = (100, 100, 98, 99)
+    g = lambda: simulate(b, [29], [1], nan, np.array([99.0]), (2,), Bars(pd.DataFrame(m1, index=ix, columns=["open", "high", "low", "close"])))[0][0, 0]
+    assert g() == 2
+    m1[451] = (100, 100, 98, 99); assert g() == -1
     # Nothing may change when the future changes
     rng = np.random.default_rng(3); c = 100 + np.cumsum(rng.standard_t(3, 6000)) * .05; o = np.r_[100, c[:-1]]
     rows = np.c_[o, np.maximum(o, c) + rng.random(6000) * .05, np.minimum(o, c) - rng.random(6000) * .05, c]
@@ -346,4 +369,9 @@ def selftest():
 
 if __name__ == "__main__":
     if sys.argv[1] == "--selftest": selftest()
-    else: run(Bars(pd.read_pickle(f"{sys.argv[1]}/{sys.argv[2]}.pkl")), sys.argv[2])
+    else:
+        D, sym = sys.argv[1:3]; fine = Bars(pd.read_pickle(f"{D}/{sym}_1m.pkl")) if len(sys.argv) > 3 else None
+        if "--five" in sys.argv:
+            q = fine.df.resample("5min").agg(dict(open="first", high="max", low="min", close="last")).dropna()
+            run(Bars(q), sym, fine, ("Silver Bullet", "2022 model"))
+        else: run(Bars(pd.read_pickle(f"{D}/{sym}.pkl")), sym, fine)
