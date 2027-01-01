@@ -16,9 +16,14 @@ Win rate = wins ÷ (wins + losses). Open trades and examples with no known resul
 |---|---|---|
 | _None yet_ | | |
 
+## Research
+
+Background knowledge with graded sources: [index](research/README.md) · [universal](research/universal/README.md) · [forex](research/forex/README.md) · [gold](research/gold/README.md) · [crypto](research/crypto/README.md)
+
 ## Layout
 
 ```
+research/                  knowledge base, one folder per market plus universal
 patterns/
   _template/README.md      copied for each new pattern
   <pattern-name>/

@@ -18,6 +18,13 @@ The user sends chart images; file each one by pattern.
 6. Update the root `README.md`: pattern summary (linked to the folder) and easily confused patterns. Recount from the Examples tables.
 7. Commit and push.
 
+## Using the research
+
+- Before analysing a chart or answering a trading question, read `research/universal/README.md` and the folder for that market (`research/forex`, `research/gold` or `research/crypto`).
+- Evidence tags are defined in `research/README.md`. Keep them on anything added, with a link. Do not add broker marketing, signal sellers, influencer claims or unsourced win rates.
+- A claim goes in `universal` only if it holds in forex, gold and crypto. Say so when the evidence is mixed.
+- "Snapshot" sections are dated: re-check before using them.
+
 ## Accuracy
 
 - Never invent a date, symbol, timeframe, price, result or trade rule. Record only what the chart shows or the user says; leave the rest blank or `unknown`.
