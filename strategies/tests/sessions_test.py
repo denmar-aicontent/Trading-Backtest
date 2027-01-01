@@ -1,7 +1,9 @@
 """The user's sessions of 2027-01-01, used as killzones and for session highs and lows. Sydney is removed.
-python3 sessions_test.py DATA_DIR OLD_GOLD_DIR OLD_FX_DIR [--check]
+python3 sessions_test.py DATA_DIR OLD_GOLD_DIR OLD_FX_DIR [--ny=SUMMER,WINTER] [--check]
 
-  Asia 20:00-00:00, London 02:00-05:00, New York 08:00-11:00, New York time. Orders are placed and filled inside one of them and
+  Asia 20:00-00:00, London 02:00-05:00, New York time. New York session: 07:00-10:00 when New York is on UTC-4 (summer) and
+  08:00-11:00 on UTC-5 (winter), the user's correction. --ny=8,8 is the first run, before the correction. --ny=8,7 is the reverse,
+  one fixed moment in UTC all year, for information. Orders are placed and filled inside one of them and
   cancelled at its end. Before: killzones 02:00-05:00 and 07:00-10:00, and full Sydney, Asia, London and New York sessions for highs and lows.
 Everything else is unchanged from criteria_test.py, backtest.py and bos_fvg.py. Fixed before the run:
   Pivot 50       : discount / premium filter and sweep as in criteria_test.py.
@@ -14,9 +16,21 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, backtest as B, criteria_test as C, bos_fvg as F
 
-KZ = ((1200, 1440), (120, 300), (480, 660)); NAME = {"Asia": (20, 24), "London": (2, 5), "New York": (8, 11)}
-C.KZ = F.KZ = KZ; B.SESS = {"Asia": (20, 24), "London": (26, 29), "New York": (32, 35)}; _cancel = B.Market.cancel
+KZ = ((1200, 1440), (120, 300), (420, 600)); NAME = {"Asia": (20, 24), "London": (2, 5), "New York": (7, 11)}; NY = tuple(int(x) for x in next((a[5:] for a in sys.argv if a.startswith("--ny=")), "7,8").split(","))
+C.KZ = F.KZ = KZ; B.SESS = {"Asia": (20, 24), "London": (26, 29), "New York": (31, 34)}; _cancel = B.Market.cancel
 B.Market.cancel = lambda M, p: F.window(M, p, 1) if any(a <= M.mod[p] < b for a, b in KZ) else _cancel(M, p)
+_init = B.Market.__init__
+
+
+def init(M, D, sym):
+    """Relabels the clock so that the New York session always reads 07:00-10:00. An 08:00 start: 08:00-11:00 reads as 07:00-10:00, and 07:00-08:00 as 10:00-11:00."""
+    _init(M, D, sym); summer = np.array([x == 4 for x in -(M.ny.tz_localize(None) - M.ny.tz_convert("UTC").tz_localize(None)).total_seconds() / 3600]); late = np.where(summer, NY[0], NY[1]) == 8; x = M.mod.copy()
+    M.mod = np.where(late & (x >= 480) & (x < 660), x - 60, np.where(late & (x >= 420) & (x < 480), x + 180, x)); k = np.flatnonzero((M.mod >= 420) & (M.mod < 600))
+    for z in [z for z in M.sess if z[1] == "New York"]: del M.sess[z]
+    for q in pd.DataFrame(dict(d=M.day[k], i=k, h=M.d.high.to_numpy()[k], l=M.d.low.to_numpy()[k])).groupby("d").agg(i=("i", "max"), h=("h", "max"), l=("l", "min")).itertuples(): M.sess[(q.Index, "New York")] = (q.i + 1, q.h, q.l)
+
+
+B.Market.__init__ = init
 GROUPS = ("Pivot 50", "Session Retest", "BOS FVG", "BOS FVG direct entry")
 
 
@@ -38,7 +52,7 @@ if __name__ == "__main__":
         b = F.signals(M, 1, F.BASE)[1]
         for x in p + s + b:
             z = [i for i, (a, e) in enumerate(KZ) if a <= M.mod[x["place"]] < e]; assert z; assert x["fill"] < 0 or M.day[x["fill"]] == M.day[x["place"]] and KZ[z[0]][0] <= M.mod[x["fill"]] < KZ[z[0]][1]
-        print("every order and fill is inside one session:", len(p), len(s), len(b)); d = M.d; q = M.sess[(M.day[np.flatnonzero(M.ny >= pd.Timestamp("2026-07-01 03:00", tz="America/New_York"))[0]], "Asia")]; v = d[(M.ny >= pd.Timestamp("2026-06-30 20:00", tz="America/New_York")) & (M.ny < pd.Timestamp("2026-07-01 00:00", tz="America/New_York"))]; assert q[1:] == (v.high.max(), v.low.min()); print("Asia range is 20:00-00:00")
+        print("every order and fill is inside one session:", len(p), len(s), len(b)); d = M.d; q = M.sess[(M.day[np.flatnonzero(M.ny >= pd.Timestamp("2026-07-01 03:00", tz="America/New_York"))[0]], "Asia")]; v = d[(M.ny >= pd.Timestamp("2026-06-30 20:00", tz="America/New_York")) & (M.ny < pd.Timestamp("2026-07-01 00:00", tz="America/New_York"))]; assert q[1:] == (v.high.max(), v.low.min()); print("Asia range is 20:00-00:00"); k = (M.mod >= 420) & (M.mod < 600); [print("New York session", m, sorted(set(M.hour[k & (M.ny.month == n)]))) for m, n in (("January", 1), ("July", 7))]
         import tempfile; td = tempfile.mkdtemp(); M.d.iloc[:len(M.d) // 2].to_pickle(f"{td}/XAUUSD_1m.pkl"); M2 = B.Market(td, "XAUUSD"); c = len(M2.utc) - 20000; k = lambda Y: [{(x["place"], x["fill"], round(x["lim"], 4)) for x in v if x["place"] < c} for v in (*B.signals(Y, 1)[1:], F.signals(Y, 1, F.BASE)[1])]; assert k(M) == k(M2); print("no look-ahead"); sys.exit()
     J = [(D, "XAUUSD", "gold"), (D, "EURUSD", "currencies"), (O, "XAUUSD", "gold"), (D, "GBPUSD", "currencies"), (D, "USDJPY", "currencies"), (D, "AUDUSD", "currencies")] + [(X, s, "currencies") for s in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD")]
     with ProcessPoolExecutor(4) as ex: R = list(ex.map(one, J))
