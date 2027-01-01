@@ -1,7 +1,7 @@
 # Session Retest Continuation
 
 - **Type:** continuation (the user's choice)
-- **Status:** rules set, **not backtested yet**
+- **Status:** rules set, **backtested: not passed**
 - **Trades:** [bullish](bullish/README.md) · [bearish](bearish/README.md)
 
 After a 1-hour structure shift, price takes out a session high, dips back to it, and carries on. The entry uses the same 1-minute model as [Pivot 50 Reversal](../../reversal/pivot-50-reversal/README.md).
@@ -41,4 +41,6 @@ The entry, stop and cancel rules are carried over from Pivot 50 Reversal, with t
 
 ## Evidence [T]
 
-Not tested. The nearest thing tested here is a plain retest of a broken high in gold, in a trend, at 2:1 with 0.8 pips cost: about -0.07R on 15-minute, +0.02R on 1-hour and +0.25R on 4-hour. None was proven ([results](../../../research/pattern-search/README.md)).
+**Not passed.** 1,845 trades on gold and EUR/USD, 2018 to 2026: 25.0% reached 1:3, and the average was -0.10R after cost, no better than random entries. Gold longs were the best group at +0.09R over 507 trades, which is still within luck ([full results](../../tests/README.md)).
+
+Earlier, a plain retest of a broken high in gold, in a trend, at 2:1 with 0.8 pips cost, averaged about -0.07R on 15-minute, +0.02R on 1-hour and +0.25R on 4-hour. None was proven ([results](../../../research/pattern-search/README.md)).

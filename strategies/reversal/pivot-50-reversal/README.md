@@ -1,7 +1,7 @@
 # Pivot 50 Reversal
 
 - **Type:** reversal
-- **Status:** rules set, **not backtested yet**
+- **Status:** rules set, **backtested: not passed**
 - **Trades:** [bullish](bullish/README.md) · [bearish](bearish/README.md)
 
 Price turns and shifts structure on the 1-hour chart, then comes back to the middle of the candle where it turned. The 15-minute chart confirms, and the 1-minute chart gives the entry.
@@ -55,4 +55,4 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-Order blocks alone were not reliable in tests here, on 15-minute charts and without steps 3 and 4 ([results](../../../research/ict/README.md)). That does not test this strategy.
+**Not passed.** 568 trades on gold and EUR/USD, 2018 to 2026: 24.8% reached 1:3, and the average was -0.07R after cost, no better than random entries. Gold longs were the best group at +0.19R over 144 trades, which is still within luck ([full results](../../tests/README.md)).

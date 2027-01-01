@@ -1,0 +1,48 @@
+# Backtest results
+
+Run 2027-01-01 on 1-minute prices, January 2018 to November 2026, with 0.8 pips cost. Rules and pass mark were saved before the run. All results are **[T]**, tested here.
+
+**Neither strategy passed. Coded as written, both lost money after costs and did no better than random entries.**
+
+| Gold + EUR/USD | Pivot 50 Reversal | Session Retest Continuation |
+|---|---|---|
+| Trades | 568 | 1,845 |
+| Reached 1:3 before the stop | 24.8% | 25.0% |
+| Average per trade before cost | -0.01R | -0.03R |
+| Random entries before cost | -0.01R | -0.03R |
+| **Average per trade after cost** | **-0.07R** | **-0.10R** |
+| First 60% / last 40% of the period | -0.06 / -0.09R | -0.13 / -0.06R |
+| Longest losing run | 19 | 24 |
+| Worst drawdown | 63R | 221R |
+
+A 1:3 target needs 25% wins to break even before cost. Both strategies landed almost exactly there, which is what chance gives.
+
+## By market and direction
+
+Net average per trade in R (number of trades):
+
+| | Pivot 50 Reversal | Session Retest Continuation |
+|---|---|---|
+| **Gold longs** | **+0.19 (144)** | **+0.09 (507)** |
+| Gold shorts | -0.25 (132) | -0.18 (403) |
+| EUR/USD longs | -0.14 (162) | -0.17 (475) |
+| EUR/USD shorts | -0.08 (130) | -0.18 (460) |
+| GBP/USD, USD/JPY, AUD/USD | -0.14 (854) | -0.15 (2,569) |
+
+**Gold longs are the only lead.** They were positive in both parts of the period for both strategies, and beat random gold longs by 0.19R and 0.13R before cost. That is still within luck (z 1.2 and 1.5), and the group was picked after seeing the results. Every trade in the journal so far is a gold long.
+
+## Other findings
+
+- **Half and half did not help:** -0.10R, against -0.09R when closing everything at 1:3.
+- **Changing Claude's number choices did not help:** 10 variations of swing size, stop buffer, setup life and a required sweep all lost money ([results](results.txt)).
+- **Costs hurt most on tight stops.** The typical EUR/USD stop was 8 to 11 pips, so 0.8 pips took about 0.08 to 0.10R per trade.
+
+## How far to trust this
+
+- The code finds both journal trades on its own, with the same entry and stop.
+- It uses no future prices: signals do not change when later data is removed.
+- February-July 2023 is missing for all markets. Swap is not included. Order fills assume a touch is enough, which is slightly generous.
+- Where the user gave no number, Claude chose one. They are listed at the top of [backtest.py](backtest.py).
+- **The code takes every setup.** A person skips some, and that judgement is not tested here. The journal is where it can show.
+
+[Full results](results.txt) · [backtest](backtest.py) · [sensitivity](sensitivity.py) · [gold longs](gold_longs.py)

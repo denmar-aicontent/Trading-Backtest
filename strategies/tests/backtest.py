@@ -28,6 +28,7 @@ import numpy as np, pandas as pd
 PIP = {"XAUUSD": .10, "EURUSD": 1e-4, "GBPUSD": 1e-4, "AUDUSD": 1e-4, "USDJPY": .01}
 MAIN, EXTRA = ("XAUUSD", "EURUSD"), ("GBPUSD", "USDJPY", "AUDUSD")
 COST, ALIVE, M15, HOLD, MINSTOP, DRAWS, ZPASS, SPLIT = .8, 7200, 32, 14400, 3, 20, 2.24, .6
+K1H, K15, K1M, BUF, SWEEP = 2, 2, 3, 5, 0        # changed only by sensitivity.py
 SESS = {"Sydney": (18, 26), "Asia": (19, 28), "London": (27, 36), "New York": (32, 41)}   # hours from midnight of the day it starts
 
 
@@ -89,15 +90,15 @@ def entry(M, m, w1, start, ready, stop_low, level, out, tag):
     b = j - 1
     while b > j - 60 and m.c[b] >= m.o[b]: b -= 1
     if m.c[b] >= m.o[b]: return
-    lim = (m.h[b] + m.l[b]) / 2; stop = stop_low - 5 * M.pip; p = max(ready, j + 1)
+    lim = (m.h[b] + m.l[b]) / 2; stop = stop_low - BUF * M.pip; p = max(ready, j + 1)
     if p >= m.n or lim - stop < MINSTOP * M.pip: return
     e = M.cancel(p); k = np.flatnonzero(m.l[p:e] <= lim)
     out.append(dict(place=p, fill=p + k[0] if len(k) else -1, lim=lim, px=min(lim, m.o[p]) if len(k) and k[0] == 0 else lim, stop=stop, level=level, **tag))
 
 
 def signals(M, sign):
-    m = S(M.d, sign); w1 = swings(m.h, 3); H, q = S(M.tf["1h"][0], sign), S(M.tf["15min"][0], sign); He, Hs = M.tf["1h"][1:]; qe, qs = M.tf["15min"][1:]
-    hh, hl, qh = swings(H.h, 2), swings(-H.l, 2), swings(q.h, 2); pivot, retest = [], []
+    m = S(M.d, sign); w1 = swings(m.h, K1M); H, q = S(M.tf["1h"][0], sign), S(M.tf["15min"][0], sign); He, Hs = M.tf["1h"][1:]; qe, qs = M.tf["15min"][1:]
+    hh, hl, qh = swings(H.h, K1H), swings(-H.l, K1H), swings(q.h, K15); pivot, retest = [], []
     # 1-hour structure shifts
     state, mss = 0, []
     for j in range(H.n):
@@ -107,6 +108,7 @@ def signals(M, sign):
                 while k + 1 < j and H.c[k + 1] < H.o[k + 1]: k += 1
             else:
                 while k > L - 10 and k > 0 and H.c[k] >= H.o[k]: k -= 1
+            if SWEEP and L > SWEEP and H.l[L] > H.l[L - SWEEP:L].min(): continue
             if H.c[k] < H.o[k]: mss.append((j, H.l[L], (H.h[k] + H.l[k]) / 2))
         elif hl[j] >= 0 and state != -1 and H.c[j] < H.l[hl[j]]: state = -1
     alive = np.zeros(m.n, bool)
