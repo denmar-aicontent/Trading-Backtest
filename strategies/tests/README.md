@@ -12,6 +12,30 @@ Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were s
 | Version 2: corrected MSS and scratch rule | -0.07R (150) | -0.14R (1,482) |
 | **Version 3: liquidity sweep required for Pivot 50** | **+0.03R (48)** | unchanged |
 
+## BOS FVG Continuation
+
+Rules fixed before the run. Gold, EUR/USD, GBP/USD, USD/JPY and AUD/USD, 2009-2026, after the 0.8-pip cost.
+
+| Version | Trades | Reached 1:3 | Average after cost |
+|---|---|---|---|
+| **The user's rules** | **1,496** | **22.4%** | **-0.17R** |
+| Only after a sweep | 1,083 | 23.2% | -0.14R |
+| Only after a touch and bounce | 415 | 20.5% | -0.25R |
+| The user's rules, no killzone | 4,626 | 24.5% | -0.09R |
+| Direct entry as on trade 1, killzone | 429 | 27.0% | +0.03R |
+| Direct entry as on trade 1, no killzone | 2,350 | 26.2% | -0.01R |
+
+- **Not passed, and the loss is not bad luck** (z -3.8). It lost -0.17R in both 2009-2017 and 2018-2026.
+- **Worse than random entries** by 0.14R (z -3.2), before cost. A likely reason: when price falls all the way back to where the break started, the break has often failed.
+- **Gold lost less:** -0.08R over 306 trades, within luck of zero.
+- **No setting rescued it:** bounce strength, a 3-pip stop, more old highs, or aiming for the recent high (-0.14R).
+- **Direct entry is about break-even, not an edge.** Its stop here is below the low of the move, not the 8.4 pips of trade 1.
+- **Longest losing run:** 21 trades.
+- The killzone did not help here, unlike in the small Pivot 50 test below.
+- Exits and entries were checked with separate code on all 155 EUR/USD trades from 2018-2026: no mismatch.
+
+[Output](bos_fvg_results.txt) · [test](bos_fvg.py)
+
 ## The user's four entry criteria (current rules for Pivot 50)
 
 Bias alignment, high-probability zone in discount or premium, liquidity sweep with a market shift, and killzone only. All markets, 2009-2026.

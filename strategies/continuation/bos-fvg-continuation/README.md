@@ -1,7 +1,7 @@
 # BOS FVG Continuation
 
 - **Type:** continuation
-- **Status:** rules being set, **not backtested**
+- **Status:** backtested, **not passed** (lost). Replay only
 - **Trades:** [bullish](bullish/README.md) · [bearish](bearish/README.md)
 
 In an uptrend, price pauses, then a 1-hour candle closes above the old swing high. The 15-minute chart breaks structure the same way, and the entry is a 1-minute fair value gap on the pullback.
@@ -37,4 +37,8 @@ The user accepted these suggestions on 2027-01-01:
 
 ## Evidence
 
-This strategy is **not tested**. The nearest tests here [T] are a warning about small stops: plain fair value gaps on gold lost 0.23R a trade on 15-minute charts at 2:1, mostly because costs are large next to a small stop, and a structure shift plus a gap at 1:3 lost on 5-minute and 15-minute charts ([results](../../../research/ict/README.md)).
+**Backtested, not passed: it lost clearly.** 1,496 trades on gold and four currency pairs, 2009-2026 [T]: 22.4% reached 1:3, for -0.17R a trade after cost. Random entries at the same hours did better. Both the sweep (-0.14R) and the touch and bounce (-0.25R) lost.
+
+The original trade 1 entry, without waiting, came out near break-even: +0.03R in killzones (429 trades) and -0.01R at all hours (2,350). Neither is different from zero.
+
+[Full results](../../tests/README.md)
