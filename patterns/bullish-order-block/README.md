@@ -41,7 +41,7 @@ Result: win / loss / break-even / open / unknown. Named by: me / Claude.
 
 | # | Date | Symbol | Timeframe | Direction | Result | R | Named by | Image | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-07-01 | XAUUSD | 1h | Long | open | | Claude | [chart](images/2026-07-01_XAUUSD_1h_01.png) | Replay chart. Limit 3962.34, stop 3941.93, target 4023.58, planned 1:3, marked as a draft ("taslak"). Date found by matching the chart to price data; replay paused at 10:45 UTC. Box is the 30 June 02:00 UTC candle, after a sweep of the 24 June low. MSS: the 30 June 06:00 UTC candle closed at 4029.26, above the 4022.14 swing high. First return reached the 50% level at 07:07 UTC on 1 July, low 3959.90, then bounced to 3994.20 by the pause (about +1.6R from the entry). Not stated whether the order was filled. |
+| 1 | 2026-07-01 | XAUUSD | 1h | Long | open | | Claude | [chart](images/2026-07-01_XAUUSD_1h_01.png), [pivot candle](images/2026-07-01_XAUUSD_1h_02.png) | Replay chart. Limit 3962.34, stop 3941.93, target 4023.58, planned 1:3, marked as a draft ("taslak"). Date found by matching the chart to price data; replay paused at 10:45 UTC. Box is the pivot candle the user marked: 29 June 22:00 New York (30 June 02:00 UTC), O 3968.98 H 3973.13 L 3952.02 C 3962.61, checked against price data. It follows a sweep of the 24 June low. MSS: the 30 June 06:00 UTC candle closed at 4029.26, above the 4022.14 swing high. First return reached the 50% level at 07:07 UTC on 1 July, low 3959.90, then bounced to 3994.20 by the pause (about +1.6R from the entry). Not stated whether the order was filled. |
 
 ## Observations
 
