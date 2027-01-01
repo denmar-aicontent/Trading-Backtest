@@ -44,6 +44,31 @@ Change in average R, before costs. **None is distinguishable from luck**, and st
 3. **A good result on 100 trades can vanish.** Silver Bullet is the example.
 4. **"Institutions hunt your stops" is a story, not a finding.** Stops do cluster near round numbers in forex [A] ([Osler](https://ideas.repec.org/a/bla/jfinan/v58y2003i5p1791-1819.html)), but fading sweeps of old highs and lows (Turtle Soup) did no better than random here.
 
+## Your rules: MSS + FVG at 1:3 [T]
+
+Fair value gap entry after a sweep and market structure shift, entered at the gap's 50% point, target 1:3. Two stops were compared: **3-5 pips beyond the gap**, or **beyond the first candle of the move that made the MSS**. A 1:3 target needs a 25% win rate to break even before costs.
+
+Net profit per trade in R, after costs (number of trades):
+
+| Chart | Stop | EUR/USD | Gold | Bitcoin |
+|---|---|---|---|---|
+| 5-min | 3-5 pips | -0.25 to -0.17 (2,404) | -0.35 to -0.26 (2,040) | -1.04 to -0.82 (3,066) |
+| 5-min | First candle | -0.26 | -0.20 | -0.55 |
+| 15-min | 3-5 pips | -0.07 to -0.04 (800) | -0.22 to -0.21 (694) | -0.73 to -0.62 (1,028) |
+| 15-min | First candle | -0.07 | -0.02 | -0.26 |
+| 1-hour | 3-5 pips | **+0.04 to +0.07** (190) | **+0.02 to +0.07** (157) | -0.55 to -0.51 (274) |
+| 1-hour | First candle | **+0.07** | -0.12 | -0.23 |
+| 4-hour | 3-5 pips | -0.07 to +0.02 (56) | -0.04 to +0.11 (58) | **+0.12 to +0.19** (67) |
+| 4-hour | First candle | -0.03 | -0.03 | **+0.17** |
+
+**Verdict: not reliable on 5- and 15-minute charts. Not enough data on 1-hour and 4-hour charts.**
+
+- **Nothing passed.** The positive results are too small, on too few trades, to separate from luck. Confirming a gain of +0.07R at 1:3 takes roughly 2,400 trades [M]; the 1-hour chart gave 190 or fewer in forex and gold.
+- **Neither stop is consistently better.** The first-candle stop is usually wider, so it costs less on fast charts, but it did worse on 1-hour gold.
+- **Costs shrink on higher charts.** On EUR/USD with a 4-pip stop buffer, the typical cost fell from 0.17R on 5-minute to 0.09R on 1-hour.
+
+Assumptions: one pip is 0.0001 on EUR/USD and $0.10 on gold. Bitcoin has no pip, so 0.01% of price was used. The "first candle" is the first of the unbroken run of same-colour candles that ends by breaking structure. Trades close after 96 candles if neither stop nor target is hit. [Script](tests/mss_fvg_test.py), [results](tests/mss_fvg_results.txt).
+
 ## How it was tested
 
 - **Data:** January 2018 to November 2026, 15-minute charts, with 1-minute prices deciding fills. EUR/USD and gold from HistData, Bitcoin from Binance. February-July 2023 is left out for EUR/USD and gold because hours are missing.
@@ -54,7 +79,7 @@ Change in average R, before costs. **None is distinguishable from luck**, and st
 
 **What this cannot tell you.** ICT is taught as a judgement-based method, and a program has to turn "strong move" into a fixed number. A skilled reader may choose better trades. The journal is the test for that: log every ICT trade, and compare after 100 or more.
 
-**Not tested:** SMT divergence, Unicorn, CRT, previous day and week levels, opening gaps, higher timeframes.
+**Not tested:** SMT divergence, Unicorn, CRT, previous day and week levels, opening gaps. Only MSS + FVG and plain FVG were tried above 15-minute charts.
 
 ## Concepts [P]
 
