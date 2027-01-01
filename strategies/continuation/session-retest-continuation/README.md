@@ -43,6 +43,6 @@ The entry, stop and cancel rules are carried over from Pivot 50 Reversal, with t
 
 ## Evidence [T]
 
-**Not passed.** With the corrected 1-hour MSS: 1,482 trades on gold and EUR/USD, 2018 to 2026, 24.3% reached 1:3, average -0.14R after cost. The looser first version averaged -0.10R ([full results](../../tests/README.md)).
+**Not passed.** With the corrected 1-hour MSS: 1,482 trades on gold and EUR/USD, 2018 to 2026, 24.3% reached 1:3, average -0.14R after cost. On unseen currency data from 2009 to 2017 it lost 0.14R again, over 2,843 trades. The looser first version averaged -0.10R ([full results](../../tests/README.md)).
 
 Earlier, a plain retest of a broken high in gold, in a trend, at 2:1 with 0.8 pips cost, averaged about -0.07R on 15-minute, +0.02R on 1-hour and +0.25R on 4-hour. None was proven ([results](../../../research/pattern-search/README.md)).

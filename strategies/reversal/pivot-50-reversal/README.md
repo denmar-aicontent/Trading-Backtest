@@ -69,4 +69,6 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-**Not passed.** With all current rules, about break-even: -0.01R after cost over 156 trades, all markets and years. Gold and EUR/USD, 2018 to 2026: +0.03R over 48 trades, 27.1% reached 1:3. The sweep rule was added after seeing these results, so only new trades can confirm it ([full results](../../tests/README.md)).
+**Not passed: it breaks even.** With all current rules: 0.00R after cost over 238 trades, all markets, 2009 to 2026.
+
+On currency data that had never been used (2009 to 2017), it made +0.02R over 82 trades. The **sweep rule held up there**: setups without a sweep lost 0.22R, much like the 0.21R they lost where the rule was found. That supports skipping them, but it does not show a profit ([full results](../../tests/README.md)).

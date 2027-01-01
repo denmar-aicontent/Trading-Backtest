@@ -18,9 +18,27 @@ The user made the sweep a required rule on 2027-01-01, after seeing the sweep te
 
 - **Not passed.** All markets and years: 156 trades, -0.01R on average, about break-even.
 - Gold 2018-2026 +0.42R (22 trades), EUR/USD -0.31R (26), gold 2009-2017 -0.03R (20), three other pairs -0.02R (88).
-- About 5 trades a year on gold and EUR/USD together, so history alone cannot settle it. Only new trades can.
+- About 5 trades a year on gold and EUR/USD together, so history on those two alone cannot settle it.
 - Longest losing run on gold and EUR/USD: 8. Worst drawdown: 12R.
 - Sydney and Asia fills lost 0.81R on average (16 trades). This was noticed afterwards among many groups, so it is not a rule. Journal trade 1 filled in London.
+
+### On unseen data: supported, not passed
+
+EUR/USD, GBP/USD, USD/JPY and AUD/USD from 2009 to 2017. Pivot 50 had never been run on this data. Rules and pass mark were saved first, and it was run once.
+
+| Pivot 50, average after cost | With a sweep | Without a sweep |
+|---|---|---|
+| Data the rule was made on | -0.01R (156) | -0.21R (294) |
+| **Unseen data** | **+0.02R (82)** | **-0.22R (193)** |
+| Both together | 0.00R (238) | -0.21R (487) |
+
+- **The sweep rule repeated:** about 0.2R better both times. The gap is still not beyond luck (z 1.6 on everything).
+- **No profit shown:** Pivot 50 breaks even after cost. 26.8% reached 1:3 on the unseen data.
+- **Uneven:** -0.32R before July 2013 and +0.42R after. GBP/USD made +0.55R (20 trades), AUD/USD lost 0.25R (25).
+- **A small edge cannot be ruled in or out.** Showing +0.10R a trade reliably would take over 1,000 trades.
+- Session Retest lost again on this data: -0.14R over 2,843 trades.
+
+[Unseen-data output](pivot_unseen_results.txt) · [test](pivot_unseen.py)
 
 [Full output](results.txt)
 
