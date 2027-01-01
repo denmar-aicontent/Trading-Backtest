@@ -27,6 +27,15 @@ The user accepted these suggestions on 2027-01-01:
 - **Aggressive:** a 1-minute candle closing in the trade's direction, with a body at least 1.5 times the average range of the last 20 candles.
 - **New gap:** any new gap after the low, with no Fibonacci limit.
 
+## Replay plan
+
+The user chose to keep this in replay (2027-01-01). **No demo trades.**
+
+- Log every setup in order, including losses and orders that did not fill. Do not pick only the good-looking ones.
+- For each setup, log two results: the **direct** entry at the first gap, and the **wait** entry after the sweep or bounce.
+- Save the charts and the decision before moving the replay forward.
+- Review after 30 setups, without changing the rules before then.
+
 ## What sets it apart
 
 | Similar idea | Difference |

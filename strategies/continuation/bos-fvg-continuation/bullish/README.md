@@ -36,3 +36,10 @@ Times and prices were checked against price data.
 - **Under the rule added after this trade, the 06:14 entry would not be taken:** price had neither swept 4302.15 nor touched the demand zone since the break of structure. The 08:29 drop did both.
 - **Outside the killzones** used for Pivot 50 (02:00-05:00 and 07:00-10:00).
 - **Size:** the profit fits 0.1 lot, which risks $8.40. On the $1,000 demo at 0.5% it would be 0.05 lot.
+
+## Direct against wait, in replay
+
+R at 1:3, before cost. "No fill" if the order was never reached.
+
+| Date | Symbol | Killzone | Direct entry, stop below the low of the move | Wait entry, stop below the sweep or bounce low | Notes |
+|---|---|---|---|---|---|
