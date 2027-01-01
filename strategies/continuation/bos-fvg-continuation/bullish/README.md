@@ -34,7 +34,7 @@ Times and prices were checked against price data.
 - **Not an accurate entry, even though it won (user's note).** Price could still have gone lower: a demand zone was unfilled at about 4302.9-4304.7, and liquidity was resting under the lower low at 4302.15. Either move would have hit the stop first.
 - **What happened later:** price did trade below 4302.15, first on 7 August at 08:29, after the target was reached. It fell to 4300.83, then reached 4354.51 within the 08:30 candle.
 - **Under the rule added after this trade, the 06:14 entry would not be taken:** price had neither swept 4302.15 nor touched the demand zone since the break of structure. The 08:29 drop did both.
-- **Outside the killzones** used for Pivot 50 (02:00-05:00 and 07:00-10:00).
+- **Outside the killzones** (06:14 is between London and New York).
 - **Size:** the profit fits 0.1 lot, which risks $8.40. On the $1,000 demo at 0.5% it would be 0.05 lot.
 
 ## Direct against wait, in replay

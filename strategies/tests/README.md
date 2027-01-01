@@ -12,7 +12,27 @@ Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were s
 | Version 2: corrected MSS and scratch rule | -0.07R (150) | -0.14R (1,482) |
 | **Version 3: liquidity sweep required for Pivot 50** | **+0.03R (48)** | unchanged |
 
-## BOS FVG Continuation
+## The user's sessions: Asia, London, New York
+
+Current rules since 2027-01-01. Asia 20:00-00:00, London 02:00-05:00, New York 07:00-10:00 in summer time (UTC-4) and 08:00-11:00 in winter time (UTC-5). Sydney removed. All markets, 2009-2026, after cost.
+
+| Strategy | All | Asia | London | New York |
+|---|---|---|---|---|
+| **Pivot 50, four criteria** | **-0.18R (69)** | -0.85R (20) | -0.16R (18) | +0.24R (31) |
+| BOS FVG, the user's rules | -0.14R (2,204) | -0.07R (654) | -0.14R (724) | -0.20R (826) |
+| BOS FVG, direct entry | -0.02R (612) | -0.05R (174) | +0.05R (156) | -0.05R (282) |
+| Session Retest | -0.12R (3,947) | no trades | -0.13R (1,712) | -0.11R (2,235) |
+
+- **None passed.**
+- **Asia is the weak spot for Pivot 50:** 1 of 20 trades reached 1:3. An earlier test also showed heavy losses at those hours, but on mostly the same trades, so it is not separate proof.
+- **Without Asia, Pivot 50 made about +0.09R (49 trades),** within luck. Removing it because of this table would be fitting to the past.
+- **The result is fragile.** New York made +0.24R with these hours, +0.23R at 08:00-11:00 all year, and +0.49R at 08:00-11:00 in summer and 07:00-10:00 in winter. All rest on the same 31 or so trades, so do not pick hours from them.
+- Session Retest has no Asia trades, because no session has finished earlier in the same trading day.
+- The New York hours were corrected by the user after a first run. All three versions are in the output.
+
+[Output](sessions_results.txt) · [test](sessions_test.py)
+
+## BOS FVG Continuation (earlier killzones)
 
 Rules fixed before the run. Gold, EUR/USD, GBP/USD, USD/JPY and AUD/USD, 2009-2026, after the 0.8-pip cost.
 
@@ -36,7 +56,7 @@ Rules fixed before the run. Gold, EUR/USD, GBP/USD, USD/JPY and AUD/USD, 2009-20
 
 [Output](bos_fvg_results.txt) · [test](bos_fvg.py)
 
-## The user's four entry criteria (current rules for Pivot 50)
+## The user's four entry criteria (earlier killzones, 02:00-05:00 and 07:00-10:00)
 
 Bias alignment, high-probability zone in discount or premium, liquidity sweep with a market shift, and killzone only. All markets, 2009-2026.
 
