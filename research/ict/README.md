@@ -81,7 +81,7 @@ Everything above was rerun for EUR/USD (0.00008) and gold ($0.08, taking one pip
 | MSS + FVG 1:3, 1-hour, 3-5 pip stop | +0.04 to +0.07 / +0.05 to +0.08 | +0.02 to +0.07 / **+0.10 to +0.14** |
 
 - **EUR/USD barely moves**, because the first assumption was already about 0.9 pips.
-- **Gold improves.** You confirmed 0.8 pips applies to gold too. That is $0.08 an ounce if your broker counts a gold pip as $0.10. If it counts $0.01, the cost would be lower still.
+- **Gold improves.** You confirmed 0.8 pips applies to gold too. That is $0.08 an ounce, as your gold pip is $0.10 (0.01 lot = $0.10 per pip).
 - **Gold inverse FVG** is now slightly positive in both periods, but its edge is too small to rule out luck (z 2.3, needs 3.3).
 - **Gold MSS + FVG on 1-hour** rests on 157 trades, and most of the profit came from the last 40% of the period.
 

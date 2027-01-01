@@ -30,7 +30,7 @@ Rules given by the user. The 1:3 target is from their earlier test request and e
 - **Setup:** a market structure shift (MSS) up. Mark the pivot candle, high to low
 - **Pivot candle (user's fixed rule, 2027-01-01):** MSS up = the last **bearish** candle before price turned up. MSS down = the last **bullish** candle before price turned down. Ignore small opposite candles inside the move. Use it even if another candle made the lower low or higher high
 - **Entry:** buy when price retraces to the 50% level of that candle
-- **Stop (user's fixed rule, 2027-01-01):** 3-5 pips below the sweep low. For an MSS down, 3-5 pips above the sweep high (mirrored). On gold 1 pip is taken as $0.10, not yet confirmed by the user
+- **Stop (user's fixed rule, 2027-01-01):** 3-5 pips below the sweep low. For an MSS down, 3-5 pips above the sweep high (mirrored). On gold 1 pip = $0.10 of price (user: 0.01 lot is $0.10 per pip), so 3-5 pips is $0.30-$0.50
 - **Target:** 1:3
 - **Invalid if:** not stated
 
