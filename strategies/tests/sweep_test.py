@@ -64,7 +64,7 @@ if __name__ == "__main__":
         rows = []
         for g, mk in (("GOLD + EURUSD", ["gold", "eurusd"]), ("gold", ["gold"]), ("eurusd", ["eurusd"]), ("old gold", ["old gold"]), ("GBP+JPY+AUD", ["others"]), ("not used for idea", ["old gold", "others"])):
             for md in ("sweep", "no sweep"):
-                f = lambda x: x[(x.strategy == k) & (x["mode"] == md) & x.mk.isin(mk)]; t = f(T); r = B.line(f"{g}, {md}", t, f(Q), cut if "old" not in g and "not" not in g else pd.Timestamp("2013-01-01", tz="America/New_York")); rows.append(r)
+                f = lambda x: x[(x.strategy == k) & (x["mode"] == md) & x.mk.isin(mk)]; t = f(T); r = B.line(f"{g}, {md}", t, f(Q), cut if "old gold" not in mk else pd.Timestamp("2013-01-01", tz="America/New_York")); rows.append(r)
         p, z = rows[0], rows[10]; ok = min(p["z_net"], p["z_edge"]) >= 1.96 and min(p["first60"], p["last40"], z["net"]) > 0
         print(f"\n{k}" + (f": {'PASS' if ok else 'NOT PASSED'}" if k[0] == "P" else " (information)")); print(pd.DataFrame(rows).drop(columns=["net_all_at_3"]).round(3).to_string(index=False))
     print("\nMove in the 23 candles after the 1-hour MSS, in ATRs, in its direction")

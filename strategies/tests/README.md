@@ -30,6 +30,24 @@ That trade no longer exists in version 2, and both journal trades are still foun
 - **Some variations of Pivot 50 were positive**, such as wider 15-minute swings (+0.16R, 105 trades). With 13 variations and so few trades, that is expected by luck.
 - **Pivot 50 now has few trades**, about 17 a year on gold and EUR/USD. A small edge could hide in that, but nothing here shows one.
 
+## Liquidity sweep before the 1-hour MSS
+
+The user's idea: price takes an old low where liquidity has built up, then tends to go the other way. Definition, fixed before the run: the turn breaks a low that stood out for a full trading day on each side, and the MSS candle closes back above it (mirrored for shorts). On the journal trade this finds the 24 June low of 3958.70.
+
+| Pivot 50, average after cost | With a sweep | Without |
+|---|---|---|
+| Gold + EUR/USD, 2018-2026 | **+0.03R** (48) | -0.12R (102) |
+| Gold only | +0.42R (22) | -0.33R (45) |
+| EUR/USD only | -0.31R (26) | +0.05R (57) |
+| Gold 2009-2017, GBP/USD, USD/JPY, AUD/USD | -0.02R (108) | -0.26R (192) |
+| **Everything** | **-0.01R** (156) | **-0.21R** (294) |
+
+- **Not passed.** Trades with a sweep did better, about break-even instead of a loss, but the gap is still within luck and EUR/USD showed the opposite.
+- **Session Retest Continuation:** no clear help, -0.12R with a sweep and -0.17R without on gold and EUR/USD, and the reverse on the other data.
+- **Price did not go further after a sweep.** Over the next trading day it went the way of the MSS 50.3% of the time with a sweep (2,433 cases) and 50.2% without (5,099).
+
+[Output](sweep_results.txt) · [test](sweep_test.py)
+
 ## Version 1
 
 Kept for the record ([full output](results_v1.txt)).

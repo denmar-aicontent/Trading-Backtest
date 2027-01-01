@@ -42,8 +42,15 @@ Set by the user on 2027-01-01.
 | London | 03:00 | 12:00 |
 | New York | 08:00 | 17:00 |
 
+### Confluence: liquidity sweep
+
+The user's read of trade 1: price came down, pulled back, **took an old low where liquidity had built up** (24 June, 3958.70), then made the MSS up. Note in the trade log whether there was a sweep.
+
+Tested [T]: about break-even with a sweep (-0.01R, 156 trades) against -0.21R without (294), all markets. Better, but within luck ([results](../../tests/README.md)).
+
 ### Not decided yet
 
+- Whether the sweep is required or a bonus
 - Whether trades are taken in every session
 - One fixed stop buffer, instead of 3-5 pips
 - Whether to cancel the order if price reaches the 1:3 target before it fills
