@@ -2,9 +2,29 @@
 
 Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were saved before each run. All results are **[T]**, tested here.
 
-**Neither strategy passed, in version 1 or in the corrected version 2.**
+**Neither strategy has passed. Version 3 is the current one.**
+
+| Average after cost, gold + EUR/USD 2018-2026 | Pivot 50 Reversal | Session Retest Continuation |
+|---|---|---|
+| Version 1: first rules | -0.07R (567) | -0.10R (1,839) |
+| Version 2: corrected MSS and scratch rule | -0.07R (150) | -0.14R (1,482) |
+| **Version 3: liquidity sweep required for Pivot 50** | **+0.03R (48)** | unchanged |
+
+## Version 3: Pivot 50 with a required sweep
+
+The user made the sweep a required rule on 2027-01-01, after seeing the sweep test below. So these are the same trades, **not a fresh test**.
+
+- **Not passed.** All markets and years: 156 trades, -0.01R on average, about break-even.
+- Gold 2018-2026 +0.42R (22 trades), EUR/USD -0.31R (26), gold 2009-2017 -0.03R (20), three other pairs -0.02R (88).
+- About 5 trades a year on gold and EUR/USD together, so history alone cannot settle it. Only new trades can.
+- Longest losing run on gold and EUR/USD: 8. Worst drawdown: 12R.
+- Sydney and Asia fills lost 0.81R on average (16 trades). This was noticed afterwards among many groups, so it is not a rule. Journal trade 1 filled in London.
+
+[Full output](results.txt)
 
 ## Version 2: the user's corrected rules
+
+[Full output](results_v2.txt)
 
 Reviewing a losing gold short from 23 January 2025, the user pointed out two faults in version 1:
 
@@ -111,7 +131,7 @@ Both lost in the 2009-2012 and the 2013-2017 halves. Session Retest gold shorts 
 
 ## Trades to review
 
-[trades_to_review.xlsx](trades_to_review.xlsx) lists all 3,631 losing trades and the 1,170 winners under the version 2 rules for comparison, with New York times and prices, for replay on a chart. Made by [export_trades.py](export_trades.py).
+[trades_to_review.xlsx](trades_to_review.xlsx) lists all 3,401 losing trades and the 1,107 winners under the version 3 rules, with the swept level for Pivot 50 for comparison, with New York times and prices, for replay on a chart. Made by [export_trades.py](export_trades.py).
 
 On gold and EUR/USD, 34% of losing trades were 1R or more in profit first, and 11% were 2R or more. Coin-flip entries would give 33% and 11% as well, so the losers show no sign of a stop or target problem.
 

@@ -34,11 +34,11 @@ def export(a):
         best = max(0., (m.h[t.t + 1:x].max() - px) / risk) if x > t.t + 1 else 0.
         z = np.arange(max(0, r["start"] - 61), r["place"]); z = z[(np.abs((m.h[z] + m.l[z]) / 2 - r["lim"]) < 1e-7) & (m.c[z] < m.o[z])]; cand = ny[z[-1]]
         rows.append([sym, t.strategy, "Long" if t.sign == 1 else "Short", src, when, round(lev, dp), ny[r["ready"] - 1].ceil("15min") if ny[r["ready"] - 1].minute % 15 else ny[r["ready"] - 1], cand, ny[r["place"]], ny[t.t], round(t.entry, dp), round(t.stop, dp), round(t.entry + 3 * (t.entry - t.stop), dp),
-                     ny[x], round(t.pips, 1), int((M.utc[x] - M.utc[t.t]) // 60_000_000_000), round(best, 2), round(t.net, 2)])
+                     ny[x], round(t.pips, 1), int((M.utc[x] - M.utc[t.t]) // 60_000_000_000), round(best, 2), round(t.net, 2)] + ([ny[Hs[r["liq"]]], round(t.sign * B.S(H, t.sign).l[r["liq"]], dp)] if P else [None, None]))
     return rows
 
-COLS = ["Market", "Strategy", "Direction", "Level used", "Level from (pivot candle opens / session ends)", "Level price", "15m candle confirms (close)", "1m entry candle", "1m order placed", "Filled", "Entry", "Stop", "1:3 target", "Exit", "Stop size (pips)", "Minutes in trade", "Best R before exit", "Result R after cost"]
-WID = [10, 27, 10, 21, 22, 11, 18, 18, 18, 18, 11, 11, 11, 18, 10, 10, 10, 10, 14, 34]
+COLS = ["Market", "Strategy", "Direction", "Level used", "Level from (pivot candle opens / session ends)", "Level price", "15m candle confirms (close)", "1m entry candle", "1m order placed", "Filled", "Entry", "Stop", "1:3 target", "Exit", "Stop size (pips)", "Minutes in trade", "Best R before exit", "Result R after cost", "Swept low/high formed (Pivot 50)", "Swept level"]
+WID = [10, 27, 10, 21, 22, 11, 18, 18, 18, 18, 11, 11, 11, 18, 10, 10, 10, 10, 18, 11, 14, 34]
 
 
 def sheet(wb, name, rows, dropdown=True):
@@ -49,11 +49,11 @@ def sheet(wb, name, rows, dropdown=True):
         dp = {"XAUUSD": "0.00", "USDJPY": "0.000"}.get(row[0].value, "0.00000")
         for i, c in enumerate(row):
             c.font = F
-            if i in (4, 6, 7, 8, 9, 13): c.number_format = "yyyy-mm-dd hh:mm"
-            elif i in (5, 10, 11, 12): c.number_format = dp
+            if i in (4, 6, 7, 8, 9, 13, 18): c.number_format = "yyyy-mm-dd hh:mm"
+            elif i in (5, 10, 11, 12, 19): c.number_format = dp
             elif i == 14: c.number_format = "0.0"
             elif i in (16, 17): c.number_format = "0.00"
-            elif i >= 18: c.fill = PatternFill("solid", fgColor="FFF9DB")
+            elif i >= 20: c.fill = PatternFill("solid", fgColor="FFF9DB")
     for i, c in enumerate(w[1]): c.font = Font(name="Arial", size=10, bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor="1F3A5F"); c.alignment = Alignment(wrap_text=True, vertical="center"); w.column_dimensions[L(i + 1)].width = WID[i]
     w.row_dimensions[1].height = 48; w.freeze_panes = "D2"; w.auto_filter.ref = w.dimensions; return w
 
@@ -61,7 +61,7 @@ def sheet(wb, name, rows, dropdown=True):
 def main(D, OLD, out):
     with ProcessPoolExecutor(3) as ex: R = [r for x in ex.map(export, [(D, "XAUUSD"), (OLD, "XAUUSD"), (D, "EURUSD"), (D, "GBPUSD"), (D, "USDJPY"), (D, "AUDUSD")]) for r in x]
     o = {s: i for i, s in enumerate(("XAUUSD", "EURUSD", "GBPUSD", "USDJPY", "AUDUSD"))}; R.sort(key=lambda r: r[9], reverse=True); R.sort(key=lambda r: o[r[0]])
-    lose, win = [r for r in R if r[-1] < 0], [r for r in R if r[-1] >= 0]
+    lose, win = [r for r in R if r[17] < 0], [r for r in R if r[17] >= 0]
     wb = Workbook(); s = wb.active; s.title = "Summary"; F = lambda **k: Font(name="Arial", size=k.pop("size", 10), **k)
     sheet(wb, "Losing trades", lose); sheet(wb, "Winning trades", win); n = {"Losing trades": len(lose) + 1, "Winning trades": len(win) + 1}
     def put(c, v, f=None, font=None): s[c] = v; s[c].font = font or F(); s[c].number_format = f or "General"
@@ -82,7 +82,7 @@ def main(D, OLD, out):
         r += 1; put(f"A{r}", lab); q = rg("Losing trades", "Q"); put(f"D{r}", f'=COUNTIFS({q},">={lo}",{q},"<{hi}")', "#,##0"); put(f"E{r}", f"=D{r}/{T}", "0.0%")
     r += 1; put(f"A{r}", "All losing trades", font=F(bold=True)); put(f"D{r}", f"=SUM(D{a}:D{r-1})", "#,##0", F(bold=True)); put(f"E{r}", f"=SUM(E{a}:E{r-1})", "0.0%", F(bold=True)); r += 2
     for v in ("How to read this", "All times are New York time, daylight saving included. Prices are from HistData and can differ slightly from your broker.", "Gold covers 2009-2026, the other markets 2018-2026. February-July 2023 is missing. Newest trades come first within each market.",
-              "Rules: version 2, with the stricter 1-hour MSS and the scratch rule. Check the Filled time as well as the 15-minute time: an order can wait hours.", "Fill in the two yellow columns yourself: 'Take or skip?' and 'What went wrong'. Example: Skip / Level touched too close to New York close.", "Level used: the 1-hour pivot candle's 50% for Pivot 50, or the session high or low for Session Retest.",
+              "Rules: version 3: stricter 1-hour MSS, scratch rule, and a required liquidity sweep for Pivot 50. Check the Filled time as well as the 15-minute time: an order can wait hours.", "Fill in the two yellow columns yourself: 'Take or skip?' and 'What went wrong'. Example: Skip / Level touched too close to New York close.", "Level used: the 1-hour pivot candle's 50% for Pivot 50, or the session high or low for Session Retest.",
               "Best R before exit: the furthest the trade went in profit before it closed. The minutes of the fill and exit are left out.", "Result R includes 0.8 pips cost. Winners close at 1:3 for Pivot 50, and half and half for Session Retest.", "Compare the losers with the winners. Something you see in the losers only matters if the winners do not show it just as often."):
         put(f"A{r}", v, font=F(bold=v == "How to read this")); r += 1
     for c, x in zip("ABCDEFGH", (12, 28, 11, 10, 10, 10, 12, 10)): s.column_dimensions[c].width = x

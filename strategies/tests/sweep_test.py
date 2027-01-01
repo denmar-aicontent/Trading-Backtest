@@ -15,15 +15,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, backtest as B
 
-DAY, OLD = 23, 460; MODE = ["all"]; _shifts = B.shifts
-
-
-def level(H, sw, j, L):
-    """Index of a swept old low for the MSS at bar j with turn low at bar L, or -1."""
-    for i in sw[(sw >= L - OLD) & (sw + DAY < L)][::-1]:
-        x = np.flatnonzero(H.l[i + 1:L + 1] < H.l[i])
-        if len(x) and i + 1 + x[0] > L - DAY and H.c[j] > H.l[i]: return i
-    return -1
+DAY, level = B.LDAY, B.level; B.LIQ = 0; MODE = ["all"]; _shifts = B.shifts
 
 
 def shifts(H, k):

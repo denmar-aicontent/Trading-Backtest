@@ -13,6 +13,10 @@ USER'S RULES: see the two strategy pages. WHERE THE USER GAVE NO NUMBER, fixed b
     (wick counts) up to the close of the MSS candle voids the setup. The first close away is needed because
     the pivot candle itself usually closes beyond its own 50%.
     Side test only (GONE = 1): cancel the order if price reaches 1:3 before the fill. Not a user rule yet.
+  VERSION 3 (user made it required after seeing sweep_test.py, so these results are not a fresh test):
+    Pivot 50 needs a liquidity sweep. The turn breaks a low that is lower than the 23 one-hour candles on each
+    side, at most 460 candles old, first broken within the 23 candles up to the turn low, and the MSS candle
+    closes back above it. Mirrored for shorts. Session Retest is unchanged.
   A 1-hour MSS setup stays alive
     for 7,200 traded minutes (about 5 days) or until the low of the turn is broken. First touch only.
   15-minute MSS must come within 32 candles of the touch.
@@ -36,7 +40,8 @@ PIP = {"XAUUSD": .10, "EURUSD": 1e-4, "GBPUSD": 1e-4, "AUDUSD": 1e-4, "USDJPY": 
 MAIN, EXTRA = ("XAUUSD", "EURUSD"), ("GBPUSD", "USDJPY", "AUDUSD")
 COST, ALIVE, M15, HOLD, MINSTOP, DRAWS, ZPASS, SPLIT = .8, 7200, 32, 14400, 3, 20, 2.24, .6
 K1H, K15, K1M, BUF, SWEEP = 2, 2, 3, 5, 0        # changed only by sensitivity.py
-STRICT, SCRATCH, GONE = 1, 1, 0                  # version 2 rules; STRICT = SCRATCH = 0 gives version 1
+STRICT, SCRATCH, GONE, LIQ = 1, 1, 0, 1          # version 3; LIQ = 0 gives version 2, STRICT = SCRATCH = LIQ = 0 version 1
+LDAY, LOLD = 23, 460                             # liquidity sweep: one trading day each side, at most 20 days old
 SESS = {"Sydney": (18, 26), "Asia": (19, 28), "London": (27, 36), "New York": (32, 41)}   # hours from midnight of the day it starts
 
 
@@ -125,20 +130,32 @@ def shifts(H, k):
     return out
 
 
+def level(H, sw, j, L):
+    """Bar of the swept old low for the MSS at bar j with turn low at bar L, or -1. sw: bars of day-scale lows."""
+    for i in sw[(sw >= L - LOLD) & (sw + LDAY < L)][::-1]:
+        x = np.flatnonzero(H.l[i + 1:L + 1] < H.l[i])
+        if len(x) and i + 1 + x[0] > L - LDAY and H.c[j] > H.l[i]: return i
+    return -1
+
+
+def daylows(H): a = swings(-H.l, LDAY); return np.unique(a[a >= 0])
+
+
 def signals(M, sign):
     m = S(M.d, sign); w1 = swings(m.h, K1M); H, q = S(M.tf["1h"][0], sign), S(M.tf["15min"][0], sign); He, Hs = M.tf["1h"][1:]; qe, qs = M.tf["15min"][1:]
     hh, hl, qh = swings(H.h, K1H), swings(-H.l, K1H), swings(q.h, K15); pivot, retest = [], []
     # 1-hour structure shifts
     state, mss = 0, []
+    sw = daylows(H)
     for j, L in shifts(H, K1H) if STRICT else ():
-        k = L
+        k = L; q0 = level(H, sw, j, L)
         if H.c[L] < H.o[L]:
             while k + 1 < j and H.c[k + 1] < H.o[k + 1]: k += 1
         else:
             while k > L - 10 and k > 0 and H.c[k] >= H.o[k]: k -= 1
         if SWEEP and L > SWEEP and H.l[L] > H.l[L - SWEEP:L].min(): continue
         if H.c[k] < H.o[k]:
-            v = (H.h[k] + H.l[k]) / 2; x = np.flatnonzero(H.c[k + 1:j + 1] > v); mss.append((j, H.l[L], v if not (SCRATCH and len(x) and (H.l[k + 2 + x[0]:j + 1] <= v).any()) else None))
+            v = (H.h[k] + H.l[k]) / 2; x = np.flatnonzero(H.c[k + 1:j + 1] > v); mss.append((j, H.l[L], v if not (SCRATCH and len(x) and (H.l[k + 2 + x[0]:j + 1] <= v).any()) and (q0 >= 0 or not LIQ) else None, q0))
     for j in range(0 if STRICT else H.n):
         if hh[j] >= 0 and state != 1 and H.c[j] > H.h[hh[j]]:
             state = 1; a = hh[j] + 1; L = a + int(np.argmin(H.l[a:j + 1])); k = L
@@ -147,10 +164,10 @@ def signals(M, sign):
             else:
                 while k > L - 10 and k > 0 and H.c[k] >= H.o[k]: k -= 1
             if SWEEP and L > SWEEP and H.l[L] > H.l[L - SWEEP:L].min(): continue
-            if H.c[k] < H.o[k]: mss.append((j, H.l[L], (H.h[k] + H.l[k]) / 2))
+            if H.c[k] < H.o[k]: mss.append((j, H.l[L], (H.h[k] + H.l[k]) / 2, -1))
         elif hl[j] >= 0 and state != -1 and H.c[j] < H.l[hl[j]]: state = -1
     alive = np.zeros(m.n, bool)
-    for j, low, mid in mss:
+    for j, low, mid, liq in mss:
         s, e = He[j], min(He[j] + ALIVE, m.n)
         if s >= m.n: continue
         x = np.flatnonzero(m.l[s:e] < low); dead = s + x[0] if len(x) else e; alive[s:dead] = True
@@ -163,7 +180,7 @@ def signals(M, sign):
             i = qh[b]
             if i >= 0 and q.c[b] > q.h[i] and q.c[b - 1] <= q.h[i]:
                 z = t + np.flatnonzero(m.l[t:qe[b]] <= mid)[-1] + 1
-                entry(M, m, w1, z, qe[b], min(q.l[b0:b + 1].min(), m.l[t:qe[b]].min()), mid, pivot, dict(sign=sign)); break
+                entry(M, m, w1, z, qe[b], min(q.l[b0:b + 1].min(), m.l[t:qe[b]].min()), mid, pivot, dict(sign=sign, liq=liq)); break
     # session levels taken out, then retested
     used = set()
     for (day, nm), (done, hi, lo) in sorted(M.sess.items(), key=lambda x: x[1][0]):

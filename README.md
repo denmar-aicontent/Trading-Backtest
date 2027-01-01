@@ -16,7 +16,7 @@ My trading journal: every strategy and chart pattern I use, with each example an
 
 **Session Retest Continuation:** after a 1-hour structure shift, price takes out a session high, dips back to it and carries on. Same 1-minute entry.
 
-One trade is far too few to judge a win rate. **In a 2018-2026 backtest neither strategy passed:** -0.07R and -0.14R per trade after cost on gold and EUR/USD with the user's corrected rules ([results](strategies/tests/README.md)).
+One trade is far too few to judge a win rate. **In a 2018-2026 backtest neither strategy passed:** Pivot 50 is about break-even (-0.01R over 156 trades, all markets) now that a liquidity sweep is required, and Session Retest lost 0.14R per trade on gold and EUR/USD ([results](strategies/tests/README.md)).
 
 ## Chart patterns
 

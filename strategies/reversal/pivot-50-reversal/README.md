@@ -12,6 +12,7 @@ Set by the user on 2027-01-01.
 
 | Step | Bullish (MSS up) | Bearish (MSS down) |
 |---|---|---|
+| **Before the MSS: sweep** | The turn **takes an old low** where liquidity has built up. No sweep, no trade | The turn **takes an old high** where liquidity has built up. No sweep, no trade |
 | **1. 1-hour MSS** | A candle **closes** above the swing high that came just before the **lowest low** | A candle **closes** below the swing low that came just before the **highest high** |
 | **1b. 1-hour pivot** | Mark the last **bearish** candle before price turned up | Mark the last **bullish** candle before price turned down |
 | **2. Wait** | Price comes back down to that candle's 50% | Price comes back up to that candle's 50% |
@@ -25,6 +26,7 @@ Set by the user on 2027-01-01.
 ### Details
 
 - **MSS** = market structure shift.
+- **Liquidity sweep:** required (user's rule, 2027-01-01). Claude's working definition of an old low: lower than every 1-hour candle for one trading day on each side, and at most 20 trading days old. It must be broken within a trading day of the turn, and the MSS candle must close back above it. Mirrored for shorts.
 - **1-hour pivot:** ignore small opposite candles inside the move. Use the pivot even if another candle made the lower low or higher high.
 - **Small lows or highs inside a range do not count** for the 1-hour MSS (user's correction, 2027-01-01).
 - **Example of a scratched setup (gold, 22 January 2025):** pivot at 05:00, 50% at 2760.65. The 08:00 candle reached 2761.65 before any MSS, so there is no trade.
@@ -42,15 +44,14 @@ Set by the user on 2027-01-01.
 | London | 03:00 | 12:00 |
 | New York | 08:00 | 17:00 |
 
-### Confluence: liquidity sweep
+### Why the sweep was added
 
-The user's read of trade 1: price came down, pulled back, **took an old low where liquidity had built up** (24 June, 3958.70), then made the MSS up. Note in the trade log whether there was a sweep.
+The user's read of trade 1: price came down, pulled back, **took an old low where liquidity had built up** (24 June, 3958.70), then made the MSS up. Write the swept level in the trade log.
 
 Tested [T]: about break-even with a sweep (-0.01R, 156 trades) against -0.21R without (294), all markets. Better, but within luck ([results](../../tests/README.md)).
 
 ### Not decided yet
 
-- Whether the sweep is required or a bonus
 - Whether trades are taken in every session
 - One fixed stop buffer, instead of 3-5 pips
 - Whether to cancel the order if price reaches the 1:3 target before it fills
@@ -68,4 +69,4 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-**Not passed.** With the corrected rules: 150 trades on gold and EUR/USD, 2018 to 2026, 24.7% reached 1:3, average -0.07R after cost. Across all markets and years it was -0.14R over 449 trades. The looser first version also averaged -0.07R ([full results](../../tests/README.md)).
+**Not passed.** With all current rules, about break-even: -0.01R after cost over 156 trades, all markets and years. Gold and EUR/USD, 2018 to 2026: +0.03R over 48 trades, 27.1% reached 1:3. The sweep rule was added after seeing these results, so only new trades can confirm it ([full results](../../tests/README.md)).
