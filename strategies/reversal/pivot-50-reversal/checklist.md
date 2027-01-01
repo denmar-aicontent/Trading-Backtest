@@ -75,10 +75,12 @@ Set by the user on 2027-01-01. For gold, EUR/USD, GBP/USD and AUD/USD, where 0.0
 - **Never tighten the stop** to make a trade fit. Skip it and log it as "stop too wide".
 - **Gold is often too wide for this account.** 5 of the 9 gold setups since 2024 had stops over 50 pips (before the killzone rule), and so did trade 1, at 97.5 pips. Currency stops were all under 50.
 - Recalculate the $5 when the balance changes by 10%.
+- The user chose to keep $1,000 and skip wide gold stops (2027-01-01). Log those skips, so they can still be reviewed.
 
 ## After the order
 
 - Do not move the stop or target. Pivot 50 is all out at 1:3 or at the stop.
+- Keep the rules fixed until 30 trades are logged. Count demo and replay trades separately.
 - Log every setup, including skipped, unfilled and losing ones, with the swept level.
 - If you skip a setup that passed every check, write why **before** you see the result.
 

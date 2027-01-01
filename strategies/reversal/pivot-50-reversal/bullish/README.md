@@ -4,9 +4,9 @@ Rules: [strategy page](../README.md).
 
 Result: win / loss / break-even / open / unknown. Times are New York.
 
-| # | Date | Symbol | Entry | Stop | Target | Result | R | Charts | Notes |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-07-01 | XAUUSD | 3969.51 | 3959.80 | 3998.54 | **win** | +3.0 | [1h](images/2026-07-01_XAUUSD_1h_01.png), [1h pivot](images/2026-07-01_XAUUSD_1h_02.png), [15m MSS](images/2026-07-01_XAUUSD_15m_01.png), [1m entry](images/2026-07-01_XAUUSD_1m_01.png) | Replay chart. Levels as drawn by the user ([1h after the win](../../../continuation/session-retest-continuation/bullish/images/2026-07-01_XAUUSD_1h_01.png)). Before cost; 0.8 pips is under 0.01R |
+| # | Account | Date | Symbol | Entry | Stop | Target | Result | R | Charts | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Replay | 2026-07-01 | XAUUSD | 3969.51 | 3959.80 | 3998.54 | **win** | +3.0 | [1h](images/2026-07-01_XAUUSD_1h_01.png), [1h pivot](images/2026-07-01_XAUUSD_1h_02.png), [15m MSS](images/2026-07-01_XAUUSD_15m_01.png), [1m entry](images/2026-07-01_XAUUSD_1m_01.png) | Replay chart. Levels as drawn by the user ([1h after the win](../../../continuation/session-retest-continuation/bullish/images/2026-07-01_XAUUSD_1h_01.png)). Before cost; 0.8 pips is under 0.01R |
 
 ## Trade 1 in detail
 
@@ -35,3 +35,10 @@ Times and prices were checked against price data.
 - The first plan was a 1-hour limit at 3962.34, stop 3941.93, target 4023.58. The 1-minute entry replaced it.
 - A small bearish candle at 01:00 on 30 June was ignored, because it was a pause inside the move.
 - The 15-minute MSS was small: earlier highs at 3977.20 and 3978.74 were not broken by it.
+
+## Setups not taken
+
+Setups that were skipped, not filled, or had a stop too wide for the account. They do not count towards the win rate.
+
+| Date | Symbol | Entry | Stop | Target | Why not taken, written before the result | What happened | Charts |
+|---|---|---|---|---|---|---|---|
