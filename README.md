@@ -10,6 +10,8 @@ My trading journal: every strategy and chart pattern I use, with each example an
 | Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bearish](strategies/reversal/pivot-50-reversal/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
 | Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bullish](strategies/continuation/session-retest-continuation/bullish/README.md) | 1 | 1 | 0 | 0 | 100% | +3.0 |
 | Continuation | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Bearish](strategies/continuation/session-retest-continuation/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
+| Continuation | [BOS FVG Continuation](strategies/continuation/bos-fvg-continuation/README.md) | [Bullish](strategies/continuation/bos-fvg-continuation/bullish/README.md) | 1 | 1 | 0 | 0 | 100% | +14.7 |
+| Continuation | [BOS FVG Continuation](strategies/continuation/bos-fvg-continuation/README.md) | [Bearish](strategies/continuation/bos-fvg-continuation/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
 | Pullback | [Demand Zone Pullback](strategies/pullback/demand-zone-pullback/README.md) | [Bullish](strategies/pullback/demand-zone-pullback/bullish/README.md) | 0 | 0 | 0 | 0 | - | - |
 | Pullback | [Demand Zone Pullback](strategies/pullback/demand-zone-pullback/README.md) | [Bearish](strategies/pullback/demand-zone-pullback/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
 
@@ -17,7 +19,9 @@ My trading journal: every strategy and chart pattern I use, with each example an
 
 **Session Retest Continuation:** after a 1-hour structure shift, price takes out a session high, dips back to it and carries on. Same 1-minute entry.
 
-One trade is far too few to judge a win rate. **No strategy has passed a backtest yet:** Pivot 50 breaks even (0.00R over 238 trades, all markets, 2009-2026). With the user's four entry criteria, mainly the killzone, it made +0.28R over only 48 trades, which is within luck, and Session Retest lost 0.14R per trade on gold and EUR/USD. Demand Zone Pullback made +0.01R on gold and EUR/USD (226 trades), -0.05R on everything, and -0.16R on unseen currency data from 2009 to 2017 ([results](strategies/tests/README.md)).
+**BOS FVG Continuation:** in a trend, the 1-hour closes beyond the old swing high and the 15-minute breaks structure. Entry at the middle of a 1-minute fair value gap. Not backtested.
+
+One trade is far too few to judge a win rate. **No tested strategy has passed a backtest yet:** Pivot 50 breaks even (0.00R over 238 trades, all markets, 2009-2026). With the user's four entry criteria, mainly the killzone, it made +0.28R over only 48 trades, which is within luck, and Session Retest lost 0.14R per trade on gold and EUR/USD. Demand Zone Pullback made +0.01R on gold and EUR/USD (226 trades), -0.05R on everything, and -0.16R on unseen currency data from 2009 to 2017 ([results](strategies/tests/README.md)).
 
 ## Chart patterns
 
@@ -32,6 +36,8 @@ Win rate = wins ÷ (wins + losses). Open trades and examples with no known resul
 | This | Looks like | How to tell them apart |
 |---|---|---|
 | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | The reversal enters near the turn. The continuation enters later, at a session high that has already broken |
+| [BOS FVG Continuation](strategies/continuation/bos-fvg-continuation/README.md) | [Session Retest Continuation](strategies/continuation/session-retest-continuation/README.md) | The retest enters back at a session high. This one enters at a 1-minute gap after an older swing high breaks |
+| [BOS FVG Continuation](strategies/continuation/bos-fvg-continuation/README.md) | [Demand Zone Pullback](strategies/pullback/demand-zone-pullback/README.md) | The pullback uses a 15-minute candle as its zone. This one uses a 1-minute gap |
 | [Demand Zone Pullback](strategies/pullback/demand-zone-pullback/README.md) | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Pivot 50 waits for the 1-hour turning candle and confirms on lower timeframes. The pullback buys a 15-minute zone higher up with a plain limit order |
 | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Plain order block | An order block is bought directly. This waits for a 15-minute shift and a 1-minute entry |
 | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Fair value gap | The pivot is a candle. A fair value gap is the space between candles |

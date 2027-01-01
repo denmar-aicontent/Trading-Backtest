@@ -39,6 +39,7 @@ The entry, stop and cancel rules are carried over from Pivot 50 Reversal, with t
 | Similar idea | Difference |
 |---|---|
 | [Pivot 50 Reversal](../../reversal/pivot-50-reversal/README.md) | Enters near the turn, at the 1-hour pivot's 50%. This enters later, at a session high that has already broken |
+| [BOS FVG Continuation](../bos-fvg-continuation/README.md) | Breaks an older swing high, not a session high, and enters at a 1-minute gap |
 | Liquidity sweep reversal | There, price takes a high and **fails**. Here it takes the high, closes above it, and holds |
 
 ## Evidence [T]

@@ -37,6 +37,7 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 |---|---|
 | [Pivot 50 Reversal](../../reversal/pivot-50-reversal/README.md) | Waits for the 1-hour candle where price turned, then needs 15-minute and 1-minute confirmation. This enters higher up, straight at a 15-minute zone |
 | [Session Retest Continuation](../../continuation/session-retest-continuation/README.md) | Enters at a broken session high, not at a candle zone |
+| [BOS FVG Continuation](../../continuation/bos-fvg-continuation/README.md) | Enters at a 1-minute gap, not a 15-minute candle |
 | Order block and optimal trade entry [P] | The zone is an order block, and the discount filter is close to optimal trade entry. Tested separately, neither was reliable ([results](../../../research/ict/README.md)) |
 
 ## Evidence [T]

@@ -1,0 +1,39 @@
+# BOS FVG Continuation
+
+- **Type:** continuation
+- **Status:** rules being set, **not backtested**
+- **Trades:** [bullish](bullish/README.md) · [bearish](bearish/README.md)
+
+In an uptrend, price pauses, then a 1-hour candle closes above the old swing high. The 15-minute chart breaks structure the same way, and the entry is a 1-minute fair value gap on the pullback.
+
+## Rules
+
+Taken from the user's first trade (2027-01-01). The name and the type are Claude's. The bearish side is a mirror image, not confirmed.
+
+| Step | Bullish | Bearish |
+|---|---|---|
+| **1. 1-hour** | After a rise and a pause, a candle **closes** above the previous swing high | After a fall and a pause, a candle **closes** below the previous swing low |
+| **2. 15-minute** | Break of structure (BOS) up | Break of structure down |
+| **3. 1-minute zone** | A fair value gap (FVG) between the 0.618 and 0.786 Fibonacci of the move that broke structure | Same, mirrored |
+| **4. Entry** | Buy limit at the gap's 50% | Sell limit at the gap's 50% |
+| **5. Stop** | Just below the gap (2.5 pips on trade 1) | Just above the gap |
+| **6. Target** | Just under the recent high on trade 1 | Just above the recent low |
+
+### Not decided yet
+
+- The stop: a fixed distance below the gap, or below the next demand zone
+- The target: the recent high, 1:3, or something else
+- Whether it is killzone only, and when to cancel the order
+- Whether to skip when another demand zone sits just below. The user called trade 1 "shaky" for this reason
+
+## What sets it apart
+
+| Similar idea | Difference |
+|---|---|
+| [Session Retest Continuation](../session-retest-continuation/README.md) | Enters back at a broken **session** high. This breaks an older 1-hour **swing** high and enters at a 1-minute gap |
+| [Demand Zone Pullback](../../pullback/demand-zone-pullback/README.md) | Enters at a 15-minute **candle**, after a 1-hour MSS. This enters at a 1-minute **gap**, after a break in the direction of the trend |
+| [Pivot 50 Reversal](../../reversal/pivot-50-reversal/README.md) | Trades a turn after a sweep. This trades a trend that carries on |
+
+## Evidence
+
+This strategy is **not tested**. The nearest tests here [T] are a warning about small stops: plain fair value gaps on gold lost 0.23R a trade on 15-minute charts at 2:1, mostly because costs are large next to a small stop, and a structure shift plus a gap at 1:3 lost on 5-minute and 15-minute charts ([results](../../../research/ict/README.md)).
