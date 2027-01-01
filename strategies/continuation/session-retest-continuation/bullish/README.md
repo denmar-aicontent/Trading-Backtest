@@ -25,6 +25,8 @@ Times and prices were checked against price data, 1 July.
 
 ## Take-profit comparison
 
+Trade 1 is logged at 1:3, the rule when it was taken. The half and half exit chosen afterwards would have made +3.3R.
+
 R from the same entry, with a 5-pip stop buffer. Only levels marked before the trade count.
 
 | Trade | 1:3 | Next session high at 3R or more | Swing high |
