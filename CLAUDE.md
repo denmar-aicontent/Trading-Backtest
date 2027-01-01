@@ -1,0 +1,25 @@
+# Trading journal rules
+
+The user sends chart images; file each one by pattern.
+
+## Filing an image
+
+1. Read the existing `patterns/*/README.md` files first, then study the chart: preceding trend, swing highs/lows, trendlines, candles, breakout, and any drawings or labels.
+2. Choose the pattern:
+   - The user's name for a pattern always wins. If the chart seems to disagree, file it their way and tell them why.
+   - If the user says it is different from an existing pattern, give it its own folder, even if it looks similar.
+   - Otherwise, if it meets the recognition rules of an existing folder, add it there. Do not create a duplicate under another name.
+   - Otherwise, copy `patterns/_template` to a new kebab-case folder.
+   - If it is genuinely ambiguous, ask the user, naming the candidates.
+   - Keep bullish and bearish versions with their own names separate (e.g. `bull-flag`, `bear-flag`).
+3. Save the original image to `images/` as `YYYY-MM-DD_SYMBOL_TIMEFRAME_NN.ext`. Use `unknown` for any missing part; never overwrite an image.
+4. Add a row to the pattern's Examples table, linking the image. An image with several patterns gets a row in each folder, all linking to one copy.
+5. Fill in "What sets it apart" in both folders when two patterns could be confused.
+6. Update the root `README.md`: pattern summary (linked to the folder) and easily confused patterns. Recount from the Examples tables.
+7. Commit and push.
+
+## Accuracy
+
+- Never invent a date, symbol, timeframe, price, result or trade rule. Record only what the chart shows or the user says; leave the rest blank or `unknown`.
+- Log losses and failed patterns too, so the win rate is honest.
+- If the image is visible in chat but not available as a file, say so and ask for it to be uploaded as a file; do not redraw it or link to a missing image.
