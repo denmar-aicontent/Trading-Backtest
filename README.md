@@ -1,20 +1,32 @@
 # Trading-Backtest
 
-Testing all patterns I see in the chart. This is my trading journal: one folder per pattern, with every chart example and its result logged inside.
+My trading journal: every strategy and chart pattern I use, with each example and its result logged inside.
 
-## Pattern summary
+## Strategies
+
+| Type | Strategy | Direction | Trades | Wins | Losses | Break-even | Win rate | Avg R |
+|---|---|---|---|---|---|---|---|---|
+| Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bullish](strategies/reversal/pivot-50-reversal/bullish/README.md) | 1 (open) | 0 | 0 | 0 | - | - |
+| Reversal | [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | [Bearish](strategies/reversal/pivot-50-reversal/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
+| [Continuation](strategies/continuation/README.md) | _None yet_ | | | | | | | |
+| [Pullback](strategies/pullback/README.md) | _None yet_ | | | | | | | |
+
+**Pivot 50 Reversal:** after a 1-hour structure shift, price returns to the 50% of the candle where it turned. The 15-minute chart confirms, and the 1-minute gives the entry.
+
+## Chart patterns
 
 | Pattern | Direction | How to recognise it | Examples | Wins | Losses | Break-even | Win rate | Avg R |
 |---|---|---|---|---|---|---|---|---|
-| [Bullish order block](patterns/bullish-order-block/README.md) | Bullish | Last red candle before a strong move up; price returns to it | 1 | 0 | 0 | 0 | - | - |
+| _No patterns logged yet_ | | | | | | | | |
 
 Win rate = wins ÷ (wins + losses). Open trades and examples with no known result count as examples only. Avg R uses only trades with a recorded R.
 
-## Easily confused patterns
+## Easily confused
 
-| Pattern A | Pattern B | How to tell them apart |
+| This | Looks like | How to tell them apart |
 |---|---|---|
-| [Bullish order block](patterns/bullish-order-block/README.md) | Fair value gap (not logged yet) | Order block is a candle; a fair value gap is the space between candles |
+| [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Plain order block | An order block is bought directly. This waits for a 15-minute shift and a 1-minute entry |
+| [Pivot 50 Reversal](strategies/reversal/pivot-50-reversal/README.md) | Fair value gap | The pivot is a candle. A fair value gap is the space between candles |
 
 ## Research
 
@@ -23,10 +35,9 @@ Background knowledge with graded sources: [index](research/README.md) · [univer
 ## Layout
 
 ```
-research/                  knowledge base, one folder per market plus universal
-patterns/
-  _template/README.md      copied for each new pattern
-  <pattern-name>/
-    README.md              rules, what sets it apart, trade log
-    images/                YYYY-MM-DD_SYMBOL_TIMEFRAME_NN.png
+strategies/                full trading plans with entry, stop and target
+  reversal/ continuation/ pullback/
+    <strategy-name>/       README.md (rules), bullish/ and bearish/ (trade logs and images)
+patterns/                  chart shapes on their own, one folder per pattern
+research/                  knowledge base and tests
 ```

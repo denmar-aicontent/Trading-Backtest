@@ -1,0 +1,30 @@
+# Pivot 50 Reversal: bullish trades
+
+Rules: [strategy page](../README.md).
+
+Result: win / loss / break-even / open / unknown. Times are New York.
+
+| # | Date | Symbol | Entry | Stop | Target | Result | R | Charts | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 2026-07-01 | XAUUSD | 3969.15 | 3959.40 to 3959.60 | 3997.80 to 3998.40 | open | | [1h](images/2026-07-01_XAUUSD_1h_01.png), [1h pivot](images/2026-07-01_XAUUSD_1h_02.png), [15m MSS](images/2026-07-01_XAUUSD_15m_01.png), [1m entry](images/2026-07-01_XAUUSD_1m_01.png) | Replay chart. Stop and target worked out from the rules, not drawn on the chart |
+
+## Trade 1 in detail
+
+Times and prices were checked against price data.
+
+| Step | Time | What happened |
+|---|---|---|
+| Sweep | 29 June, 21:00 | Low of 3941.53, below the 24 June low of 3958.70 |
+| 1h pivot | 29 June, 22:00 | O 3968.98 H 3973.13 L 3952.02 C 3962.61, 50% = 3962.57 |
+| 1h MSS | 30 June, 02:00 | Closed at 4029.26, above the 4022.14 swing high |
+| Return to 50% | 1 July, 03:07 | 15-minute low of 3959.90 followed |
+| 15m MSS | 1 July, 03:45 candle | Closed at 3975.76, above the nearest swing high of 3973.66 |
+| 1m candle | 1 July, 03:43 | 50% = 3969.15. The next candle broke the 3970.84 high by wick |
+| Fill | 1 July, 04:11 | Low of 3969.04 |
+| Replay paused | 1 July, 06:45 | High so far 3994.20, about 2.6R with a 5-pip stop buffer. Target not reached |
+
+**Notes**
+
+- The first plan was a 1-hour limit at 3962.34, stop 3941.93, target 4023.58. The 1-minute entry replaced it.
+- A small bearish candle at 01:00 on 30 June was ignored, because it was a pause inside the move.
+- The 15-minute MSS was small: earlier highs at 3977.20 and 3978.74 were not broken by it.

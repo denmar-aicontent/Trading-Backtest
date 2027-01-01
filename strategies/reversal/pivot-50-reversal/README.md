@@ -1,0 +1,49 @@
+# Pivot 50 Reversal
+
+- **Type:** reversal
+- **Status:** rules set, **not backtested yet**
+- **Trades:** [bullish](bullish/README.md) · [bearish](bearish/README.md)
+
+Price turns and shifts structure on the 1-hour chart, then comes back to the middle of the candle where it turned. The 15-minute chart confirms, and the 1-minute chart gives the entry.
+
+## Rules
+
+Set by the user on 2027-01-01.
+
+| Step | Bullish (MSS up) | Bearish (MSS down) |
+|---|---|---|
+| **1. 1-hour pivot** | After an MSS up, mark the last **bearish** candle before price turned up | After an MSS down, mark the last **bullish** candle before price turned down |
+| **2. Wait** | Price comes back down to that candle's 50% | Price comes back up to that candle's 50% |
+| **3. 15-minute MSS** | A candle **closes** above the nearest swing high | A candle **closes** below the nearest swing low |
+| **4. 1-minute entry** | Buy limit at the 50% of the last bearish candle before the **first** push that breaks the previous 1-minute high | Sell limit at the 50% of the last bullish candle before the **first** push that breaks the previous 1-minute low |
+| **5. Stop** | 3-5 pips below the 15-minute low made before the MSS | 3-5 pips above the 15-minute high made before the MSS |
+| **6. Target** | 1:3 | 1:3 |
+
+### Details
+
+- **MSS** = market structure shift.
+- **1-hour pivot:** ignore small opposite candles inside the move. Use the pivot even if another candle made the lower low or higher high.
+- **1-minute break:** a wick counts. Claude's working definition of the previous high: 3 lower highs on each side (mirrored for lows).
+- **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
+- **Cost:** 0.8 pips round trip.
+
+### Not decided yet
+
+- When to cancel an order that has not filled
+- Whether the session matters
+- One fixed stop buffer, instead of 3-5 pips
+
+## What sets it apart
+
+The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](../../../research/ict/README.md)).
+
+| Similar idea | Difference |
+|---|---|
+| Plain order block | Buys the zone directly. This waits for the 15-minute MSS and enters on the 1-minute |
+| Fair value gap | A gap between candles, not a candle |
+| Breaker block | An order block that failed and now works the other way |
+| MSS + fair value gap at 1:3 | Enters in a gap. Tested separately in [research/ict](../../../research/ict/README.md) |
+
+## Evidence [T]
+
+Order blocks alone were not reliable in tests here, on 15-minute charts and without steps 3 and 4 ([results](../../../research/ict/README.md)). That does not test this strategy.

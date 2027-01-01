@@ -1,10 +1,17 @@
 # Trading journal rules
 
-The user sends chart images; file each one by pattern.
+The user sends chart images; file each one by strategy or by pattern.
+
+## Strategies
+
+- A trade taken with a strategy goes in `strategies/<reversal|continuation|pullback>/<strategy-name>/<bullish|bearish>/`, never in `patterns/`. A chart shape with no strategy goes in `patterns/`.
+- Both directions share one rules page. Log each trade in the `README.md` of its direction, with images in that folder's `images/`.
+- New strategy: copy `strategies/_template`. Type definitions are in `strategies/README.md`. The user's choice of type and name wins.
+- After each change, update the counts in the type's `README.md` and the root `README.md`. Image names, accuracy rules and commit steps are the same as below.
 
 ## Filing an image
 
-1. Read the existing `patterns/*/README.md` files first, then study the chart: preceding trend, swing highs/lows, trendlines, candles, breakout, and any drawings or labels.
+1. Read the existing `strategies/**/README.md` and `patterns/*/README.md` files first, then study the chart: preceding trend, swing highs/lows, trendlines, candles, breakout, and any drawings or labels.
 2. Choose the pattern:
    - The user's name for a pattern always wins. If the chart seems to disagree, file it their way and tell them why.
    - If the user says it is different from an existing pattern, give it its own folder, even if it looks similar.
@@ -25,7 +32,7 @@ The user sends chart images; file each one by pattern.
 - `research/ict` holds ICT definitions and test verdicts. Use its terms when the user does, or when a chart clearly shows one, and give the verdict with it. Tag practitioner teaching [P] and keep it in that folder; only tested results may leave it.
 - `research/pattern-search` holds tested reversal, continuation and pullback setups. None is proven; the two best leads failed on new markets. When a chart shows one, say so and log the result.
 - The user's trading cost is 0.8 pips round trip on both EUR/USD and gold (stated by the user 2027-01-01; on gold 1 pip = $0.10 of price, so $0.08 an ounce; the user confirmed 0.01 lot is $0.10 per pip, which fits a 100 oz lot). Use `PIPS=0.8` in the test scripts.
-- The user's pivot candle rule: MSS up = last bearish candle before price turned up, MSS down = last bullish candle before price turned down; its 50% level is the zone to wait for. Ignore small opposite candles inside the move. Entry is in three steps: touch of the 1-hour 50% level, then a 15-minute MSS (close beyond the nearest swing high, or low for shorts), then a 1-minute limit at the 50% of the last opposite candle before the first push that breaks the previous 1-minute high (low for shorts). Stop 3-5 pips beyond the 15-minute low before the MSS (or 15-minute high for shorts), not the 1-hour sweep low, target 1:3. Always use it when reading their charts. Details are in `patterns/bullish-order-block`.
+- The user's strategy is **Pivot 50 Reversal** (`strategies/reversal/pivot-50-reversal`). Its rules: MSS up = last bearish candle before price turned up, MSS down = last bullish candle before price turned down; its 50% level is the zone to wait for. Ignore small opposite candles inside the move. Entry is in three steps: touch of the 1-hour 50% level, then a 15-minute MSS (close beyond the nearest swing high, or low for shorts), then a 1-minute limit at the 50% of the last opposite candle before the first push that breaks the previous 1-minute high (low for shorts). Stop 3-5 pips beyond the 15-minute low before the MSS (or 15-minute high for shorts), not the 1-hour sweep low, target 1:3. Always use it when reading their charts. That page is the full version.
 - The user's charts show New York time; give times in New York time.
 - A claim goes in `universal` only if it holds in forex, gold and crypto. Say so when the evidence is mixed.
 - "Snapshot" sections are dated: re-check before using them.
