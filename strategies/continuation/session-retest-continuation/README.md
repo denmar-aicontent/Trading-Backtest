@@ -13,18 +13,18 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 | Step | Bullish | Bearish |
 |---|---|---|
 | **1. 1-hour** | MSS up, and price takes out an earlier session's high | MSS down, and price takes out an earlier session's low |
-| **2. 15-minute** | Price dips back to that session high, then a candle **closes back above** it. A touch alone is not enough | Price rises back to that session low, then a candle **closes back below** it |
+| **2. 15-minute** | One candle dips to that session high and the **same candle closes back above** it. A touch alone is not enough | One candle rises to that session low and the **same candle closes back below** it |
 | **3. 1-minute entry** | Buy limit at the 50% of the last bearish candle before the first push that breaks the previous 1-minute high | Sell limit at the 50% of the last bullish candle before the first push that breaks the previous 1-minute low |
 | **4. Stop** | 3-5 pips below the 15-minute low of the dip | 3-5 pips above the 15-minute high of the rise |
 | **5. Target** | 1:3 | 1:3 |
 | **6. Cancel** | Not filled by the end of the session | Not filled by the end of the session |
+| **No trade if** | The 15-minute candle that dips closes below the session high | The 15-minute candle that rises closes above the session low |
 
 Steps 3 to 6 are carried over from Pivot 50 Reversal, with the same definitions. The order is placed only after the 15-minute close.
 
 ### Not decided yet
 
-- Must the candle that dips also be the one that closes back above, or can a later candle do it?
-- How far may price dip through the level before the idea is wrong?
+- After a failed close, can the same level be used again later?
 - Which session highs count: only the latest, or any earlier one?
 
 ## What sets it apart
