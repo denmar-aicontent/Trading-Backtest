@@ -20,12 +20,13 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 | **6. Cancel** | Not filled by the end of the session | Not filled by the end of the session |
 | **No trade if** | The 15-minute candle that dips closes below the session high | The 15-minute candle that rises closes above the session low |
 
+**Which levels count:** the high or low of any finished session from the same trading day (user's rule). The day starts at 18:00 New York time with Sydney.
+
 Steps 3 to 6 are carried over from Pivot 50 Reversal, with the same definitions. The order is placed only after the 15-minute close.
 
 ### Not decided yet
 
 - After a failed close, can the same level be used again later?
-- Which session highs count: only the latest, or any earlier one?
 
 ## What sets it apart
 
