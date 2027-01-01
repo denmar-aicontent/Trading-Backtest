@@ -24,7 +24,7 @@ Taken from the user's first trade (2027-01-01). The name and the type are Claude
 - The stop: a fixed distance below the gap, or below the next demand zone
 - The target: the recent high, 1:3, or something else
 - Whether it is killzone only, and when to cancel the order
-- Whether to skip when another demand zone sits just below. The user called trade 1 "shaky" for this reason
+- Whether to skip, or wait for the lower level, when a demand zone and unswept liquidity still sit below the entry. The user marked trade 1 as not accurate for this reason
 
 ## What sets it apart
 

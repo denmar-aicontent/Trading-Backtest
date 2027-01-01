@@ -31,6 +31,7 @@ Times and prices were checked against price data.
 **Notes**
 
 - **The stop was 8.4 pips.** The average 1-minute candle in the hour before was larger than that, so normal movement could have hit it.
-- **The demand zone below** was about 4302.9-4304.7. A dip into it would have hit the stop first.
+- **Not an accurate entry, even though it won (user's note).** Price could still have gone lower: a demand zone was unfilled at about 4302.9-4304.7, and liquidity was resting under the lower low at 4302.15. Either move would have hit the stop first.
+- **What happened later:** price did trade below 4302.15, first on 7 August at 08:29, after the target was reached.
 - **Outside the killzones** used for Pivot 50 (02:00-05:00 and 07:00-10:00).
 - **Size:** the profit fits 0.1 lot, which risks $8.40. On the $1,000 demo at 0.5% it would be 0.05 lot.
