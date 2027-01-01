@@ -2,6 +2,7 @@
 
 - **Type:** reversal
 - **Status:** rules set, **backtested: not passed**
+- **Before every trade:** [entry checklist](checklist.md)
 - **Trades:** [bullish](bullish/README.md) · [bearish](bearish/README.md)
 
 Price turns and shifts structure on the 1-hour chart, then comes back to the middle of the candle where it turned. The 15-minute chart confirms, and the 1-minute chart gives the entry.

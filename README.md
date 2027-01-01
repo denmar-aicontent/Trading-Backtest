@@ -13,7 +13,7 @@ My trading journal: every strategy and chart pattern I use, with each example an
 | Pullback | [Demand Zone Pullback](strategies/pullback/demand-zone-pullback/README.md) | [Bullish](strategies/pullback/demand-zone-pullback/bullish/README.md) | 0 | 0 | 0 | 0 | - | - |
 | Pullback | [Demand Zone Pullback](strategies/pullback/demand-zone-pullback/README.md) | [Bearish](strategies/pullback/demand-zone-pullback/bearish/README.md) | 0 | 0 | 0 | 0 | - | - |
 
-**Pivot 50 Reversal:** after a 1-hour structure shift, price returns to the 50% of the candle where it turned. The 15-minute chart confirms, and the 1-minute gives the entry.
+**Pivot 50 Reversal:** after a 1-hour structure shift, price returns to the 50% of the candle where it turned. The 15-minute chart confirms, and the 1-minute gives the entry. Use the [entry checklist](strategies/reversal/pivot-50-reversal/checklist.md) before every trade.
 
 **Session Retest Continuation:** after a 1-hour structure shift, price takes out a session high, dips back to it and carries on. Same 1-minute entry.
 
