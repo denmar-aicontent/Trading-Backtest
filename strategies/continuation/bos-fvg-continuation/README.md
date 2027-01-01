@@ -16,7 +16,8 @@ Taken from the user's first trade and their review of it (2027-01-01). The name 
 | **2. 15-minute** | Break of structure (BOS) up | Break of structure down |
 | **3. 1-minute zone** | A fair value gap (FVG) between the 0.618 and 0.786 Fibonacci of the move that broke structure | Same, mirrored |
 | **Zone or liquidity still below** (user's rule, 2027-01-01) | Do not enter at the gap yet. Wait until price **either** sweeps the low **or** touches the demand zone and bounces aggressively | Wait until price either sweeps the high or touches the supply zone and drops aggressively |
-| **4. Entry** | Buy limit at the gap's 50% | Sell limit at the gap's 50% |
+| **After the sweep or bounce** (user's rule, 2027-01-01) | Buy limit at the 50% of the **new** 1-minute gap left by the move up. The old gap is no longer used | Sell limit at the 50% of the new 1-minute gap left by the move down |
+| **4. Entry, nothing left below** | Buy limit at the gap's 50% | Sell limit at the gap's 50% |
 | **5. Stop** | Just below the gap (2.5 pips on trade 1) | Just above the gap |
 | **6. Target** | Just under the recent high on trade 1 | Just above the recent low |
 
@@ -25,7 +26,7 @@ Taken from the user's first trade and their review of it (2027-01-01). The name 
 - The stop: a fixed distance below the gap, or below the next demand zone
 - The target: the recent high, 1:3, or something else
 - Whether it is killzone only, and when to cancel the order
-- How to enter after the sweep or the bounce
+- Whether the new gap must also sit between the 0.618 and 0.786 Fibonacci, and of which move
 - What counts as "aggressively". Claude's suggestion, not confirmed: a 1-minute candle closing in the trade's direction, with a body at least 1.5 times the average range of the last 20 candles
 
 ## What sets it apart
