@@ -3,8 +3,8 @@ good line here is a lead to test on new data, never proof.   python3 sensitivity
 import sys
 import numpy as np, pandas as pd, backtest as B
 
-BASE = dict(K1H=2, K15=2, K1M=3, BUF=5, SWEEP=0, MINSTOP=3, ALIVE=7200)
-VAR = {"as tested": {}, "1h swing 3 candles": dict(K1H=3), "1h swing 5 candles": dict(K1H=5), "15m swing 3 candles": dict(K15=3), "15m swing 1 candle": dict(K15=1), "1m swing 2 candles": dict(K1M=2),
+BASE = dict(K1H=2, K15=2, K1M=3, BUF=5, SWEEP=0, MINSTOP=3, ALIVE=7200, STRICT=1, SCRATCH=1, GONE=0)
+VAR = {"as tested": {}, "version 1 rules": dict(STRICT=0, SCRATCH=0), "without the scratch rule": dict(SCRATCH=0), "cancel if 1:3 is reached first": dict(GONE=1), "1h swing 3 candles": dict(K1H=3), "1h swing 5 candles": dict(K1H=5), "15m swing 3 candles": dict(K15=3), "15m swing 1 candle": dict(K15=1), "1m swing 2 candles": dict(K1M=2),
        "1m swing 5 candles": dict(K1M=5), "stop buffer 3 pips": dict(BUF=3), "stop buffer 10 pips": dict(BUF=10), "turn must sweep a 48h low/high": dict(SWEEP=48), "setup alive 1 day": dict(ALIVE=1440)}
 
 if __name__ == "__main__":

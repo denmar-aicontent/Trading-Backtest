@@ -6,7 +6,14 @@ DATA_DIR comes from research/ict/tests/prepare_data.py. Shorts are mirrored long
 
 USER'S RULES: see the two strategy pages. WHERE THE USER GAVE NO NUMBER, fixed before the first run:
   1-hour and 15-minute swing: 2 lower highs each side. 1-minute swing: 3 each side.
-  1-hour MSS: a close beyond the latest swing against the previous break direction. A setup stays alive
+  VERSION 2 (user's corrections after reviewing a 2025 loser, fixed before the first version 2 run):
+    1-hour MSS down: a close below the last swing low before the highest high of the move up. MSS up is the
+    mirror. (Version 1 used the latest swing, even a minor one inside a range.)
+    Scratch, Pivot 50 only: once a 1-hour candle has closed away from the 50% level, any later touch of it
+    (wick counts) up to the close of the MSS candle voids the setup. The first close away is needed because
+    the pivot candle itself usually closes beyond its own 50%.
+    Side test only (GONE = 1): cancel the order if price reaches 1:3 before the fill. Not a user rule yet.
+  A 1-hour MSS setup stays alive
     for 7,200 traded minutes (about 5 days) or until the low of the turn is broken. First touch only.
   15-minute MSS must come within 32 candles of the touch.
   "First push" is counted from the last minute price traded at the level (50% level or session high).
@@ -29,6 +36,7 @@ PIP = {"XAUUSD": .10, "EURUSD": 1e-4, "GBPUSD": 1e-4, "AUDUSD": 1e-4, "USDJPY": 
 MAIN, EXTRA = ("XAUUSD", "EURUSD"), ("GBPUSD", "USDJPY", "AUDUSD")
 COST, ALIVE, M15, HOLD, MINSTOP, DRAWS, ZPASS, SPLIT = .8, 7200, 32, 14400, 3, 20, 2.24, .6
 K1H, K15, K1M, BUF, SWEEP = 2, 2, 3, 5, 0        # changed only by sensitivity.py
+STRICT, SCRATCH, GONE = 1, 1, 0                  # version 2 rules; STRICT = SCRATCH = 0 gives version 1
 SESS = {"Sydney": (18, 26), "Asia": (19, 28), "London": (27, 36), "New York": (32, 41)}   # hours from midnight of the day it starts
 
 
@@ -93,7 +101,28 @@ def entry(M, m, w1, start, ready, stop_low, level, out, tag):
     lim = (m.h[b] + m.l[b]) / 2; stop = stop_low - BUF * M.pip; p = max(ready, j + 1)
     if p >= m.n or lim - stop < MINSTOP * M.pip: return
     e = M.cancel(p); k = np.flatnonzero(m.l[p:e] <= lim)
+    if GONE and len(k) and m.h[start:p + k[0]].max() >= lim + 3 * (lim - stop): k = k[:0]
     out.append(dict(place=p, fill=p + k[0] if len(k) else -1, lim=lim, px=min(lim, m.o[p]) if len(k) and k[0] == 0 else lim, stop=stop, level=level, **tag))
+
+
+def shifts(H, k):
+    """Version 2 1-hour MSS up: (bar, turn low bar). The level is the last swing high before the lowest low."""
+    n = H.n; up, dn = swings(H.h, k), swings(-H.l, k); sh, sl = np.r_[up[k + 1:], [-1] * (k + 1)], np.r_[dn[k + 1:], [-1] * (k + 1)]   # latest swing at or before each bar
+    def prot(a, x, j):
+        i = a[x - 1] if x else -1
+        while i >= 0 and i + k >= j: i = a[i - 1] if i else -1
+        return i
+    state, ext, out = -1, 0, []
+    for j in range(1, n):
+        if state == -1:
+            i = prot(sh, ext, j)
+            if i >= 0 and H.c[j] > H.h[i] and H.l[j] >= H.l[ext]: out.append((j, ext)); state = 1; ext = ext + int(np.argmax(H.h[ext:j + 1]))
+            elif H.l[j] < H.l[ext]: ext = j
+        else:
+            i = prot(sl, ext, j)
+            if i >= 0 and H.c[j] < H.l[i] and H.h[j] <= H.h[ext]: state = -1; ext = ext + int(np.argmin(H.l[ext:j + 1]))
+            elif H.h[j] > H.h[ext]: ext = j
+    return out
 
 
 def signals(M, sign):
@@ -101,7 +130,16 @@ def signals(M, sign):
     hh, hl, qh = swings(H.h, K1H), swings(-H.l, K1H), swings(q.h, K15); pivot, retest = [], []
     # 1-hour structure shifts
     state, mss = 0, []
-    for j in range(H.n):
+    for j, L in shifts(H, K1H) if STRICT else ():
+        k = L
+        if H.c[L] < H.o[L]:
+            while k + 1 < j and H.c[k + 1] < H.o[k + 1]: k += 1
+        else:
+            while k > L - 10 and k > 0 and H.c[k] >= H.o[k]: k -= 1
+        if SWEEP and L > SWEEP and H.l[L] > H.l[L - SWEEP:L].min(): continue
+        if H.c[k] < H.o[k]:
+            v = (H.h[k] + H.l[k]) / 2; x = np.flatnonzero(H.c[k + 1:j + 1] > v); mss.append((j, H.l[L], v if not (SCRATCH and len(x) and (H.l[k + 2 + x[0]:j + 1] <= v).any()) else None))
+    for j in range(0 if STRICT else H.n):
         if hh[j] >= 0 and state != 1 and H.c[j] > H.h[hh[j]]:
             state = 1; a = hh[j] + 1; L = a + int(np.argmin(H.l[a:j + 1])); k = L
             if H.c[L] < H.o[L]:
@@ -116,6 +154,7 @@ def signals(M, sign):
         s, e = He[j], min(He[j] + ALIVE, m.n)
         if s >= m.n: continue
         x = np.flatnonzero(m.l[s:e] < low); dead = s + x[0] if len(x) else e; alive[s:dead] = True
+        if mid is None: continue
         x = np.flatnonzero(m.l[s:dead] <= mid)
         if not len(x): continue
         t = s + x[0]; b0 = int(np.searchsorted(qe, t, "right"))
@@ -204,6 +243,9 @@ def check(D):
     M = Market(D, "XAUUSD"); m, a, b = signals(M, 1); f = lambda v: [(str(M.ny[r["place"]])[:16], str(M.ny[r["fill"]])[:16] if r["fill"] >= 0 else None, round(r["lim"], 2), round(r["stop"], 2)) for r in v if str(M.ny[r["place"]])[:10] == "2026-07-01"]
     print("Pivot 50:", f(a)); print("Session Retest:", f(b))
     assert any(abs(x[2] - 3969.15) < .02 and abs(x[3] - 3959.40) < .02 for x in f(a)) and any(abs(x[2] - 4023.0) < .02 and abs(x[3] - 4012.04) < .02 for x in f(b)); print("both user trades reproduced")
+    h = M.tf["1h"][0]; n = h.index.tz_convert("America/New_York").strftime("%Y-%m-%d %H"); g = [(n[j], n[L]) for j, L in shifts(S(h, -1), K1H) if n[j][:10] == "2025-01-23"]; assert g == [("2025-01-23 07", "2025-01-22 05")]
+    k = list(n).index("2025-01-22 05"); v = (h.high.iloc[k] + h.low.iloc[k]) / 2; a = h.iloc[k + 1:list(n).index("2025-01-23 07") + 1]; x = np.flatnonzero(a.close < v); assert abs(v - 2760.65) < .02 and n[k + 2 + x[0] + int(np.argmax(a.high.iloc[x[0] + 1:] >= v))] == "2025-01-22 08"
+    assert not any("2025-01-22" <= str(M.ny[r["place"]]) < "2025-01-24" for r in signals(M, -1)[1]); print("user's 2025 example: MSS at 07:00, 50% at 2760.65, scratched by the 08:00 candle, no trade")
     # nothing may change when later prices are removed
     M2 = Market.__new__(Market); cut = len(M.utc) // 3; d = M.d.iloc[:cut]; import tempfile, os; td = tempfile.mkdtemp(); d.to_pickle(f"{td}/XAUUSD_1m.pkl"); M2.__init__(td, "XAUUSD")
     for x, y in zip(signals(M, -1)[1:], signals(M2, -1)[1:]):
