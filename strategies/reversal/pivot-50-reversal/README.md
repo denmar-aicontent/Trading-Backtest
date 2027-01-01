@@ -18,6 +18,7 @@ Set by the user on 2027-01-01.
 | **4. 1-minute entry** | Buy limit at the 50% of the last bearish candle before the **first** push that breaks the previous 1-minute high | Sell limit at the 50% of the last bullish candle before the **first** push that breaks the previous 1-minute low |
 | **5. Stop** | 3-5 pips below the 15-minute low made before the MSS | 3-5 pips above the 15-minute high made before the MSS |
 | **6. Target** | 1:3 | 1:3 |
+| **7. Cancel** | Order not filled by the end of the session | Order not filled by the end of the session |
 
 ### Details
 
@@ -26,11 +27,19 @@ Set by the user on 2027-01-01.
 - **1-minute break:** a wick counts. Claude's working definition of the previous high: 3 lower highs on each side (mirrored for lows).
 - **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
 - **Cost:** 0.8 pips round trip.
+- **Sessions**, New York time in summer, read from the boxes on the user's charts:
+
+| Session | Start | End |
+|---|---|---|
+| Sydney | 18:00 (first gold candle) | 02:00 |
+| Asia | 19:00 | 04:00 |
+| London | 03:00 | 12:00 |
+| New York | 08:00 | 17:00 |
 
 ### Not decided yet
 
-- When to cancel an order that has not filled
-- Whether the session matters
+- Which session's end counts when London and New York overlap (08:00-12:00), or Sydney, Asia and London overlap
+- Whether trades are taken in every session
 - One fixed stop buffer, instead of 3-5 pips
 
 ## What sets it apart
