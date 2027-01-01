@@ -27,6 +27,7 @@ Set by the user on 2027-01-01.
 - **1-minute break:** a wick counts. Claude's working definition of the previous high: 3 lower highs on each side (mirrored for lows).
 - **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
 - **Cost:** 0.8 pips round trip.
+- **Cancelling in an overlap:** an order placed while London and New York are both open lasts until New York ends, 17:00 (user's rule). Other overlaps follow the same idea, which is Claude's reading: use the session that opened most recently.
 - **Sessions**, New York time in summer, read from the boxes on the user's charts:
 
 | Session | Start | End |
@@ -38,7 +39,6 @@ Set by the user on 2027-01-01.
 
 ### Not decided yet
 
-- Which session's end counts when London and New York overlap (08:00-12:00), or Sydney, Asia and London overlap
 - Whether trades are taken in every session
 - One fixed stop buffer, instead of 3-5 pips
 
