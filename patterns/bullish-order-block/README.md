@@ -25,12 +25,12 @@ Stronger in ICT teaching [P] if price first swept an old low, and if this is the
 
 ## Trade rules
 
-Entry logic explained by the user on example 1. Stop and target are as drawn there.
+Rules given by the user. The 1:3 target is from their earlier test request and example 1.
 
 - **Setup:** a market structure shift (MSS) up. Mark the pivot candle, high to low
 - **Pivot candle (user's fixed rule, 2027-01-01):** MSS up = the last **bearish** candle before price turned up. MSS down = the last **bullish** candle before price turned down. Ignore small opposite candles inside the move. Use it even if another candle made the lower low or higher high
 - **Entry:** buy when price retraces to the 50% level of that candle
-- **Stop:** at the low of the sweep below the box
+- **Stop (user's fixed rule, 2027-01-01):** 3-5 pips below the sweep low. For an MSS down, 3-5 pips above the sweep high (mirrored). On gold 1 pip is taken as $0.10, not yet confirmed by the user
 - **Target:** 1:3
 - **Invalid if:** not stated
 
@@ -47,4 +47,4 @@ Result: win / loss / break-even / open / unknown. Named by: me / Claude.
 ## Observations
 
 - Example 1 has two candidates for "last bearish candle": 22:00 New York, at the turn (used), and 01:00, a small red candle inside the move up, just before the MSS candle. The user confirmed: use the one before price turned, and ignore pauses inside the move.
-- Example 1: the stop is $0.40 **above** the sweep low (3941.53), so a retest of that low would hit it.
+- Example 1: the stop is $0.40 **above** the sweep low (3941.53), so a retest of that low would hit it. Under the stop rule it would be 3941.03 to 3941.23, with the 1:3 target at 4026.59 to 4027.19 from a 3962.57 entry.

@@ -25,7 +25,7 @@ The user sends chart images; file each one by pattern.
 - `research/ict` holds ICT definitions and test verdicts. Use its terms when the user does, or when a chart clearly shows one, and give the verdict with it. Tag practitioner teaching [P] and keep it in that folder; only tested results may leave it.
 - `research/pattern-search` holds tested reversal, continuation and pullback setups. None is proven; the two best leads failed on new markets. When a chart shows one, say so and log the result.
 - The user's trading cost is 0.8 pips round trip on both EUR/USD and gold (stated by the user 2027-01-01; on gold 1 pip is taken as $0.10, so $0.08 an ounce). Use `PIPS=0.8` in the test scripts.
-- The user's pivot candle rule: MSS up = last bearish candle before price turned up, MSS down = last bullish candle before price turned down, entry at its 50% level. Ignore small opposite candles inside the move. Always use it when reading their charts. Details are in `patterns/bullish-order-block`.
+- The user's pivot candle rule: MSS up = last bearish candle before price turned up, MSS down = last bullish candle before price turned down, entry at its 50% level. Ignore small opposite candles inside the move. Stop 3-5 pips beyond the sweep low (or sweep high for shorts), target 1:3. Always use it when reading their charts. Details are in `patterns/bullish-order-block`.
 - The user's charts show New York time; give times in New York time.
 - A claim goes in `universal` only if it holds in forex, gold and crypto. Say so when the evidence is mixed.
 - "Snapshot" sections are dated: re-check before using them.
