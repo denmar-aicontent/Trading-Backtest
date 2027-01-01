@@ -61,4 +61,10 @@ Both lost in the 2009-2012 and the 2013-2017 halves. Session Retest gold shorts 
 - Where the user gave no number, Claude chose one. They are listed at the top of [backtest.py](backtest.py).
 - **The code takes every setup.** A person skips some, and that judgement is not tested here. The journal is where it can show.
 
+## Trades to review
+
+[trades_to_review.xlsx](trades_to_review.xlsx) lists all 5,305 losing trades and the 1,732 winners for comparison, with New York times and prices, for replay on a chart. Made by [export_trades.py](export_trades.py).
+
+On gold and EUR/USD, 33% of losing trades were 1R or more in profit first, and 11% were 2R or more. Coin-flip entries would give 33% and 11% as well, so the losers show no sign of a stop or target problem.
+
 [Full results](results.txt) · [backtest](backtest.py) · [sensitivity](sensitivity.py) · [gold longs](gold_longs.py) · [older gold](old_gold.py)
