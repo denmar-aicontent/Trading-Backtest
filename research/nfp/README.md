@@ -50,6 +50,8 @@ Entering at 08:31, after the number is out:
 - Of the 163 times gold first moved the expected way, 49 were on the wrong side by 16:55.
 - The stop was 5 pips beyond the other side of the 08:28-08:30 candles. The 5-pip cost is an assumption for wide spreads at the release. Real slippage can be worse.
 
+**Blocking new trades from 08:15 to 08:45 on these days** did not clearly improve the strategies, but it avoids rare losses far beyond the stop ([test](../../strategies/tests/README.md)).
+
 ## The user's example: 6 November 2026
 
 Payrolls 165K against 65K, unemployment 4.1% against 4.2%, earnings 0.4% against 0.3%: all three better for the dollar.

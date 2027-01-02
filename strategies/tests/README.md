@@ -12,6 +12,26 @@ Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were s
 | Version 2: corrected MSS and scratch rule | -0.07R (150) | -0.14R (1,482) |
 | **Version 3: liquidity sweep required for Pivot 50** | **+0.03R (48)** | unchanged |
 
+## News rule: nothing opened 08:15-08:45 on US jobs report days
+
+Rule and pass mark fixed before the run. All markets, 2009-2026, after cost.
+
+| Trades filled 08:15-08:45 | Jobs days (blocked) | Other days |
+|---|---|---|
+| **All three strategies** | **-0.19R (45)** | -0.08R (611) |
+| Pivot 50 | -1.05R (2) | +0.27R (6) |
+| Session Retest | +0.22R (24) | -0.12R (468) |
+| BOS FVG | -0.62R (19) | +0.05R (137) |
+
+- **Not supported on average results:** the blocked trades were worse, but well within luck (z -0.4).
+- **Pivot 50 is almost untouched.** The rule blocks 2 of 49 trades, both losses: +0.09R becomes +0.14R. Two trades prove nothing.
+- **The danger is the jump past the stop.** In random trades opened at 08:15-08:29 on jobs days, 7% of the losers closed more than 1 pip beyond the stop, against under 1% on other days. The worst lost 7.7R, on gold, with a 30-pip stop.
+- **Wide spreads hurt.** If the cost is 5 pips instead of 0.8 (an assumption), random currency trades in this window lose about 0.33R each and gold about 0.11R.
+- 1-minute prices hide part of the slippage, so real fills can be worse.
+- The rule does not protect a trade opened earlier that is still running at 08:30.
+
+[Output](news_rule_results.txt) · [test](news_rule_test.py)
+
 ## The user's sessions: Asia, London, New York
 
 Current rules since 2027-01-01. Asia 20:00-00:00, London 02:00-05:00, New York 07:00-10:00 in summer time (UTC-4) and 08:00-11:00 in winter time (UTC-5). Sydney removed. **Asia is only marked, with no orders**, decided by the user after seeing the table below. All markets, 2009-2026, after cost.

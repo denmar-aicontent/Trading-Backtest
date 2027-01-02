@@ -1,0 +1,36 @@
+RULE: NOT SUPPORTED by this test
+      strategy  blocked   win    net  same time, other days  win    net   difference      z  all trades  with the rule  worst R
+     ALL THREE       45 0.222 -0.188                    611 0.252 -0.076      -0.112 -0.432      -0.132         -0.131   -1.148
+      Pivot 50        2 0.000 -1.050                      6 0.333  0.265      -1.315 -1.702       0.091          0.139   -1.058
+Session Retest       24 0.333  0.222                    468 0.244 -0.117       0.339  0.871      -0.118         -0.120   -1.148
+       BOS FVG       19 0.105 -0.617                    137 0.277  0.049      -0.665 -2.067      -0.172         -0.167   -1.101
+
+Pivot 50 trades blocked:
+                      time    sym  sign  pips   net
+2026-07-02 08:30:00-04:00 EURUSD    -1 13.85 -1.06
+2012-08-03 08:20:00-04:00 AUDUSD    -1 18.75 -1.04
+
+Filled before 08:15 and open at 08:30
+                      size   mean    min
+g              job                      
+BOS FVG        False   203  0.322 -1.106
+               True     10 -0.267 -1.103
+Pivot 50       False    12 -0.383 -1.086
+               True      1 -1.050 -1.050
+Session Retest False   335  0.496 -3.128
+               True     17  1.029 -1.143
+pooled: jobs days [0.492 0.35 ] other days [0.413 0.082]
+
+Random trades, both directions
+                      trades    win  gross    net  net_5_pips losers_slipped_over_1_pip  worst
+mk         after job                                                                          
+currencies False 0     24820  0.244 -0.027 -0.080         NaN                  0.006342 -4.033
+                 1     24950  0.266 -0.000 -0.054      -0.334                  0.068998 -7.000
+           True  0     24802  0.248 -0.010 -0.063         NaN                  0.003647 -3.953
+                 1     24958  0.255  0.012 -0.042      -0.322                  0.009845 -9.187
+gold       False 0      6028  0.274  0.092  0.065         NaN                  0.002969 -3.700
+                 1      6034  0.283  0.064  0.037      -0.103                  0.068655 -7.703
+           True  0      6028  0.259  0.033  0.006         NaN                  0.009846 -1.739
+                 1      6052  0.266  0.057  0.030      -0.110                  0.009003 -7.058
+gold gross difference, jobs - other days: -0.002 z -0.03 | worst slip in pips 201.1
+currencies gross difference, jobs - other days: 0.024 z 0.57 | worst slip in pips 122.8
