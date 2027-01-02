@@ -18,7 +18,7 @@ Taken from the user's first trade and their review of it (2027-01-01). The name 
 | **4. Entry** | Buy limit at the 50% of the **new** 1-minute fair value gap (FVG) | Sell limit at the 50% of the new 1-minute gap |
 | **5. Stop** | 3-5 pips below the sweep low, or the bounce low if price only touched the zone | 3-5 pips above the sweep high, or the high of the drop |
 | **6. Target** | 1:3 | 1:3 |
-| **7. Killzone** | Asia 20:00-00:00, London 02:00-05:00, or New York 07:00-10:00 in summer time and 08:00-11:00 in winter time. New York clock. Cancel at its end if not filled | Same |
+| **7. Killzone** | London 02:00-05:00, or New York 07:00-10:00 in summer time and 08:00-11:00 in winter time. New York clock. Asia is only marked. Cancel at its end if not filled | Same |
 
 **Step 3 always applies.** The move that breaks structure starts from a low, and that low is always below the gap. Entering at the first gap between the 0.618 and 0.786 Fibonacci, as on trade 1, is therefore no longer part of the rules.
 
@@ -50,6 +50,6 @@ The user chose to keep this in replay (2027-01-01). **No demo trades.**
 
 The original trade 1 entry, without waiting, came out near break-even: +0.03R in killzones (429 trades) and -0.01R at all hours (2,350). Neither is different from zero.
 
-With the user's current sessions, which add Asia: -0.14R over 2,204 trades, still a clear loss.
+With the user's current sessions: -0.17R over 1,554 trades, still a clear loss.
 
 [Full results](../../tests/README.md)

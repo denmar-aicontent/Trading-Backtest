@@ -18,7 +18,7 @@ The bullish side was described by the user on 2027-01-01. The bearish side is it
 | **4. Stop** | 3-5 pips below the 15-minute low of the dip | 3-5 pips above the 15-minute high of the rise |
 | **5. Target, first half** | 1:3, then move the stop to the entry | 1:3, then move the stop to the entry |
 | **5b. Target, second half** | The next earlier session high that is at least 3R away | The next earlier session low that is at least 3R away |
-| **6. Cancel** | Orders only inside a session. Not filled by its end | Same |
+| **6. Cancel** | Orders only in London or New York; Asia is only marked. Not filled by its end | Same |
 | **No trade if** | The 15-minute candle that dips closes below the session high | The 15-minute candle that rises closes above the session low |
 
 **1-hour MSS:** the same definition as Pivot 50 Reversal: a close beyond the swing just before the lowest low (or highest high). The Pivot 50 scratch rule is not applied here, because this strategy does not use the 50% level (Claude's reading).

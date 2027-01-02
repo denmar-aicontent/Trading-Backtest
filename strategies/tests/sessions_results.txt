@@ -1,3 +1,46 @@
+=== CURRENT RULE: Asia only marked. Orders in London and New York
+first60/last40 columns mean 2009-2017 and 2018-2026
+
+Pivot 50: NOT PASSED
+     group  trades   win  gross  random   edge  z_edge  cost    net  z_net  first60  last40  stop_pips
+       ALL      49 0.286  0.143  -0.001  0.144   0.561 0.049  0.091  0.358    0.283  -0.054     16.300
+      gold       8 0.500  1.000  -0.153  1.153   1.619 0.033  0.972  1.371   -1.028   2.171     24.125
+currencies      41 0.244 -0.024   0.029 -0.053  -0.196 0.055 -0.081 -0.303    0.502  -0.538     14.600
+      Asia       0   NaN    NaN     NaN    NaN     NaN   NaN    NaN    NaN      NaN     NaN        NaN
+    London      18 0.222 -0.111     NaN    NaN     NaN   NaN -0.159 -0.405      NaN     NaN     16.250
+  New York      31 0.323  0.290     NaN    NaN     NaN   NaN  0.236  0.700      NaN     NaN     16.300
+
+Session Retest: NOT PASSED
+     group  trades   win  gross  random   edge  z_edge  cost    net  z_net  first60  last40  stop_pips
+       ALL    3947 0.242 -0.034   0.013 -0.047  -1.638 0.085 -0.118 -4.176   -0.146  -0.091       9.45
+      gold     827 0.242 -0.023   0.035 -0.058  -0.896 0.055 -0.082 -1.283   -0.231   0.070      14.65
+currencies    3120 0.242 -0.037   0.008 -0.044  -1.378 0.092 -0.128 -4.049   -0.123  -0.132       8.65
+      Asia       0   NaN    NaN     NaN    NaN     NaN   NaN    NaN    NaN      NaN     NaN        NaN
+    London    1712 0.238 -0.042     NaN    NaN     NaN   NaN -0.131 -2.976      NaN     NaN       8.80
+  New York    2235 0.245 -0.028     NaN    NaN     NaN   NaN -0.108 -2.900      NaN     NaN      10.00
+
+BOS FVG: NOT PASSED
+     group  trades   win  gross  random   edge  z_edge  cost    net  z_net  first60  last40  stop_pips
+       ALL    1554 0.223 -0.111   0.024 -0.135  -3.115 0.060 -0.172 -4.029   -0.177  -0.168     13.400
+      gold     317 0.233 -0.066   0.024 -0.091  -0.939 0.039 -0.107 -1.128   -0.122  -0.093     20.500
+currencies    1237 0.220 -0.123   0.023 -0.146  -3.016 0.065 -0.189 -3.946   -0.190  -0.187     12.350
+      Asia       0   NaN    NaN     NaN    NaN     NaN   NaN    NaN    NaN      NaN     NaN        NaN
+    London     726 0.231 -0.078     NaN    NaN     NaN   NaN -0.143 -2.258      NaN     NaN     12.475
+  New York     828 0.215 -0.140     NaN    NaN     NaN   NaN -0.198 -3.423      NaN     NaN     14.500
+
+BOS FVG direct entry: NOT PASSED
+     group  trades   win  gross  random  edge  z_edge  cost    net  z_net  first60  last40  stop_pips
+       ALL     439 0.260  0.035   0.010 0.025   0.289 0.049 -0.015 -0.173   -0.082   0.089      16.25
+      gold      93 0.258  0.032  -0.025 0.057   0.314 0.030  0.001  0.006   -0.341   0.336      26.90
+currencies     346 0.260  0.036   0.020 0.016   0.165 0.054 -0.019 -0.198   -0.028  -0.002      14.85
+      Asia       0   NaN    NaN     NaN   NaN     NaN   NaN    NaN    NaN      NaN     NaN        NaN
+    London     157 0.274  0.095     NaN   NaN     NaN   NaN  0.045  0.317      NaN     NaN      15.15
+  New York     282 0.252  0.001     NaN   NaN     NaN   NaN -0.048 -0.462      NaN     NaN      16.50
+
+Pivot 50 trades per year: {2009: 2, 2010: 3, 2011: 1, 2012: 2, 2013: 1, 2014: 2, 2015: 2, 2016: 5, 2017: 3, 2018: 2, 2019: 4, 2020: 2, 2021: 5, 2022: 2, 2023: 1, 2024: 5, 2025: 2, 2026: 5}
+Pivot 50 stops over 50 pips: 2
+
+=== Runs below had orders in Asia too (--asia=trade)
 === USER'S RULE: New York 07:00-10:00 on UTC-4, 08:00-11:00 on UTC-5
 first60/last40 columns mean 2009-2017 and 2018-2026
 

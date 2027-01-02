@@ -2,7 +2,7 @@
 
 Go through this before **every** trade, in order. One "no" means no trade. Full rules: [strategy page](README.md).
 
-**Demo or replay only.** With the sessions below the backtest lost 0.18R a trade over 69 trades, which is within luck of zero. Almost all of the loss came from Asia (-0.85R, 20 trades). London and New York together made +0.09R (49 trades), also within luck.
+**Demo or replay only.** With the sessions below the backtest made +0.09R a trade over 49 trades in 18 years, which is within luck.
 
 The four criteria are the user's (2027-01-01). Times are New York. Shorts are the mirror image.
 
@@ -40,12 +40,11 @@ Nobody can know beforehand that a zone will hold. So wait for the reaction, and 
 
 | ☐ | Killzone | Place the order | Cancel if not filled by |
 |---|---|---|---|
-| ☐ | **Asia** | 20:00-00:00 | 00:00 |
 | ☐ | **London** | 02:00-05:00 | 05:00 |
 | ☐ | **New York, summer time (UTC-4)** | 07:00-10:00 | 10:00 |
 | ☐ | **New York, winter time (UTC-5)** | 08:00-11:00 | 11:00 |
 
-If the setup confirms outside these hours, there is no trade. These are the user's hours (2027-01-01). Sydney is not used. In 2027, summer time runs from 14 March to 7 November.
+If the setup confirms outside these hours, there is no trade. These are the user's hours (2027-01-01). **Asia, 20:00-00:00: no orders.** Only mark its high and low, and note if price sweeps them. Sydney is not used. In 2027, summer time runs from 14 March to 7 November.
 
 ## The order (1-minute chart)
 

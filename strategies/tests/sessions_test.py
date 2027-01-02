@@ -1,6 +1,7 @@
 """The user's sessions of 2027-01-01, used as killzones and for session highs and lows. Sydney is removed.
-python3 sessions_test.py DATA_DIR OLD_GOLD_DIR OLD_FX_DIR [--ny=SUMMER,WINTER] [--check]
+python3 sessions_test.py DATA_DIR OLD_GOLD_DIR OLD_FX_DIR [--ny=SUMMER,WINTER] [--asia=trade] [--check]
 
+  Current rule (the user, after seeing the Asia results): no orders in Asia, only its high and low are marked. --asia=trade is the version before.
   Asia 20:00-00:00, London 02:00-05:00, New York time. New York session: 07:00-10:00 when New York is on UTC-4 (summer) and
   08:00-11:00 on UTC-5 (winter), the user's correction. --ny=8,8 is the first run, before the correction. --ny=8,7 is the reverse,
   one fixed moment in UTC all year, for information. Orders are placed and filled inside one of them and
@@ -16,7 +17,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd, backtest as B, criteria_test as C, bos_fvg as F
 
-KZ = ((1200, 1440), (120, 300), (420, 600)); NAME = {"Asia": (20, 24), "London": (2, 5), "New York": (7, 11)}; NY = tuple(int(x) for x in next((a[5:] for a in sys.argv if a.startswith("--ny=")), "7,8").split(","))
+KZ = ((1200, 1440),) * ("--asia=trade" in sys.argv) + ((120, 300), (420, 600)); NAME = {"Asia": (20, 24), "London": (2, 5), "New York": (7, 11)}; NY = tuple(int(x) for x in next((a[5:] for a in sys.argv if a.startswith("--ny=")), "7,8").split(","))
 C.KZ = F.KZ = KZ; B.SESS = {"Asia": (20, 24), "London": (26, 29), "New York": (31, 34)}; _cancel = B.Market.cancel
 B.Market.cancel = lambda M, p: F.window(M, p, 1) if any(a <= M.mod[p] < b for a, b in KZ) else _cancel(M, p)
 _init = B.Market.__init__

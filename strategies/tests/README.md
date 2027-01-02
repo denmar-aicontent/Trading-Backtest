@@ -14,7 +14,16 @@ Run 2027-01-01 on 1-minute prices with 0.8 pips cost. Rules and pass mark were s
 
 ## The user's sessions: Asia, London, New York
 
-Current rules since 2027-01-01. Asia 20:00-00:00, London 02:00-05:00, New York 07:00-10:00 in summer time (UTC-4) and 08:00-11:00 in winter time (UTC-5). Sydney removed. All markets, 2009-2026, after cost.
+Current rules since 2027-01-01. Asia 20:00-00:00, London 02:00-05:00, New York 07:00-10:00 in summer time (UTC-4) and 08:00-11:00 in winter time (UTC-5). Sydney removed. **Asia is only marked, with no orders**, decided by the user after seeing the table below. All markets, 2009-2026, after cost.
+
+| Current rules | Trades | Reached 1:3 | Average after cost |
+|---|---|---|---|
+| **Pivot 50, four criteria** | **49** | **28.6%** | **+0.09R** |
+| BOS FVG, the user's rules | 1,554 | 22.3% | -0.17R |
+| BOS FVG, direct entry | 439 | 26.0% | -0.02R |
+| Session Retest | 3,947 | 24.2% | -0.12R |
+
+With orders in Asia as well, before that decision:
 
 | Strategy | All | Asia | London | New York |
 |---|---|---|---|---|
@@ -25,10 +34,10 @@ Current rules since 2027-01-01. Asia 20:00-00:00, London 02:00-05:00, New York 0
 
 - **None passed.**
 - **Asia is the weak spot for Pivot 50:** 1 of 20 trades reached 1:3. An earlier test also showed heavy losses at those hours, but on mostly the same trades, so it is not separate proof.
-- **Without Asia, Pivot 50 made about +0.09R (49 trades),** within luck. Removing it because of this table would be fitting to the past.
+- **Without Asia, Pivot 50 made +0.09R (49 trades),** within luck: +0.28R in 2009-2017 and -0.05R in 2018-2026. Asia was dropped after its loss was seen, so this number flatters the strategy. Only new trades can confirm it.
 - **The result is fragile.** New York made +0.24R with these hours, +0.23R at 08:00-11:00 all year, and +0.49R at 08:00-11:00 in summer and 07:00-10:00 in winter. All rest on the same 31 or so trades, so do not pick hours from them.
 - Session Retest has no Asia trades, because no session has finished earlier in the same trading day.
-- The New York hours were corrected by the user after a first run. All three versions are in the output.
+- The New York hours were corrected by the user after a first run. All versions are in the output.
 
 [Output](sessions_results.txt) · [test](sessions_test.py)
 

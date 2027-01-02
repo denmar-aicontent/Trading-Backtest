@@ -22,7 +22,7 @@ Set by the user on 2027-01-01.
 | **5. Stop** | 3-5 pips below the 15-minute low made before the MSS | 3-5 pips above the 15-minute high made before the MSS |
 | **6. Target** | 1:3 | 1:3 |
 | **No trade if** | Price comes back to the 50% **before** the 1-hour MSS. A wick counts | Price comes back to the 50% **before** the 1-hour MSS. A wick counts |
-| **Killzone only** | Place the order inside the Asia, London or New York session ([hours](#details)) | Same |
+| **Killzone only** | Place the order inside the London or New York session ([hours](#details)) | Same |
 | **Discount / premium** | Entry below the 0.5 Fibonacci of the 1-hour move | Entry above the 0.5 Fibonacci of the 1-hour move |
 | **7. Cancel** | Order not filled by the end of the killzone | Order not filled by the end of the killzone |
 
@@ -38,11 +38,11 @@ Set by the user on 2027-01-01.
 - **Gold:** 1 pip = $0.10 of price, so 3-5 pips is $0.30-$0.50.
 - **Cost:** 0.8 pips round trip.
 - **Entry criteria:** bias alignment, high-probability zone, sweep and shift, killzone (user's rule, 2027-01-01). They are spelled out in the [checklist](checklist.md).
-- **Sessions** (user's rule, 2027-01-01), New York time. They are also the killzones. Sydney is not used:
+- **Sessions** (user's rule, 2027-01-01), New York time. London and New York are also the killzones. Sydney is not used:
 
 | Session | Start | End, and cancel time |
 |---|---|---|
-| Asia | 20:00 | 00:00 |
+| Asia, **marked only, no orders** | 20:00 | 00:00 |
 | London | 02:00 | 05:00 |
 | New York, summer time (UTC-4) | 07:00 | 10:00 |
 | New York, winter time (UTC-5) | 08:00 | 11:00 |
@@ -73,7 +73,7 @@ The 1-hour pivot candle is what ICT calls an **order block** [P] ([definitions](
 
 ## Evidence [T]
 
-**Not passed.** With the four entry criteria and the current sessions: -0.18R after cost over 69 trades, all markets, 2009 to 2026, within luck of zero. Asia lost 0.85R (20 trades), London lost 0.16R (18) and New York made +0.24R (31). The earlier hours, without Asia, made +0.28R over 48 trades, also within luck.
+**Not passed.** With the four entry criteria and the current sessions: +0.09R after cost over 49 trades, all markets, 2009 to 2026, within luck (z 0.4). London lost 0.16R (18 trades) and New York made +0.24R (31). Orders in Asia had lost 0.85R (20 trades), and the user then chose to only mark Asia. The earlier hours, without Asia, made +0.28R over 48 trades, also within luck.
 
 Without the killzone and discount rules: 0.00R after cost over 238 trades, all markets, 2009 to 2026.
 
