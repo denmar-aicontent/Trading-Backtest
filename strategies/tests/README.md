@@ -29,6 +29,7 @@ Rule and pass mark fixed before the run. All markets, 2009-2026, after cost.
 - **Wide spreads hurt.** If the cost is 5 pips instead of 0.8 (an assumption), random currency trades in this window lose about 0.33R each and gold about 0.11R.
 - 1-minute prices hide part of the slippage, so real fills can be worse.
 - The rule does not protect a trade opened earlier that is still running at 08:30.
+- **Decision:** the user left the rule out (2027-01-02). Trades on jobs report days are marked in the log instead.
 
 [Output](news_rule_results.txt) · [test](news_rule_test.py)
 
