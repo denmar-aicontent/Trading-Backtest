@@ -31,6 +31,8 @@ Read [universal](../universal/README.md) first. Tags are explained in [the resea
 
 ## News
 
+On US jobs reports, gold went against the dollar surprise in 82% of first minutes and 68% of first hours, but trading it after the release lost [T] ([test](../nfp/README.md)).
+
 CPI, jobs data and Fed decisions significantly affect returns, volatility and volume [A] ([Smales](https://espace.curtin.edu.au/bitstream/handle/20.500.11937/28039/227202_227202.pdf?sequence=2)). Fed projections and comments can matter more than the decision itself [B] ([BullionVault](https://www.bullionvault.com/gold-news/opinion-analysis/trading-gold-runaround-now-01312023)).
 
 ## When it moves [T]

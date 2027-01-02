@@ -44,7 +44,7 @@ Win rate = wins ÷ (wins + losses). Open trades and examples with no known resul
 
 ## Research
 
-Background knowledge with graded sources: [index](research/README.md) · [universal](research/universal/README.md) · [forex](research/forex/README.md) · [gold](research/gold/README.md) · [crypto](research/crypto/README.md) · [ICT concepts, tested](research/ict/README.md) · [pattern search](research/pattern-search/README.md)
+Background knowledge with graded sources: [index](research/README.md) · [universal](research/universal/README.md) · [forex](research/forex/README.md) · [gold](research/gold/README.md) · [crypto](research/crypto/README.md) · [ICT concepts, tested](research/ict/README.md) · [pattern search](research/pattern-search/README.md) · [US jobs report Fridays](research/nfp/README.md)
 
 ## Layout
 
